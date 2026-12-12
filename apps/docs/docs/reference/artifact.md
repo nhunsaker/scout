@@ -437,6 +437,19 @@ The scan records a Vue listener as a prop when the component declares the prop V
 
 The *root package* is the package in the config's folder or, when the config's folder is a workspace package of a monorepo, the package at the monorepo's root. Its name is the `name` in that folder's `package.json`, or the [repo id](/docs/reference/glossary#repo-id) when there is none. A file below that folder that's in no workspace package belongs to the root package, so in a repo that isn't a monorepo, every scanned file does.
 
+## `tokens` {#tokens}
+
+Preview, and optional: present only when the scan read design tokens ([config](/docs/reference/config#design-tokens)). A dashboard that doesn't know it ignores it.
+
+| Field | Holds |
+| --- | --- |
+| `sets[]` | The token set: `name`, `adapter`, `package` and `version` when it came from a package, `tiers` (`declared`, `known`, `detected` or `none`, with `tiersReason` for none), `tokenCount`, and `tokens[]`: only the tokens this repo uses or matches, and what they point at (`name`, `value`, `aliasOf`, `tier`, `systemTier`, `deprecated`, `resolved`). |
+| `uses[]` | Each token referenced: `token`, `kind` (`var`, `scss-var` or `tailwind`), `set` when it's in the set, `count` and `files`. |
+| `raw[]` | Each hard-coded value: `type`, `value`, `count`, up to 20 `places` with up to 5 lines each, `sources`, and `match` (`exact`, `close` or `none`, with the `token` and `distance`). |
+| `flags[]` | Rule breaks: `kind` (`global-direct` for PIE, `primitive-direct` for other sets with tiers, or `deprecated`), `token`, `count`, `files`, and `suggest`: the aliases or replacement to use instead. |
+| `filesRead` | How many files were read for uses and hard-coded values. |
+| `isDesignSystem` | `true` when the config marks the repo as the design system itself. |
+
 ## `diagnostics[]` {#diagnostics}
 
 Things the scan saw but couldn't follow, such as a component passed in as a prop, or a package whose re-exports loop. A use the scan couldn't tie to a component because of a missing file, an uninstalled package, or a name nothing imports isn't a diagnostic: it's an [unmatched use](#unresolved-occurrences).

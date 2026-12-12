@@ -80,8 +80,28 @@ How `aliases` entries match:
 | --- | --- | --- | --- |
 | `$schema` | string | none | Lets editors validate the file and suggest fields. `init` sets it to `https://unpkg.com/@scoutui/cli/schema/config.schema.json`. The scan ignores it. |
 | `gitignore` | boolean | `true` | `true` skips files ignored by the repo's `.gitignore` files. `false` scans them too, for example to include untracked work. |
+| `tokens` | object | none | Preview. Reads design tokens on every scan; see [Design tokens](#design-tokens). |
 
 The config allows no other keys. An unknown or misspelled key is an error. See [Validation errors](#validation-errors).
+
+## Design tokens {#design-tokens}
+
+Preview. With a `tokens` block, or `scout scan --tokens`, the scan also reads design tokens and adds a `tokens` section to the [scan file](/docs/reference/artifact#tokens). Every field is optional.
+
+| Field | Type | Default | Behavior |
+| --- | --- | --- | --- |
+| `enabled` | boolean | `true` | `false` keeps the block but stops reading tokens. |
+| `include` | array of globs | CSS, SCSS, Vue, TSX and JSX files | The files read for token uses and hard-coded values, relative to the config file. |
+| `sets` | array | detected | The token set to compare against: `{ "source": "tokens/brand.tokens.json" }`, with an optional `name` and `adapter` (`dtcg`, `pie` or `css-vars`). Leave it out and Scout uses PIE's token package when the repo installs it, else the repo's own CSS variables. |
+| `tiers` | object | detected | Name patterns for each tier, such as `{ "primitive": ["--ramp-*"], "semantic": ["--color-*"] }`. They win over tier detection. |
+| `ignore` | object | none | `values` and `files` to leave out of the hard-coded values. |
+| `skipFolders` | array of patterns | `debug`, `demo`, `demos`, `example`, `examples`, `playground`, `sandbox` | Folders left out of the hard-coded values. |
+| `remBase` | number | `16` | Pixels in `1rem` when sizes are compared. |
+| `isDesignSystem` | boolean | `false` | `true` when this repo is the design system itself. Its own styles use primitive tokens by design, so they aren't flagged. |
+
+A hard-coded value counts only in a property a token type covers: colours, padding, margin, gap, radius, font size, line height, shadows and transition times. Negative values, sizes under 4px, `0`, `auto`, `100%` and `1px` are never counted.
+
+When the set has tiers, a primitive token used directly is flagged if a semantic token points at it, with that semantic token as the suggestion. PIE calls this using a global token directly.
 
 ## Paths
 

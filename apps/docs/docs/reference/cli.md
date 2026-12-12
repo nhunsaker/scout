@@ -61,6 +61,7 @@ Most runs need no flags: `scout scan` reads `scout.config.json` in the current d
 | --- | --- | --- | --- |
 | `--config <path>` | path | `./scout.config.json` | Config file to read. Relative to the current directory. |
 | `--dry-run` | none | off | Scans without uploading, and writes the scan file to `scout-scan.json` in the config file's folder, replacing any earlier one. Skips the [upload checks](#upload-flags) and never contacts the dashboard. |
+| `--tokens` | none | off | Preview. Also reads design tokens and hard-coded style values, as a `tokens` block in the config does. See [Design tokens](/docs/reference/config#design-tokens). |
 | `--quiet` | none | off | Hides progress, the summary, and most warnings. Errors, and the line saying what happened to the scan, still print. |
 
 The config file must be inside a git repository with at least one commit.
