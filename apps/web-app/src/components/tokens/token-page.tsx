@@ -63,7 +63,7 @@ export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token:
         <ol className="flex flex-wrap items-center gap-2">
           {chain.map((d, i) => (
             <li key={d.name} className="flex items-center gap-2">
-              <div className="min-w-56 rounded-lg border border-border bg-muted/40 p-3">
+              <div className="min-w-56 panel p-3">
                 <p className="text-xs capitalize text-muted-foreground">{d.systemTier ?? d.tier ?? "variable"}</p>
                 {d.name === token ? (
                   <p className="break-all font-mono text-sm font-medium">{d.name}</p>
@@ -98,9 +98,9 @@ export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token:
               </span>
             </h2>
             {owners.length ? (
-              <div className="overflow-x-auto rounded-lg border border-border">
+              <div className="panel overflow-x-auto">
                 <table className="w-full text-sm">
-                  <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
+                  <thead className="bg-muted text-left text-label text-muted-foreground">
                     <tr>
                       <th className="px-3 py-2 font-medium">Component</th>
                       <th className="px-3 py-2 font-medium">Repo</th>
@@ -110,7 +110,7 @@ export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token:
                   </thead>
                   <tbody>
                     {owners.map((o, i) => (
-                      <tr key={`${o.name}-${i}`} className="border-t border-border/70 align-top">
+                      <tr key={`${o.name}-${i}`} className="border-t align-top transition-colors hover:bg-secondary dark:hover:bg-accent">
                         <td className="px-3 py-2 text-xs">
                           <OwnerLink owner={o.owner} name={o.name} />
                         </td>
@@ -165,7 +165,7 @@ function FlagCallout({ flag, set, commits, usesOf }: { flag: MergedFlag; set: Me
   const deprecated = flag.kind === "deprecated";
   const [open, setOpen] = useState(false);
   return (
-    <div className="max-w-4xl space-y-3 rounded-lg border border-status-warn-text/60 bg-background p-4 text-sm">
+    <div className="panel max-w-4xl space-y-3 border-status-warn-text/60 p-4 text-sm">
       <p className="flex items-center gap-2 font-medium text-status-warn-text">
         <TriangleAlert aria-hidden className="size-4 shrink-0" />
         {deprecated ? `Deprecated, still used ${flag.count} ${flag.count === 1 ? "time" : "times"}.` : `Used directly ${flag.count} ${flag.count === 1 ? "time" : "times"}.`}{" "}
@@ -253,6 +253,7 @@ function ModesTable({ token, suggestion, literal }: { token: Def; suggestion: De
   return (
     <section className="space-y-2">
       <h2 className="text-sm font-medium">In each mode</h2>
+      <div className="panel inline-block px-4 py-2">
       <table className="text-sm">
         <thead className="text-left text-xs text-muted-foreground">
           <tr>
@@ -266,7 +267,7 @@ function ModesTable({ token, suggestion, literal }: { token: Def; suggestion: De
             const a = own(mode);
             const b = suggestion ? valueIn(suggestion, mode) : undefined;
             return (
-              <tr key={mode} className="border-t border-border/70">
+              <tr key={mode} className="border-t">
                 <td className="py-2 pr-6 text-xs">{label}</td>
                 <td className="py-2 pr-6">
                   <ModeSwatch value={a} />
@@ -282,6 +283,7 @@ function ModesTable({ token, suggestion, literal }: { token: Def; suggestion: De
           })}
         </tbody>
       </table>
+      </div>
     </section>
   );
 }

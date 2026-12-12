@@ -41,9 +41,9 @@ export function ComponentTokensTab({ repoTokens, componentId, componentName }: {
             </p>
             <CopyFixPrompt set={set} problems={problems} commits={commits} primary label={`Copy fix prompt for ${componentName}`} />
           </div>
-          <div className="overflow-x-auto rounded-lg border border-border">
+          <div className="panel overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
+              <thead className="bg-muted text-left text-label text-muted-foreground">
                 <tr>
                   <th className="px-3 py-2 font-medium">Severity</th>
                   <th className="px-3 py-2 font-medium">Token</th>
@@ -53,7 +53,7 @@ export function ComponentTokensTab({ repoTokens, componentId, componentName }: {
               </thead>
               <tbody>
                 {problems.map((p) => (
-                  <tr key={`${p.kind}|${p.token}|${p.value ?? ""}`} className="border-t border-border/70 align-top">
+                  <tr key={`${p.kind}|${p.token}|${p.value ?? ""}`} className="border-t align-top transition-colors hover:bg-secondary dark:hover:bg-accent">
                     <td className="px-3 py-2">
                       <SeverityLabel severity={p.severity} />
                     </td>
@@ -71,7 +71,7 @@ export function ComponentTokensTab({ repoTokens, componentId, componentName }: {
           </div>
         </section>
       ) : (
-        <p className="rounded-lg border border-border px-4 py-3 text-sm text-muted-foreground">No token problems in {componentName}'s styles.</p>
+        <p className="panel px-4 py-3 text-sm text-muted-foreground">No token problems in {componentName}'s styles.</p>
       )}
       {fine.length ? (
         <section className="space-y-2">

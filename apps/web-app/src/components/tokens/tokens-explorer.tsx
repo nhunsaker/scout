@@ -163,7 +163,7 @@ function Tile({ label, value, note, lead, onClick }: { label: string; value: str
       <span className="mt-1 block text-xs text-muted-foreground">{note}</span>
     </>
   );
-  const cls = cn("rounded-lg border p-4 text-left", lead ? "border-status-warn-text bg-status-warn-tint" : "border-border bg-background", onClick && "transition-colors hover:border-foreground/40");
+  const cls = cn("p-4 text-left", lead ? "rounded-lg border border-status-warn-text bg-status-warn-tint" : "panel", onClick && "transition-colors hover:border-foreground/40");
   return onClick ? (
     <button type="button" className={cls} onClick={onClick}>
       {body}
@@ -208,9 +208,9 @@ function Summary({ set, onOpen }: { set: MergedSet; onOpen: (p: Partial<Filters>
 }
 
 /** Search box, then filter selects and chips, as on the repos and packages lists. */
-function Toolbar({ q, placeholder, onSearch, children }: { q: string; placeholder: string; onSearch: (q: string) => void; children: React.ReactNode }) {
+function Toolbar({ q, placeholder, onSearch, count, children }: { q: string; placeholder: string; onSearch: (q: string) => void; count?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2.5">
       <label className="relative">
         <span className="sr-only">{placeholder}</span>
         <Search aria-hidden className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -223,6 +223,7 @@ function Toolbar({ q, placeholder, onSearch, children }: { q: string; placeholde
         />
       </label>
       {children}
+      {count ? <span className="ml-auto text-xs text-muted-foreground">{count}</span> : null}
     </div>
   );
 }
@@ -342,8 +343,13 @@ function TokenList({ set, filters, update, commits }: { set: MergedSet; filters:
   );
   const col = (c: Column) => !showProblems && visible.has(c);
   return (
-    <section className="space-y-3">
-      <Toolbar q={filters.q} placeholder="Search tokens, values, components" onSearch={(v) => update({ q: v })}>
+    <section className="panel overflow-visible">
+      <Toolbar
+        q={filters.q}
+        placeholder="Search tokens, values, components"
+        onSearch={(v) => update({ q: v })}
+        count={showProblems ? `${rows.length} with a problem` : `${rows.length} of ${all.length} tokens`}
+      >
         <Chip on={!showProblems} onClick={() => update({ show: "" })}>
           All {all.length}
         </Chip>
@@ -359,7 +365,7 @@ function TokenList({ set, filters, update, commits }: { set: MergedSet; filters:
               Columns ▾
             </Chip>
             {columnsOpen ? (
-              <span className="absolute right-0 z-20 mt-1 flex w-44 flex-col gap-1 rounded-lg border border-border bg-background p-2 text-xs shadow-md">
+              <span className="absolute right-0 z-20 mt-1 flex w-44 flex-col gap-1 rounded-lg border border-border bg-popover p-2 text-xs shadow-md">
                 {COLUMNS.map((c) => (
                   <label key={c} className="flex items-center gap-2 rounded px-1 py-0.5 hover:bg-muted">
                     <input type="checkbox" checked={visible.has(c)} onChange={() => toggleColumn(c)} />
@@ -370,7 +376,7 @@ function TokenList({ set, filters, update, commits }: { set: MergedSet; filters:
             ) : null}
           </span>
         ) : (
-          <span className="ml-auto">
+          <span>
             <CopyFixPrompt
               set={set}
               problems={chosen}
@@ -381,14 +387,14 @@ function TokenList({ set, filters, update, commits }: { set: MergedSet; filters:
           </span>
         )}
       </Toolbar>
-      <p className="text-xs text-muted-foreground">
-        {showProblems
-          ? `${rows.length} ${rows.length === 1 ? "token has" : "tokens have"} a problem. Ranked: will break, then fix (colours used directly first, then hard-coded values with an exact token, then other globals), then review.`
-          : `${rows.length} of ${all.length} tokens in use${set.adapter === "css-vars" ? "" : `, from ${set.tokenCount} in the set`}. Most used first.`}
-      </p>
-      <div className="overflow-x-auto rounded-lg border border-border">
+      {showProblems ? (
+        <p className="border-b px-3 py-2 text-xs text-muted-foreground">
+          Ranked: will break, then fix (colours used directly first, then hard-coded values with an exact token, then other globals), then review.
+        </p>
+      ) : null}
+      <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
+          <thead className="bg-muted text-left text-label text-muted-foreground">
             {showProblems ? (
               <tr>
                 <th className="w-8 px-3 py-2">
@@ -437,7 +443,7 @@ function TokenList({ set, filters, update, commits }: { set: MergedSet; filters:
               if (showProblems && r.problem) {
                 const tokenProblems = problems.filter((p) => p.token === r.d.name);
                 return (
-                  <tr key={r.d.name} className="border-t border-border/70 align-top">
+                  <tr key={r.d.name} className="border-t align-top transition-colors hover:bg-secondary dark:hover:bg-accent">
                     <td className="px-3 py-2">
                       <input
                         type="checkbox"
@@ -464,7 +470,7 @@ function TokenList({ set, filters, update, commits }: { set: MergedSet; filters:
                 );
               }
               return (
-                <tr key={r.d.name} className="border-t border-border/70 align-top">
+                <tr key={r.d.name} className="border-t align-top transition-colors hover:bg-secondary dark:hover:bg-accent">
                   {col("preview") ? (
                     <td className="px-3 py-2">
                       <TokenPreview def={r.d} />
@@ -543,8 +549,8 @@ function RawList({ set, filters, update, commits }: { set: MergedSet; filters: F
     </th>
   );
   return (
-    <section className="space-y-3">
-      <Toolbar q={filters.q} placeholder="Search values, files, components" onSearch={(v) => update({ q: v })}>
+    <section className="panel overflow-visible">
+      <Toolbar q={filters.q} placeholder="Search values, files, components" onSearch={(v) => update({ q: v })} count={`${rows.length} of ${all.length} values`}>
         {(["exact", "close", "none"] as const).map((k) => (
           <Chip key={k} on={filters.match === k} onClick={() => update({ match: filters.match === k ? "" : k })}>
             {k === "none" ? "No match" : `${k[0]?.toUpperCase()}${k.slice(1)} match`} {count(k)}
@@ -554,12 +560,9 @@ function RawList({ set, filters, update, commits }: { set: MergedSet; filters: F
         <FilterSelect label="Found in" value={filters.found} options={sources} onChange={(v) => update({ found: v })} />
         <FilterSelect label="Component" value={filters.component} options={componentNames} onChange={(v) => update({ component: v })} />
       </Toolbar>
-      <p className="text-xs text-muted-foreground">
-        {rows.length} of {all.length} values. Most repeated first; open a row for its places.
-      </p>
-      <div className="overflow-x-auto rounded-lg border border-border">
+      <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
+          <thead className="bg-muted text-left text-label text-muted-foreground">
             <tr>
               {head("Value", "value")}
               {head("Type", "type")}
@@ -579,7 +582,7 @@ function RawList({ set, filters, update, commits }: { set: MergedSet; filters: F
               const isOpen = open === r.key;
               return (
                 <Fragment key={r.key}>
-                  <tr className="border-t border-border/70 align-top">
+                  <tr className="border-t align-top transition-colors hover:bg-secondary dark:hover:bg-accent">
                     <td className="px-3 py-2 text-xs">
                       <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : r.key)} className="text-left hover:underline">
                         <Value value={r.value} />
