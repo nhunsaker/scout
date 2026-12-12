@@ -16,18 +16,20 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { ariaSort, SortButton, sortRows, useSort } from "@/components/ui/sortable";
 import type { QueryParams } from "@/lib/query-string";
 import {
-  GLOBAL_STYLES, type MatchKind, type MergedRaw, type MergedSet, mergeTokens, type Owner, ownerHref, ownersOfUse, TIER_ORDER, tokenType,
+  GLOBAL_STYLES, type MatchKind, type MergedRaw, type MergedSet, mergeTokens, type Owner, ownerHref, ownersOfUse, problemsOf, TIER_ORDER, tokenType, worstProblemByToken,
 } from "@/lib/tokens-model";
+import { CopyFixPrompt, SeverityLabel } from "./fix-prompt";
+import { TokenPreview } from "./token-preview";
 import { useQueryParamsState } from "@/lib/use-query-synced-state";
 import { cn } from "@/lib/utils";
 
 type View = "tokens" | "raw";
-type Filters = { set: string; view: View; q: string; tier: string; type: string; component: string; flag: string; match: string; found: string };
+type Filters = { set: string; view: View; q: string; tier: string; type: string; component: string; flag: string; match: string; found: string; show: string; cols: string };
 
-const PARAMS = ["set", "view", "q", "tier", "type", "component", "flag", "match", "found"] as const;
+const PARAMS = ["set", "view", "q", "tier", "type", "component", "flag", "match", "found", "show", "cols"] as const;
 const parseFilters = (p: URLSearchParams): Filters => ({
   set: p.get("set") ?? "", view: p.get("view") === "raw" ? "raw" : "tokens", q: p.get("q") ?? "", tier: p.get("tier") ?? "", type: p.get("type") ?? "",
-  component: p.get("component") ?? "", flag: p.get("flag") ?? "", match: p.get("match") ?? "", found: p.get("found") ?? "",
+  component: p.get("component") ?? "", flag: p.get("flag") ?? "", match: p.get("match") ?? "", found: p.get("found") ?? "", show: p.get("show") ?? "", cols: p.get("cols") ?? "",
 });
 const serializeFilters = (f: Filters): QueryParams =>
   PARAMS.flatMap((k) => (f[k] && !(k === "view" && f[k] === "tokens") ? [[k, f[k]] as const] : []));
@@ -38,6 +40,7 @@ export function TokensExplorer({ repos }: { repos: RepoTokens[] }) {
   const set = sets.find((s) => s.id === filters.set) ?? sets[0];
   const update = (patch: Partial<Filters>) => setFilters({ ...filters, ...patch });
   const without = repos.filter((r) => !r.tokens).length;
+  const commits = useMemo(() => new Map(repos.map((r) => [r.repoId, r.commit])), [repos]);
 
   if (!set) {
     return (
@@ -110,7 +113,11 @@ export function TokensExplorer({ repos }: { repos: RepoTokens[] }) {
         ))}
       </nav>
 
-      {filters.view === "tokens" ? <TokenList set={set} filters={filters} update={update} /> : <RawList set={set} filters={filters} update={update} />}
+      {filters.view === "tokens" ? (
+        <TokenList set={set} filters={filters} update={update} commits={commits} />
+      ) : (
+        <RawList set={set} filters={filters} update={update} commits={commits} />
+      )}
     </div>
   );
 }
@@ -189,12 +196,12 @@ function Summary({ set, onOpen }: { set: MergedSet; onOpen: (p: Partial<Filters>
             label={hasSystemTiers ? "Global tokens used directly" : "Primitives used directly"}
             value={flagCount("global-direct", "primitive-direct").toLocaleString()}
             note={`uses of ${[...set.flags.values()].filter((f) => f.kind.endsWith("-direct")).length} tokens that have a semantic alias`}
-            onClick={() => onOpen({ view: "tokens", flag: "direct" })}
+            onClick={() => onOpen({ view: "tokens", show: "problems" })}
           />
         ) : (
           <Tile label="Local variables used" value={set.localUses.toLocaleString()} note="variables the repo defines itself" />
         )}
-        <Tile label="Deprecated tokens in use" value={flagCount("deprecated").toLocaleString()} note="each with its replacement" onClick={() => onOpen({ view: "tokens", flag: "deprecated" })} />
+        <Tile label="Deprecated tokens in use" value={flagCount("deprecated").toLocaleString()} note="each with its replacement" onClick={() => onOpen({ view: "tokens", show: "problems" })} />
       </div>
     </div>
   );
@@ -274,17 +281,31 @@ export function OwnerLink({ owner, name }: { owner?: Owner | undefined; name: st
 
 export const tokenHref = (setId: string, name: string) => `/tokens/${encodeURIComponent(name)}?set=${encodeURIComponent(setId)}`;
 
-type TokenKey = "token" | "tier" | "type" | "uses" | "repos" | "raw" | "components";
-const TOKEN_NUMERIC = new Set<TokenKey>(["uses", "repos", "raw", "components"]);
+type TokenKey = "token" | "tier" | "type" | "uses" | "repos" | "components" | "problem";
+const TOKEN_NUMERIC = new Set<TokenKey>(["uses", "repos", "components"]);
+const COLUMNS = ["preview", "tier", "type", "value", "components", "repos", "uses", "problem"] as const;
+type Column = (typeof COLUMNS)[number];
+const COLUMN_LABEL: Record<Column, string> = { preview: "Preview", tier: "Tier", type: "Type", value: "Value", components: "Components", repos: "Repos", uses: "Uses", problem: "Problem" };
+/** Shown until someone changes them; Preview and Type are off by default (Nate, 2026-12-12). */
+const DEFAULT_COLUMNS: Column[] = ["tier", "value", "components", "repos", "uses", "problem"];
 
-/** T1 · tokens in use. */
-function TokenList({ set, filters, update }: { set: MergedSet; filters: Filters; update: (p: Partial<Filters>) => void }) {
-  const { sortKey, sortDir, toggleSort } = useSort<TokenKey>("raw", "desc", TOKEN_NUMERIC, set.id);
-  const rawFor = new Map<string, number>();
-  for (const r of set.raw.values()) if (r.match.token) rawFor.set(r.match.token, (rawFor.get(r.match.token) ?? 0) + r.count);
-  const flagFor = (name: string) => [...set.flags.values()].find((f) => f.token === name);
+/** T1 · tokens in use: the inventory by default, most used first; "Problems" ranks what to fix. */
+function TokenList({ set, filters, update, commits }: { set: MergedSet; filters: Filters; update: (p: Partial<Filters>) => void; commits: Map<string, string | undefined> }) {
+  const problems = useMemo(() => problemsOf(set), [set]);
+  const worst = useMemo(() => worstProblemByToken(problems), [problems]);
+  const showProblems = filters.show === "problems";
+  const { sortKey, sortDir, toggleSort } = useSort<TokenKey>("uses", "desc", TOKEN_NUMERIC, set.id);
+  const [columnsOpen, setColumnsOpen] = useState(false);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const visible = new Set<Column>(filters.cols ? (filters.cols.split(",").filter((c) => (COLUMNS as readonly string[]).includes(c)) as Column[]) : DEFAULT_COLUMNS);
+  const toggleColumn = (c: Column) => {
+    const next = new Set(visible);
+    if (next.has(c)) next.delete(c);
+    else next.add(c);
+    update({ cols: COLUMNS.filter((x) => next.has(x)).join(",") });
+  };
   const all = [...set.defs.values()]
-    .filter((d) => set.uses.has(d.name) || rawFor.has(d.name))
+    .filter((d) => set.uses.has(d.name) || worst.has(d.name))
     .map((d) => {
       const use = set.uses.get(d.name);
       // One entry per component name: the same component in two repos is listed once here (the token page splits them by repo).
@@ -293,80 +314,112 @@ function TokenList({ set, filters, update }: { set: MergedSet; filters: Filters;
         const prev = byName.get(o.name);
         byName.set(o.name, prev ? { ...prev, count: prev.count + o.count } : o);
       }
-      return { d, use, owners: [...byName.values()], type: tokenType(d), raw: rawFor.get(d.name) ?? 0, flag: flagFor(d.name) };
+      return { d, use, owners: [...byName.values()], type: tokenType(d), problem: worst.get(d.name) };
     });
   const componentNames = [...new Set(all.flatMap((r) => r.owners.map((o) => o.name)))].sort();
   const tiers = TIER_ORDER.filter((t) => all.some((r) => r.d.tier === t));
   const types = [...new Set(all.map((r) => r.type))].sort();
   const q = filters.q.trim().toLowerCase();
-  const rows = sortRows(
-    all.filter(
-      (r) =>
-        (!q || r.d.name.toLowerCase().includes(q) || (r.d.resolved ?? r.d.value).toLowerCase().includes(q) || r.owners.some((o) => o.name.toLowerCase().includes(q))) &&
-        (!filters.tier || r.d.tier === filters.tier) &&
-        (!filters.type || r.type === filters.type) &&
-        (!filters.component || r.owners.some((o) => o.name === filters.component)) &&
-        (!filters.flag || (filters.flag === "direct" ? r.flag?.kind.endsWith("-direct") : r.flag?.kind === filters.flag)),
-    ),
-    sortKey,
-    sortDir,
-    (r, k) =>
-      k === "token" ? r.d.name : k === "tier" ? (r.d.systemTier ?? r.d.tier ?? "") : k === "type" ? r.type : k === "uses" ? (r.use?.count ?? 0) : k === "repos" ? (r.use?.repos.size ?? 0) : k === "components" ? r.owners.length : r.raw,
+  const filtered = all.filter(
+    (r) =>
+      (!showProblems || r.problem) &&
+      (!q || r.d.name.toLowerCase().includes(q) || (r.d.resolved ?? r.d.value).toLowerCase().includes(q) || r.owners.some((o) => o.name.toLowerCase().includes(q))) &&
+      (!filters.tier || r.d.tier === filters.tier) &&
+      (!filters.type || r.type === filters.type) &&
+      (!filters.component || r.owners.some((o) => o.name === filters.component)),
   );
-  const direct = all.filter((r) => r.flag?.kind.endsWith("-direct")).length;
-  const deprecated = all.filter((r) => r.flag?.kind === "deprecated").length;
+  const rows = showProblems
+    ? [...filtered].sort((a, b) => (a.problem?.severity ?? 9) - (b.problem?.severity ?? 9) || (b.problem?.count ?? 0) - (a.problem?.count ?? 0))
+    : sortRows(filtered, sortKey, sortDir, (r, k) =>
+        k === "token" ? r.d.name : k === "tier" ? (r.d.systemTier ?? r.d.tier ?? "") : k === "type" ? r.type : k === "uses" ? (r.use?.count ?? 0) : k === "repos" ? (r.use?.repos.size ?? 0) : k === "components" ? r.owners.length : (r.problem?.severity ?? 9),
+      );
+  const problemCount = all.filter((r) => r.problem).length;
+  const chosen = problems.filter((p) => (selected.size ? selected.has(p.token) : rows.some((r) => r.d.name === p.token)));
   const head = (label: string, key: TokenKey, align?: "right") => (
     <th className={cn("px-3 py-2 font-medium", align && "text-right")} aria-sort={ariaSort(key, sortKey, sortDir)}>
       <SortButton label={label} sortKey={key} current={sortKey} dir={sortDir} onClick={toggleSort} {...(align ? { align } : {})} />
     </th>
   );
+  const col = (c: Column) => !showProblems && visible.has(c);
   return (
     <section className="space-y-3">
       <Toolbar q={filters.q} placeholder="Search tokens, values, components" onSearch={(v) => update({ q: v })}>
+        <Chip on={!showProblems} onClick={() => update({ show: "" })}>
+          All {all.length}
+        </Chip>
+        <Chip on={showProblems} onClick={() => update({ show: "problems" })}>
+          Problems {problemCount}
+        </Chip>
         {tiers.length ? <FilterSelect label="Tier" value={filters.tier} options={tiers} onChange={(v) => update({ tier: v })} /> : null}
         <FilterSelect label="Type" value={filters.type} options={types} onChange={(v) => update({ type: v })} />
         <FilterSelect label="Component" value={filters.component} options={componentNames} onChange={(v) => update({ component: v })} />
-        {direct ? (
-          <Chip on={filters.flag === "direct"} onClick={() => update({ flag: filters.flag === "direct" ? "" : "direct" })}>
-            Used directly {direct}
-          </Chip>
-        ) : null}
-        <Chip on={filters.flag === "deprecated"} onClick={() => update({ flag: filters.flag === "deprecated" ? "" : "deprecated" })}>
-          Deprecated {deprecated}
-        </Chip>
+        {!showProblems ? (
+          <span className="relative">
+            <Chip on={columnsOpen} onClick={() => setColumnsOpen(!columnsOpen)}>
+              Columns ▾
+            </Chip>
+            {columnsOpen ? (
+              <span className="absolute right-0 z-20 mt-1 flex w-44 flex-col gap-1 rounded-lg border border-border bg-background p-2 text-xs shadow-md">
+                {COLUMNS.map((c) => (
+                  <label key={c} className="flex items-center gap-2 rounded px-1 py-0.5 hover:bg-muted">
+                    <input type="checkbox" checked={visible.has(c)} onChange={() => toggleColumn(c)} />
+                    {COLUMN_LABEL[c]}
+                  </label>
+                ))}
+              </span>
+            ) : null}
+          </span>
+        ) : (
+          <span className="ml-auto">
+            <CopyFixPrompt
+              set={set}
+              problems={chosen}
+              commits={commits}
+              primary
+              label={selected.size ? `Copy fix prompt for ${selected.size} selected` : `Copy fix prompt for all ${rows.length}`}
+            />
+          </span>
+        )}
       </Toolbar>
       <p className="text-xs text-muted-foreground">
-        {rows.length} of {all.length} tokens in use{set.adapter === "css-vars" ? "" : `, from ${set.tokenCount} in the set`}
+        {showProblems
+          ? `${rows.length} ${rows.length === 1 ? "token has" : "tokens have"} a problem. Ranked: will break, then fix (colours used directly first, then hard-coded values with an exact token, then other globals), then review.`
+          : `${rows.length} of ${all.length} tokens in use${set.adapter === "css-vars" ? "" : `, from ${set.tokenCount} in the set`}. Most used first.`}
       </p>
       <div className="overflow-x-auto rounded-lg border border-border">
         <table className="w-full text-sm">
           <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
-            <tr>
-              {head("Token", "token")}
-              {head("Tier", "tier")}
-              {head("Type", "type")}
-              <th className="px-3 py-2 font-medium">Value</th>
-              {head("Components", "components")}
-              {head("Repos", "repos", "right")}
-              {head("Uses", "uses", "right")}
-              {head("Raw matches", "raw", "right")}
-              <th className="px-3 py-2 font-medium">Flag</th>
-            </tr>
+            {showProblems ? (
+              <tr>
+                <th className="w-8 px-3 py-2">
+                  <span className="sr-only">Select</span>
+                </th>
+                <th className="px-3 py-2 font-medium">Severity</th>
+                <th className="px-3 py-2 font-medium">Token</th>
+                <th className="px-3 py-2 font-medium">Components</th>
+                <th className="px-3 py-2 font-medium">What to do</th>
+                <th className="px-3 py-2">
+                  <span className="sr-only">Copy</span>
+                </th>
+              </tr>
+            ) : (
+              <tr>
+                {col("preview") ? <th className="px-3 py-2 font-medium">Preview</th> : null}
+                {head("Token", "token")}
+                {col("tier") ? head("Tier", "tier") : null}
+                {col("type") ? head("Type", "type") : null}
+                {col("value") ? <th className="px-3 py-2 font-medium">Value</th> : null}
+                {col("components") ? head("Components", "components") : null}
+                {col("repos") ? head("Repos", "repos", "right") : null}
+                {col("uses") ? head("Uses", "uses", "right") : null}
+                {col("problem") ? head("Problem", "problem") : null}
+              </tr>
+            )}
           </thead>
           <tbody>
-            {rows.slice(0, 300).map((r) => (
-              <tr key={r.d.name} className="border-t border-border/70 align-top">
-                <td className="px-3 py-2">
-                  <Link href={tokenHref(set.id, r.d.name)} className="break-all font-mono text-xs font-medium hover:underline">
-                    {r.d.name}
-                  </Link>
-                </td>
-                <td className="px-3 py-2 text-xs capitalize text-muted-foreground">{r.d.systemTier ?? r.d.tier ?? "–"}</td>
-                <td className="px-3 py-2 text-xs text-muted-foreground">{r.type}</td>
-                <td className="px-3 py-2 text-xs">
-                  <Value value={r.d.resolved ?? r.d.value} />
-                </td>
-                <td className="px-3 py-2 text-xs">
+            {rows.slice(0, 300).map((r) => {
+              const components = (
+                <>
                   {r.owners.slice(0, 3).map((o, i) => (
                     <Fragment key={`${o.name}-${i}`}>
                       {i ? ", " : ""}
@@ -374,20 +427,73 @@ function TokenList({ set, filters, update }: { set: MergedSet; filters: Filters;
                     </Fragment>
                   ))}
                   {r.owners.length > 3 ? <span className="text-muted-foreground"> +{r.owners.length - 3}</span> : null}
-                </td>
-                <td className="px-3 py-2 text-right text-xs tabular-nums">{r.use?.repos.size ?? 0}</td>
-                <td className="px-3 py-2 text-right text-xs tabular-nums">{r.use?.count ?? 0}</td>
-                <td className={cn("px-3 py-2 text-right text-xs tabular-nums", r.raw ? "font-medium text-status-warn-text" : "text-muted-foreground")}>{r.raw}</td>
-                <td className="px-3 py-2 text-xs">
-                  {r.flag ? (
-                    <span className="text-status-warn-text">
-                      {r.flag.kind === "deprecated" ? "deprecated" : "used directly"}
-                      {r.flag.suggest[0] ? ` → ${r.flag.suggest[0]}` : ""}
-                    </span>
+                </>
+              );
+              const tokenLink = (
+                <Link href={tokenHref(set.id, r.d.name)} className="break-all font-mono text-xs font-medium hover:underline">
+                  {r.d.name}
+                </Link>
+              );
+              if (showProblems && r.problem) {
+                const tokenProblems = problems.filter((p) => p.token === r.d.name);
+                return (
+                  <tr key={r.d.name} className="border-t border-border/70 align-top">
+                    <td className="px-3 py-2">
+                      <input
+                        type="checkbox"
+                        aria-label={`Select ${r.d.name}`}
+                        checked={selected.has(r.d.name)}
+                        onChange={() => {
+                          const next = new Set(selected);
+                          if (next.has(r.d.name)) next.delete(r.d.name);
+                          else next.add(r.d.name);
+                          setSelected(next);
+                        }}
+                      />
+                    </td>
+                    <td className="px-3 py-2">
+                      <SeverityLabel severity={r.problem.severity} />
+                    </td>
+                    <td className="px-3 py-2">{tokenLink}</td>
+                    <td className="px-3 py-2 text-xs">{components}</td>
+                    <td className="px-3 py-2 text-xs">{r.problem.action}</td>
+                    <td className="px-3 py-2 text-right">
+                      <CopyFixPrompt set={set} problems={tokenProblems} commits={commits} label="Copy prompt" preview={false} />
+                    </td>
+                  </tr>
+                );
+              }
+              return (
+                <tr key={r.d.name} className="border-t border-border/70 align-top">
+                  {col("preview") ? (
+                    <td className="px-3 py-2">
+                      <TokenPreview def={r.d} />
+                    </td>
                   ) : null}
-                </td>
-              </tr>
-            ))}
+                  <td className="px-3 py-2">{tokenLink}</td>
+                  {col("tier") ? <td className="px-3 py-2 text-xs capitalize text-muted-foreground">{r.d.systemTier ?? r.d.tier ?? "–"}</td> : null}
+                  {col("type") ? <td className="px-3 py-2 text-xs text-muted-foreground">{r.type}</td> : null}
+                  {col("value") ? (
+                    <td className="px-3 py-2 text-xs">
+                      <Value value={r.d.resolved ?? r.d.value} />
+                    </td>
+                  ) : null}
+                  {col("components") ? <td className="px-3 py-2 text-xs">{components}</td> : null}
+                  {col("repos") ? <td className="px-3 py-2 text-right text-xs tabular-nums">{r.use?.repos.size ?? 0}</td> : null}
+                  {col("uses") ? <td className="px-3 py-2 text-right text-xs tabular-nums">{r.use?.count ?? 0}</td> : null}
+                  {col("problem") ? (
+                    <td className="px-3 py-2 text-xs">
+                      {r.problem ? (
+                        <span className="inline-flex flex-wrap items-center gap-2">
+                          <SeverityLabel severity={r.problem.severity} />
+                          <span className="text-status-warn-text">{r.problem.action}</span>
+                        </span>
+                      ) : null}
+                    </td>
+                  ) : null}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -408,10 +514,10 @@ const ownerNamesOf = (r: MergedRaw) => {
 };
 
 /** T2 · hard-coded values. */
-function RawList({ set, filters, update }: { set: MergedSet; filters: Filters; update: (p: Partial<Filters>) => void }) {
+function RawList({ set, filters, update, commits }: { set: MergedSet; filters: Filters; update: (p: Partial<Filters>) => void; commits: Map<string, string | undefined> }) {
+  const problems = useMemo(() => problemsOf(set), [set]);
   const { sortKey, sortDir, toggleSort } = useSort<RawKey>("count", "desc", RAW_NUMERIC, set.id);
   const [open, setOpen] = useState<string | null>(null);
-  const [flagged, setFlagged] = useState<Set<string>>(new Set());
   const all = [...set.raw.values()];
   const componentNames = [...new Set(all.flatMap(ownerNamesOf))].sort();
   const types = [...new Set(all.map((r) => r.type))].sort();
@@ -497,20 +603,8 @@ function RawList({ set, filters, update }: { set: MergedSet; filters: Filters; u
                       )}
                     </td>
                     <td className="px-3 py-2 text-right text-xs">
-                      {r.match.kind === "close" ? (
-                        <button
-                          type="button"
-                          aria-pressed={flagged.has(r.key)}
-                          onClick={() => {
-                            const next = new Set(flagged);
-                            if (next.has(r.key)) next.delete(r.key);
-                            else next.add(r.key);
-                            setFlagged(next);
-                          }}
-                          className={cn("rounded-md border px-2 py-0.5", flagged.has(r.key) ? "border-status-warn-text bg-status-warn-tint text-status-warn-text" : "border-border")}
-                        >
-                          {flagged.has(r.key) ? "Flagged" : "Flag to fix"}
-                        </button>
+                      {r.match.token && r.match.kind !== "none" ? (
+                        <CopyFixPrompt set={set} problems={problems.filter((p) => p.value === r.value && p.use === r.match.token)} commits={commits} label="Copy prompt" preview={false} />
                       ) : null}
                     </td>
                   </tr>
@@ -533,7 +627,6 @@ function RawList({ set, filters, update }: { set: MergedSet; filters: Filters; u
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-muted-foreground">Flags last for this visit only in the preview.</p>
     </section>
   );
 }

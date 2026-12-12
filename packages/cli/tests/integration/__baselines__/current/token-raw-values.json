@@ -387,7 +387,9 @@
           "style file"
         ],
         "match": {
-          "kind": "none"
+          "kind": "close",
+          "token": "--spacing-24",
+          "distance": 4
         }
       },
       {

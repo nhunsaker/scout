@@ -100,7 +100,7 @@ export function DetailTabs({
         {tab === "usage" ? (
           <UsageTab detail={detail} source={source} />
         ) : tab === "tokens" && tokens ? (
-          <ComponentTokensTab repoTokens={tokens} componentId={detail.componentId} />
+          <ComponentTokensTab repoTokens={tokens} componentId={detail.componentId} componentName={detail.displayName} />
         ) : (
           <CompositionTab detail={detail} graph={graph} />
         )}

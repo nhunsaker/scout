@@ -39,7 +39,7 @@ export type FactScan<T = ComponentFact> = {
 type RowKey = { scanId: string; ordinal: number };
 export type RepoViewRow = RowKey & { kind: "repo"; meta: ScanArtifact["meta"]; findings: ScanFinding[] };
 /** Design tokens (preview): the scan's `tokens` section, when it has one. */
-export type TokensViewRow = RowKey & { kind: "tokens"; repoId: string; tokens: NonNullable<ScanArtifact["tokens"]> };
+export type TokensViewRow = RowKey & { kind: "tokens"; repoId: string; commit?: string; tokens: NonNullable<ScanArtifact["tokens"]> };
 export type ComponentFactRow = RowKey & { kind: "component"; componentId: string; fact: ComponentFact };
 export type PackageContributionRow = RowKey & {
   kind: "package";
@@ -218,7 +218,7 @@ export function* deriveReadModelRows(artifact: ScanArtifact, context: Projection
     yield { kind: "occurrence", scanId, ordinal, componentId, occurrence: deriveOccurrenceRow(occurrence, context.names) };
   }
   yield* deriveGraphRows(context);
-  if (artifact.tokens) yield { kind: "tokens", scanId, ordinal: 0, repoId: artifact.meta.repo.id, tokens: artifact.tokens };
+  if (artifact.tokens) yield { kind: "tokens", scanId, ordinal: 0, repoId: artifact.meta.repo.id, commit: artifact.meta.repo.commit, tokens: artifact.tokens };
 }
 
 /** The detail row for one component; `selector` is its component id. */

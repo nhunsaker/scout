@@ -22,6 +22,8 @@ export interface Token {
   /** Scout's tier, when known or detected. */
   tier?: Tier;
   deprecated?: { replacement?: string };
+  /** Resolved values in the set's other modes (PIE: highcontrast, dark, highcontrast-dark). */
+  modes?: Record<string, string>;
   file?: string;
   resolved?: { color?: Rgba; px?: number; ms?: number; literal: string };
 }
@@ -106,6 +108,29 @@ export function loadPie(dir: string): TokenSet {
     if (sys) {
       t.systemTier = sys;
       t.tier = sys === "global" ? "primitive" : "semantic";
+    }
+  }
+  // Other modes: PIE's tokens.json holds each alias's resolved value per mode
+  // (`#000|0.76` is a colour with an alpha).
+  const pieColor = (v: string) => {
+    const [hexPart = "", alpha] = v.split("|");
+    if (alpha === undefined) return hexPart;
+    const h = hexPart.replace("#", "");
+    const full = h.length === 3 ? [...h].map((c) => c + c).join("") : h;
+    const n = (i: number) => Number.parseInt(full.slice(i, i + 2), 16);
+    return `rgba(${n(0)}, ${n(2)}, ${n(4)}, ${alpha})`;
+  };
+  for (const [group, tiers] of Object.entries(json.theme.jet)) {
+    const alias = (tiers as { alias?: Record<string, Record<string, unknown>> & { dark?: unknown } }).alias;
+    if (!alias?.dark) continue;
+    for (const [mode, entries] of Object.entries(alias)) {
+      if (mode === "default" || !entries || typeof entries !== "object") continue;
+      for (const [key, value] of Object.entries(entries)) {
+        if (typeof value !== "string") continue;
+        const tok = tokens.get(`--dt-${group}-${key}`);
+        if (!tok) continue;
+        tok.modes = { ...(tok.modes ?? {}), [mode]: group === "color" ? pieColor(value) : value };
+      }
     }
   }
   // Deprecation from the metadata file.

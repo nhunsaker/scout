@@ -63,7 +63,7 @@ export type ScanFallback = { repoId: string; skipped: SkippedScan[]; shownScanId
 export type SkippedScans = { fallbacks: ScanFallback[]; gaps: (SkippedScan & { repoId: string })[] };
 
 /** One repo's latest scan as the Tokens page reads it. */
-export type RepoTokens = { repoId: string; scanId: string; committedAt: string; tokens: NonNullable<import("@scoutui/scan-format").ScanArtifact["tokens"]> | null };
+export type RepoTokens = { repoId: string; scanId: string; committedAt: string; commit?: string; tokens: NonNullable<import("@scoutui/scan-format").ScanArtifact["tokens"]> | null };
 
 export interface StorageDriver {
   withReadSnapshot<T>(fn: (driver: StorageDriver) => Promise<T>): Promise<T>;

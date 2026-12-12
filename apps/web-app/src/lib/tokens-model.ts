@@ -163,3 +163,104 @@ export function suggestionOrder(names: readonly string[], usesOf: (name: string)
   const plainness = (n: string) => (n.match(/-(link|strong|italic|hover|active|pressed|disabled)\b/g) ?? []).length;
   return [...names].sort((a, b) => usesOf(b) - usesOf(a) || plainness(a) - plainness(b) || a.length - b.length || a.localeCompare(b));
 }
+
+/** How serious a problem is (FigJam "who each view is for", V2): 1 will break … 5 review. */
+export type Severity = 1 | 2 | 3 | 4 | 5;
+export const SEVERITY_LABEL: Record<Severity, "Will break" | "Fix" | "Review"> = { 1: "Will break", 2: "Fix", 3: "Fix", 4: "Fix", 5: "Review" };
+
+/** One thing to fix, about one token: what is wrong, what to use instead, and where. */
+export type Problem = {
+  severity: Severity;
+  kind: "deprecated" | "direct" | "hard-coded" | "close";
+  /** The token the problem is about: the one used wrongly, or the one a hard-coded value should become. */
+  token: string;
+  /** What to use instead (the replacement or suggested alias), or the token itself for hard-coded values. */
+  use: string;
+  /** For hard-coded values: the value written now. */
+  value?: string;
+  count: number;
+  places: Place[];
+  /** Short action for lists, e.g. "used directly 4× → use --dt-font-caption-size". */
+  action: string;
+};
+
+/**
+ * The set's problems, most serious first: deprecated tokens (will break), a
+ * colour global used directly (it doesn't follow dark or high-contrast modes),
+ * hard-coded values with an exact token, other globals used directly, then
+ * close matches to review. Hard-coded values with no token aren't problems.
+ */
+export function problemsOf(set: MergedSet): Problem[] {
+  const usesOf = (n: string) => set.uses.get(n)?.count ?? 0;
+  const out: Problem[] = [];
+  for (const f of set.flags.values()) {
+    const def = set.defs.get(f.token);
+    const use = suggestionOrder(f.suggest, usesOf)[0] ?? "";
+    if (f.kind === "deprecated") {
+      out.push({ severity: 1, kind: "deprecated", token: f.token, use, count: f.count, places: f.places, action: `deprecated, used ${f.count}×${use ? ` → use ${use}` : ""}` });
+    } else if (f.kind.endsWith("-direct")) {
+      const colour = def ? tokenType(def) === "color" : false;
+      out.push({ severity: colour ? 2 : 4, kind: "direct", token: f.token, use, count: f.count, places: f.places, action: `used directly ${f.count}×${use ? ` → use ${use}` : ""}` });
+    }
+  }
+  for (const r of set.raw.values()) {
+    if (!r.match.token || r.match.kind === "none") continue;
+    const close = r.match.kind === "close";
+    out.push({
+      severity: close ? 5 : 3, kind: close ? "close" : "hard-coded", token: r.match.token, use: r.match.token, value: r.value, count: r.count, places: r.places,
+      action: close ? `${r.count} hard-coded ${r.value} is close to it (${r.match.distance}); check before swapping` : `${r.count} hard-coded ${r.value} could use it`,
+    });
+  }
+  return out.sort((a, b) => a.severity - b.severity || b.count - a.count || a.token.localeCompare(b.token));
+}
+
+/** The most serious problem per token, for the inventory's Problem column. */
+export function worstProblemByToken(problems: Problem[]): Map<string, Problem> {
+  const m = new Map<string, Problem>();
+  for (const p of problems) if (!m.has(p.token)) m.set(p.token, p);
+  return m;
+}
+
+/**
+ * Prompts a team pastes into its coding agent to fix problems, one per repo
+ * (an agent works in one repo at a time). Plain text from the scan: file
+ * paths, lines, token names and values. Scout itself changes no code.
+ */
+export function fixPrompts(problems: Problem[], ctx: { setName: string; version?: string; commits: Map<string, string | undefined> }): { repo: string; text: string; problems: number; places: number }[] {
+  const repos = [...new Set(problems.flatMap((p) => p.places.map((pl) => pl.repo)))];
+  return repos.map((repo) => {
+    const mine = problems.map((p) => ({ ...p, places: p.places.filter((pl) => pl.repo === repo) })).filter((p) => p.places.length);
+    const commit = ctx.commits.get(repo);
+    const set = `${ctx.setName}${ctx.version ? ` design tokens ${ctx.version}` : " design tokens"}`;
+    const lines: string[] = [];
+    lines.push(`Fix design token problems found by Scout in ${repo} (${set}).`, "");
+    lines.push("Context");
+    if (mine.some((p) => p.kind === "direct")) {
+      lines.push(
+        `- ${ctx.setName} has primitive (global) tokens, which are raw values, and semantic (alias) tokens, which are named for a purpose and point at a global. Its rule: use the semantic tokens; don't use globals directly.`,
+        "- Each replacement for a global below points at that same global, so the rendered value stays the same in the default mode.",
+      );
+    }
+    if (mine.some((p) => p.kind === "deprecated")) lines.push(`- Deprecated tokens will be removed from ${ctx.setName}; each has a named replacement.`);
+    if (mine.some((p) => p.kind === "hard-coded" || p.kind === "close")) lines.push("- Hard-coded values should come from the token with the same value, so they follow theme and mode changes.");
+    lines.push("", `Changes${commit ? ` (from the scan of commit ${commit.slice(0, 7)}; lines may have moved since)` : " (lines may have moved since the scan)"}`);
+    mine.forEach((p, i) => {
+      const head =
+        p.kind === "deprecated" ? `Replace the deprecated var(${p.token}) with var(${p.use}):`
+          : p.kind === "direct" ? `Replace var(${p.token}) with var(${p.use}):`
+            : p.kind === "close" ? `Replace the hard-coded ${p.value} with var(${p.use}) (close, not equal; check the result looks right before keeping it):`
+              : `Replace the hard-coded ${p.value} with var(${p.use}):`;
+      lines.push(`${i + 1}. ${head}`);
+      for (const pl of p.places) lines.push(`   - ${pl.file}:${pl.lines.join(", ")}${pl.owners.length ? ` (${pl.owners.map((o) => o.name).join(", ")})` : ""}`);
+      if (p.kind === "direct" && /font-size|line-height|size-\d/.test(p.token)) lines.push("   Keep any surrounding calc(... * 1px): the replacement is unitless, like the original.");
+    });
+    lines.push(
+      "",
+      "Rules",
+      "- Change only these lines. Don't reformat or touch anything else.",
+      "- If a line no longer has the token or value named, skip it and say so.",
+      "- Run the project's lint and tests, then list what you changed, file by file.",
+    );
+    return { repo, text: lines.join("\n"), problems: mine.length, places: mine.reduce((n, p) => n + p.places.length, 0) };
+  });
+}

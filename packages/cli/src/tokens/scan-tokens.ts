@@ -92,6 +92,23 @@ function applyTierMap(set: TokenSet, tiers: NonNullable<TokensConfig["tiers"]>):
   set.tiersSource = "declared";
 }
 
+/** The CSS property a Tailwind utility sets, so a class is matched like the declaration it stands for. */
+const TW_PROPERTY: Record<string, string> = {
+  p: "padding", px: "padding", py: "padding", pt: "padding", pr: "padding", pb: "padding", pl: "padding", ps: "padding", pe: "padding",
+  m: "margin", mx: "margin", my: "margin", mt: "margin", mr: "margin", mb: "margin", ml: "margin", ms: "margin", me: "margin",
+  gap: "gap", "gap-x": "gap", "gap-y": "gap", "space-x": "margin", "space-y": "margin",
+  rounded: "border-radius", "rounded-t": "border-radius", "rounded-b": "border-radius", "rounded-l": "border-radius", "rounded-r": "border-radius",
+  "rounded-tl": "border-radius", "rounded-tr": "border-radius", "rounded-bl": "border-radius", "rounded-br": "border-radius",
+  leading: "line-height", bg: "background-color", border: "border-color", ring: "outline-color", fill: "fill", stroke: "stroke", outline: "outline-color",
+};
+function cssPropertyOf(property: string, type: string): string {
+  if (!property.startsWith("tw:")) return property;
+  const utility = property.slice(3);
+  // `text-[14px]` is a font size; `text-[#333]` a colour.
+  if (utility === "text") return type === "color" ? "color" : "font-size";
+  return TW_PROPERTY[utility] ?? utility;
+}
+
 export async function scanTokens(opts: ScanTokensOptions): Promise<TokensSection> {
   const remBase = opts.tokens.remBase ?? 16;
   const skip = (opts.tokens.skipFolders ?? DEFAULT_SKIP_FOLDERS).map(globToRegExp);
@@ -213,7 +230,7 @@ export async function scanTokens(opts: ScanTokensOptions): Promise<TokensSection
           ? literalTokens.has(r.normalized)
             ? { kind: "exact" as const, token: literalTokens.get(r.normalized) ?? "", alternatives: 1 }
             : { kind: "none" as const, alternatives: 0 }
-          : matcher.match(r.type, r.normalized, r.property.startsWith("tw:") ? r.property.slice(3) : r.property);
+          : matcher.match(r.type, r.normalized, cssPropertyOf(r.property, r.type));
       g = {
         type: r.type,
         value: r.normalized,
@@ -269,6 +286,7 @@ export async function scanTokens(opts: ScanTokensOptions): Promise<TokensSection
           ...(t.systemTier ? { systemTier: t.systemTier } : {}),
           ...(t.deprecated ? { deprecated: t.deprecated.replacement ? { replacement: t.deprecated.replacement } : {} } : {}),
           ...(t.resolved?.literal && t.resolved.literal !== t.value ? { resolved: t.resolved.literal } : {}),
+          ...(t.modes ? { modes: t.modes } : {}),
         })),
       },
     ],

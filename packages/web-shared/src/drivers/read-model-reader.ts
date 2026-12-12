@@ -183,12 +183,15 @@ export class ReadModelReader {
   }
 
   /** Design tokens (preview): each scan's tokens section, or null when the scan didn't read tokens. */
-  async tokenViews(scans: ScanSelection[]): Promise<{ scanId: string; repoId: string; committedAt: string; tokens: TokensViewRow["tokens"] | null }[]> {
+  async tokenViews(scans: ScanSelection[]): Promise<{ scanId: string; repoId: string; committedAt: string; commit?: string; tokens: TokensViewRow["tokens"] | null }[]> {
     if (!scans.length) return [];
     const { rows } = await this.client.query<{ payload: TokensViewRow }>(
       "SELECT payload FROM scan_token_views WHERE scan_id = ANY($1::text[])", [scans.map(scan => scan.scan_id)]);
-    const byId = new Map(rows.map(row => [row.payload.scanId, row.payload.tokens]));
-    return scans.map(scan => ({ scanId: scan.scan_id, repoId: scan.repo_id, committedAt: new Date(scan.committed_at).toISOString(), tokens: byId.get(scan.scan_id) ?? null }));
+    const byId = new Map(rows.map(row => [row.payload.scanId, row.payload]));
+    return scans.map(scan => {
+      const view = byId.get(scan.scan_id);
+      return { scanId: scan.scan_id, repoId: scan.repo_id, committedAt: new Date(scan.committed_at).toISOString(), ...(view?.commit ? { commit: view.commit } : {}), tokens: view?.tokens ?? null };
+    });
   }
 
   async facts<K extends keyof ComponentFact>(scans: ScanSelection[], fields: readonly K[], selector?: { componentId: string } | { packageName: string }): Promise<FactScan<Pick<ComponentFact, K>>[]> {

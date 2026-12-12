@@ -6,11 +6,13 @@ import { TriangleAlert } from "lucide-react";
 import type { RepoTokens } from "@scoutui/web-shared";
 import { BackLink } from "@/components/ui/back-link";
 import { Badge } from "@/components/ui/badge";
-import { chainOf, GLOBAL_STYLES, type MergedFlag, mergeTokens, ownerHref, ownersOfUse, suggestionOrder, tokenType } from "@/lib/tokens-model";
+import { chainOf, type Def, GLOBAL_STYLES, type MergedFlag, type MergedSet, mergeTokens, ownerHref, ownersOfUse, problemsOf, suggestionOrder, tokenType } from "@/lib/tokens-model";
+import { CopyFixPrompt } from "./fix-prompt";
 import { OwnerLink, tokenHref, Value } from "./tokens-explorer";
 
 export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token: string; setId: string }) {
   const sets = useMemo(() => mergeTokens(repos), [repos]);
+  const commits = useMemo(() => new Map(repos.map((r) => [r.repoId, r.commit])), [repos]);
   const set = sets.find((s) => s.id === setId) ?? sets.find((s) => s.defs.has(token));
   const back = `/tokens${set ? `?set=${encodeURIComponent(set.id)}` : ""}`;
   const head = set?.defs.get(token);
@@ -53,7 +55,7 @@ export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token:
       </header>
 
       {flags.map((f) => (
-        <FlagCallout key={f.kind} flag={f} setId={set.id} setName={set.name} usesOf={(n) => set.uses.get(n)?.count ?? 0} />
+        <FlagCallout key={f.kind} flag={f} set={set} commits={commits} usesOf={(n) => set.uses.get(n)?.count ?? 0} />
       ))}
 
       <section className="space-y-2">
@@ -86,6 +88,7 @@ export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token:
         </ol>
       </section>
 
+        <ModesTable token={head} suggestion={flags.find((f) => f.kind.endsWith("-direct")) ? set.defs.get(suggestionOrder(flags.find((f) => f.kind.endsWith("-direct"))?.suggest ?? [], (n) => set.uses.get(n)?.count ?? 0)[0] ?? "") : undefined} literal={literal} />
         <section className="space-y-6">
           <div className="space-y-2">
             <h2 className="text-sm font-medium">
@@ -153,7 +156,9 @@ export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token:
  * same box. An alias the repos already use is suggested first, so the team's
  * habit wins; otherwise the plainest name (no link, strong or italic).
  */
-function FlagCallout({ flag, setId, setName, usesOf }: { flag: MergedFlag; setId: string; setName: string; usesOf: (name: string) => number }) {
+function FlagCallout({ flag, set, commits, usesOf }: { flag: MergedFlag; set: MergedSet; commits: Map<string, string | undefined>; usesOf: (name: string) => number }) {
+  const setId = set.id;
+  const setName = set.name;
   const options = suggestionOrder(flag.suggest, usesOf);
   const [best, ...rest] = options;
   const why = (n: string) => (usesOf(n) ? `used ${usesOf(n)}× here` : n === best ? "plainest name" : "not used here");
@@ -178,6 +183,11 @@ function FlagCallout({ flag, setId, setName, usesOf }: { flag: MergedFlag; setId
               {open ? "Hide" : `+${rest.length}`} other {rest.length === 1 ? "alias" : "aliases"} {open ? "▴" : "▾"}
             </button>
           ) : null}
+        </div>
+      ) : null}
+      {flag.places.length ? (
+        <div className="pl-9">
+          <CopyFixPrompt set={set} problems={problemsOf(set).filter((p) => p.token === flag.token && p.kind !== "hard-coded" && p.kind !== "close")} commits={commits} primary />
         </div>
       ) : null}
       {open && rest.length ? (
@@ -218,5 +228,70 @@ function FlagCallout({ flag, setId, setName, usesOf }: { flag: MergedFlag; setId
         </div>
       ) : null}
     </div>
+  );
+}
+
+const MODES = [
+  ["default", "Default"],
+  ["highcontrast", "High contrast"],
+  ["dark", "Dark"],
+  ["highcontrast-dark", "High contrast dark"],
+] as const;
+
+/**
+ * What the token looks like in each mode (FigJam "token previews", P2), next
+ * to the suggested alias when the token is used directly: a global stays the
+ * same in every mode, while its alias can change (PIE: --dt-color-white stays
+ * #fff in dark mode; --dt-color-container-default turns #2b2a28).
+ */
+function ModesTable({ token, suggestion, literal }: { token: Def; suggestion: Def | undefined; literal: Def | undefined }) {
+  if (tokenType(token) !== "color") return null;
+  const valueIn = (d: Def | undefined, mode: string, fallback?: string) => (mode === "default" ? (d?.resolved ?? d?.value ?? fallback) : (d?.modes?.[mode] ?? d?.resolved ?? fallback ?? d?.value));
+  const own = (mode: string) => valueIn(token, mode, literal?.value);
+  const anyModes = token.modes || suggestion?.modes;
+  if (!anyModes) return null;
+  return (
+    <section className="space-y-2">
+      <h2 className="text-sm font-medium">In each mode</h2>
+      <table className="text-sm">
+        <thead className="text-left text-xs text-muted-foreground">
+          <tr>
+            <th className="py-1 pr-6 font-medium">Mode</th>
+            <th className="py-1 pr-6 font-medium font-mono">{token.name}</th>
+            {suggestion ? <th className="py-1 pr-6 font-medium font-mono">{suggestion.name} (suggested)</th> : null}
+          </tr>
+        </thead>
+        <tbody>
+          {MODES.map(([mode, label]) => {
+            const a = own(mode);
+            const b = suggestion ? valueIn(suggestion, mode) : undefined;
+            return (
+              <tr key={mode} className="border-t border-border/70">
+                <td className="py-2 pr-6 text-xs">{label}</td>
+                <td className="py-2 pr-6">
+                  <ModeSwatch value={a} />
+                </td>
+                {suggestion ? (
+                  <td className="py-2 pr-6">
+                    <ModeSwatch value={b} />
+                    {b && a && b !== a ? <span className="ml-3 text-xs text-status-warn-text">differs: the token used now doesn't follow this mode</span> : null}
+                  </td>
+                ) : null}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </section>
+  );
+}
+
+function ModeSwatch({ value }: { value: string | undefined }) {
+  if (!value) return <span className="text-xs text-muted-foreground">–</span>;
+  return (
+    <span className="inline-flex items-center gap-2 font-mono text-xs">
+      <span className="inline-block h-6 w-12 rounded border border-border" style={{ background: value }} />
+      {value}
+    </span>
   );
 }

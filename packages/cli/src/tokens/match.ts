@@ -68,14 +68,19 @@ export function makeMatcher(set: TokenSet): Matcher {
           const best = rankTokens(exact, property)[0];
           return { kind: "exact", ...(best ? { token: best.name } : {}), distance: 0, alternatives: exact.length };
         }
-        if (type === "dimension") {
-          const limit = Math.min(CLOSE_PX, Math.abs(v) * CLOSE_RATIO);
+        if (type === "dimension" && fits.length) {
+          // A value inside the scale of its kind of token (a 12px radius between the
+          // 10px and 16px radius tokens) gets the nearest step as a close match. Past
+          // either end of the scale, only a small gap counts: CLOSE_PX or CLOSE_RATIO.
+          const values = fits.map(val).filter((n) => Number.isFinite(n));
+          const inside = values.length > 1 && v > Math.min(...values) && v < Math.max(...values);
+          const limit = inside ? Number.POSITIVE_INFINITY : Math.min(CLOSE_PX, Math.abs(v) * CLOSE_RATIO);
           const close = fits
             .map((t) => ({ t, d: Math.abs(val(t) - v) }))
             .filter((s) => s.d <= limit)
-            .sort((a, b) => a.d - b.d || tierScore(b.t) - tierScore(a.t));
+            .sort((a, b) => a.d - b.d || tierScore(b.t) - tierScore(a.t) || val(a.t) - val(b.t));
           const best = close[0];
-          if (best) return { kind: "close", token: best.t.name, distance: best.d, alternatives: close.length };
+          if (best) return { kind: "close", token: best.t.name, distance: Math.round(best.d * 100) / 100, alternatives: close.length };
         }
         return { kind: "none", alternatives: 0 };
       }

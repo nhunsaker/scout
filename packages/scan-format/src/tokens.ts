@@ -23,6 +23,8 @@ export const tokenDefinitionSchema = z.object({
   deprecated: z.object({ replacement: name.optional() }).optional(),
   /** The resolved literal, after following aliases, in the default mode. */
   resolved: z.string().optional(),
+  /** The resolved value in each other mode the set defines (PIE: highcontrast, dark, highcontrast-dark), when it has them. */
+  modes: z.record(z.string(), z.string()).optional(),
 });
 
 export const tokenSetSchema = z.object({
