@@ -31,8 +31,9 @@ export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token:
   const placesByOwner = new Map<string, string[]>();
   for (const f of flags)
     for (const p of f.places) {
-      const name = p.owners[0]?.name ?? GLOBAL_STYLES;
-      placesByOwner.set(name, [...(placesByOwner.get(name) ?? []), `${p.file}:${p.lines.join(", ")}`]);
+      // Keyed by repo and component: the same component name in two repos keeps its own places.
+      const key = p.owners[0] ? `${p.repo}|${p.owners[0].name}` : GLOBAL_STYLES;
+      placesByOwner.set(key, [...(placesByOwner.get(key) ?? []), `${p.file}:${p.lines.join(", ")}`]);
     }
 
   return (
@@ -71,36 +72,35 @@ export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token:
         </div>
       ))}
 
-      <div className="grid gap-8 lg:grid-cols-[18rem_1fr]">
-        <section className="space-y-2">
-          <h2 className="text-sm font-medium">How it resolves</h2>
-          <ol className="space-y-1">
-            {chain.map((d, i) => (
-              <li key={d.name}>
-                <div className="rounded-lg border border-border bg-muted/40 p-3">
-                  <p className="text-xs capitalize text-muted-foreground">{d.systemTier ?? d.tier ?? "variable"}</p>
-                  {d.name === token ? (
-                    <p className="break-all font-mono text-sm font-medium">{d.name}</p>
-                  ) : (
-                    <Link href={tokenHref(set.id, d.name)} className="break-all font-mono text-sm font-medium hover:underline">
-                      {d.name}
-                    </Link>
-                  )}
-                  {i === chain.length - 1 ? (
-                    <p className="mt-1 text-xs">
-                      <Value value={d.value} />
-                    </p>
-                  ) : null}
-                </div>
-                {i < chain.length - 1 ? (
-                  <p aria-hidden className="py-0.5 pl-4 text-muted-foreground">
-                    ↓
+      <section className="space-y-2">
+        <h2 className="text-sm font-medium">How it resolves</h2>
+        <ol className="flex flex-wrap items-center gap-2">
+          {chain.map((d, i) => (
+            <li key={d.name} className="flex items-center gap-2">
+              <div className="min-w-56 rounded-lg border border-border bg-muted/40 p-3">
+                <p className="text-xs capitalize text-muted-foreground">{d.systemTier ?? d.tier ?? "variable"}</p>
+                {d.name === token ? (
+                  <p className="break-all font-mono text-sm font-medium">{d.name}</p>
+                ) : (
+                  <Link href={tokenHref(set.id, d.name)} className="break-all font-mono text-sm font-medium hover:underline">
+                    {d.name}
+                  </Link>
+                )}
+                {i === chain.length - 1 ? (
+                  <p className="mt-1 text-xs">
+                    <Value value={d.value} />
                   </p>
                 ) : null}
-              </li>
-            ))}
-          </ol>
-        </section>
+              </div>
+              {i < chain.length - 1 ? (
+                <span aria-hidden className="text-muted-foreground">
+                  →
+                </span>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+      </section>
 
         <section className="space-y-6">
           <div className="space-y-2">
@@ -130,7 +130,7 @@ export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token:
                         <td className="px-3 py-2 text-xs text-muted-foreground">{o.owner?.repo ?? [...(use?.repos ?? [])].join(", ")}</td>
                         <td className="px-3 py-2 text-right text-xs tabular-nums">{o.count}</td>
                         <td className="px-3 py-2 font-mono text-xs text-muted-foreground">
-                          {(placesByOwner.get(o.name) ?? []).join(" · ") || o.owner?.file || "–"}
+                          {(placesByOwner.get(o.owner ? `${o.owner.repo}|${o.name}` : GLOBAL_STYLES) ?? []).join(" · ") || o.owner?.file || "–"}
                         </td>
                       </tr>
                     ))}
@@ -159,7 +159,6 @@ export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token:
             )}
           </div>
         </section>
-      </div>
     </div>
   );
 }
