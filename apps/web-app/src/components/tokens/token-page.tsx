@@ -6,7 +6,7 @@ import { TriangleAlert } from "lucide-react";
 import type { RepoTokens } from "@scoutui/web-shared";
 import { BackLink } from "@/components/ui/back-link";
 import { Badge } from "@/components/ui/badge";
-import { chainOf, GLOBAL_STYLES, type MergedFlag, mergeTokens, ownerHref, ownersOfUse, tokenType } from "@/lib/tokens-model";
+import { chainOf, GLOBAL_STYLES, type MergedFlag, mergeTokens, ownerHref, ownersOfUse, suggestionOrder, tokenType } from "@/lib/tokens-model";
 import { OwnerLink, tokenHref, Value } from "./tokens-explorer";
 
 export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token: string; setId: string }) {
@@ -154,8 +154,7 @@ export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token:
  * habit wins; otherwise the plainest name (no link, strong or italic).
  */
 function FlagCallout({ flag, setId, setName, usesOf }: { flag: MergedFlag; setId: string; setName: string; usesOf: (name: string) => number }) {
-  const plainness = (n: string) => (n.match(/-(link|strong|italic|hover|active|pressed|disabled)\b/g) ?? []).length;
-  const options = [...flag.suggest].sort((a, b) => usesOf(b) - usesOf(a) || plainness(a) - plainness(b) || a.length - b.length);
+  const options = suggestionOrder(flag.suggest, usesOf);
   const [best, ...rest] = options;
   const why = (n: string) => (usesOf(n) ? `used ${usesOf(n)}× here` : n === best ? "plainest name" : "not used here");
   const deprecated = flag.kind === "deprecated";

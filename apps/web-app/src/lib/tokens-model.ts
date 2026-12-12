@@ -153,3 +153,13 @@ export function componentTokens(repos: RepoTokens[], repoId: string, componentId
   const raw = [...set.raw.values()].filter((r) => r.places.some((p) => p.owners.some(mine)));
   return { set, uses, raw };
 }
+
+/**
+ * The order to suggest replacement tokens in: one the repos already use first
+ * (the team's habit), then the plainest name (no link, strong, italic or state
+ * word), then the shortest.
+ */
+export function suggestionOrder(names: readonly string[], usesOf: (name: string) => number): string[] {
+  const plainness = (n: string) => (n.match(/-(link|strong|italic|hover|active|pressed|disabled)\b/g) ?? []).length;
+  return [...names].sort((a, b) => usesOf(b) - usesOf(a) || plainness(a) - plainness(b) || a.length - b.length || a.localeCompare(b));
+}

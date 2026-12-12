@@ -444,9 +444,10 @@ Preview, and optional: present only when the scan read design tokens ([config](/
 | Field | Holds |
 | --- | --- |
 | `sets[]` | The token set: `name`, `adapter`, `package` and `version` when it came from a package, `tiers` (`declared`, `known`, `detected` or `none`, with `tiersReason` for none), `tokenCount`, and `tokens[]`: only the tokens this repo uses or matches, and what they point at (`name`, `value`, `aliasOf`, `tier`, `systemTier`, `deprecated`, `resolved`). |
-| `uses[]` | Each token referenced: `token`, `kind` (`var`, `scss-var` or `tailwind`), `set` when it's in the set, `count` and `files`. |
-| `raw[]` | Each hard-coded value: `type`, `value`, `count`, up to 20 `places` with up to 5 lines each, `sources`, and `match` (`exact`, `close` or `none`, with the `token` and `distance`). |
-| `flags[]` | Rule breaks: `kind` (`global-direct` for PIE, `primitive-direct` for other sets with tiers, or `deprecated`), `token`, `count`, `files`, and `suggest`: the aliases or replacement to use instead. |
+| `components[]` | The components that uses, flags and hard-coded values belong to: `key` (referred to elsewhere), `name`, `file`, and `componentId` when the scan found the component there. A Vue style block belongs to its component; a stylesheet to the component that imports it; Tailwind classes to the component file they're in. Styles nothing imports belong to none: global styles. |
+| `uses[]` | Each token referenced: `token`, `kind` (`var`, `scss-var` or `tailwind`), `set` when it's in the set, `count`, `files`, and `components` (`key` and `count`) for the uses a component accounts for. A repo variable that points at a set token (`--my-border: var(--dt-color-border-default)`) counts as a use of that token. |
+| `raw[]` | Each hard-coded value: `type`, `value`, `count`, up to 20 `places` with up to 5 lines each (and the `components` keys each place belongs to), `sources`, and `match` (`exact`, `close` or `none`, with the `token` and `distance`). |
+| `flags[]` | Rule breaks: `kind` (`global-direct` for PIE, `primitive-direct` for other sets with tiers, or `deprecated`), `token`, `count`, `files`, `suggest`: the aliases or replacement to use instead, and `places`, so each can be fixed. |
 | `filesRead` | How many files were read for uses and hard-coded values. |
 | `isDesignSystem` | `true` when the config marks the repo as the design system itself. |
 

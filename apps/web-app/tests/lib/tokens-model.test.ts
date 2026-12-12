@@ -1,0 +1,65 @@
+import { describe, expect, it } from "vitest";
+import type { RepoTokens } from "@scoutui/web-shared";
+import { componentTokens, GLOBAL_STYLES, mergeTokens, ownerHref, ownersOfUse, suggestionOrder } from "@/lib/tokens-model";
+
+type Section = NonNullable<RepoTokens["tokens"]>;
+
+const pieSection = (overrides: Partial<Section> = {}): Section => ({
+  sets: [
+    {
+      name: "PIE", adapter: "pie", version: "7.16.0", tiers: "known", tokenCount: 706,
+      tokens: [
+        { name: "--dt-font-size-12", value: "12", tier: "primitive", systemTier: "global" },
+        { name: "--dt-font-caption-size", value: "var(--dt-font-size-12)", aliasOf: "--dt-font-size-12", tier: "semantic", systemTier: "alias", resolved: "12" },
+      ],
+    },
+  ],
+  components: [{ key: "c0", name: "CustomTag", file: "src/CustomTag.vue", componentId: "id-tag" }],
+  uses: [
+    { token: "--dt-font-size-12", kind: "var", set: "PIE", count: 3, files: 2, components: [{ key: "c0", count: 2 }] },
+    { token: "--local-gap", kind: "var", count: 4, files: 1 },
+  ],
+  raw: [{ type: "dimension", value: "12px", count: 1, places: [{ file: "src/CustomTag.vue", lines: [9], components: ["c0"] }], sources: ["component style"], match: { kind: "exact", token: "--dt-font-caption-size", distance: 0 } }],
+  flags: [{ kind: "global-direct", token: "--dt-font-size-12", count: 3, files: 2, suggest: ["--dt-font-caption-size"], places: [{ file: "src/CustomTag.vue", lines: [4, 7], components: ["c0"] }, { file: "src/global.css", lines: [2] }] }],
+  filesRead: 10,
+  ...overrides,
+});
+
+const repo = (repoId: string, tokens: Section | null): RepoTokens => ({ repoId, scanId: `scan-${repoId}`, committedAt: "2026-12-12T00:00:00.000Z", tokens });
+
+describe("tokens model", () => {
+  it("merges a shared set across repos, and keeps each repo's own variables as its own set", () => {
+    const own: Section = { ...pieSection(), sets: [{ name: "Repository variables", adapter: "css-vars", tiers: "none", tokenCount: 3, tokens: [] }] };
+    const sets = mergeTokens([repo("a", pieSection()), repo("b", pieSection()), repo("c", own), repo("d", own), repo("e", null)]);
+    expect(sets.map((s) => [s.id, s.repos])).toEqual([
+      ["PIE", ["a", "b"]],
+      ["c (own variables)", ["c"]],
+      ["d (own variables)", ["d"]],
+    ]);
+    const pie = sets[0];
+    expect(pie?.uses.get("--dt-font-size-12")?.count).toBe(6);
+    expect(pie?.localUses).toBe(8);
+    expect(pie?.flags.get("global-direct|--dt-font-size-12")?.places).toHaveLength(4);
+  });
+
+  it("names the component each use belongs to, and counts the rest as global styles", () => {
+    const [pie] = mergeTokens([repo("a", pieSection())]);
+    const owners = ownersOfUse(pie?.uses.get("--dt-font-size-12"));
+    expect(owners.map((o) => [o.name, o.count])).toEqual([["CustomTag", 2], [GLOBAL_STYLES, 1]]);
+    const tag = owners[0]?.owner;
+    expect(tag && ownerHref(tag)).toBe("/repos/a/components/id-tag?tab=tokens");
+  });
+
+  it("gathers one component's token uses, flags and hard-coded values for its Tokens tab", () => {
+    const data = componentTokens([repo("a", pieSection())], "a", "id-tag");
+    expect(data?.uses.map((u) => [u.token, u.count, u.flag?.kind])).toEqual([["--dt-font-size-12", 2, "global-direct"]]);
+    expect(data?.raw.map((r) => r.value)).toEqual(["12px"]);
+    expect(componentTokens([repo("a", pieSection())], "a", "someone-else")?.uses).toEqual([]);
+  });
+
+  it("suggests an alias the repos already use first, then the plainest name", () => {
+    const names = ["--dt-font-caption-strong-size", "--dt-font-caption-link-size", "--dt-font-caption-size"];
+    expect(suggestionOrder(names, () => 0)[0]).toBe("--dt-font-caption-size");
+    expect(suggestionOrder(names, (n) => (n === "--dt-font-caption-strong-size" ? 6 : 0))[0]).toBe("--dt-font-caption-strong-size");
+  });
+});
