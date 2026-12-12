@@ -7,6 +7,7 @@ Commands:
   backfill      Scan one commit a week of the tracked branch's history and upload each scan
   init          Create scout.config.json for this repo
   auth          Sign in, see who you're signed in as, or sign out (login | status | logout)
+  export        Write how products use your packages to a file (--usage, for a Storybook)
 
 Run scout <command> --help for command-specific options.
 
@@ -76,7 +77,22 @@ ${HOST}
   --debug            Show the details behind an error
 `;
 
-const REGISTRY: Record<string, string> = { scan: SCAN, backfill: BACKFILL, init: INIT, auth: AUTH };
+const EXPORT = `scout export --usage --package <pattern> [options]
+
+Write how products use your packages to scout-usage.json, from the dashboard you're signed in to. Put the file in your
+Storybook's static files for the Scout add-on. By default it holds counts only: no repo names, file paths or free-text
+prop values, so it's safe in a public Storybook.
+
+Options:
+  --usage                  Export usage (the only export today)
+  --package <pattern>      Packages to include; * matches any characters, for example '@acme/ui-*'
+  --out <path>             Where to write the file (default: ./scout-usage.json)
+  --include-repos          Add repo names, for a Storybook behind a login
+${HOST}
+  --debug                  Show the details behind an error
+`;
+
+const REGISTRY: Record<string, string> = { scan: SCAN, backfill: BACKFILL, init: INIT, auth: AUTH, export: EXPORT };
 
 /** Top-level overview: `scout`, `scout --help`. */
 export function topHelp(): string {

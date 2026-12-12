@@ -46,6 +46,12 @@ describe("middleware matcher", () => {
     expect(gated("/icon.svg")).toBe(false);
   });
 
+  it("leaves exactly /api/usage to the route, which authenticates a CLI session itself", () => {
+    expect(gated("/api/usage")).toBe(false);
+    expect(gated("/api/usage/anything")).toBe(true);
+    expect(gated("/api/usages")).toBe(true);
+  });
+
   it("leaves exactly /api/health ungated for the kubelet", () => {
     // The chart's liveness and readiness probes hit this path with no session.
     expect(gated("/api/health")).toBe(false);

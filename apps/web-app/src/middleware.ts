@@ -57,6 +57,7 @@ export const runtime = "nodejs";
 // Match every path except:
 //   /api/auth/*       the OIDC flow itself
 //   /api/scans*       CLI ingestion and upload status (each route authenticates itself)
+//   /api/usage        the usage export a CLI session reads (the route authenticates itself), exact match only
 //   /api/health       kubelet probe target, exact match only
 //   /_next/*          static assets, including the fonts the login page needs
 //   /favicon.ico      favicon probe (legacy browsers)
@@ -76,5 +77,5 @@ export const runtime = "nodejs";
 // literal, not an import. tests/middleware-matcher.test.ts reads the literal
 // from this file.
 export const config = {
-  matcher: ["/((?!api/auth|api/scans|api/health$|_next/static|_next/image|favicon\\.ico|icon\\.svg$).*)"],
+  matcher: ["/((?!api/auth|api/scans|api/usage$|api/health$|_next/static|_next/image|favicon\\.ico|icon\\.svg$).*)"],
 };

@@ -90,6 +90,21 @@ async function main(argv: string[], log: Logger, update: string | null): Promise
       const interactive = isInteractive();
       return await runAuth(rest, { log, ...(interactive ? { interactive, prompts: clackAdapter } : {}) });
     }
+    case "export": {
+      writeNotice(notice, log);
+      const { values } = parseCommand("export", rest);
+      const { usage, package: packageGlob, out, "include-repos": includeRepos, host } = values;
+      if (!usage) throw new CliError("Say what to export: scout export --usage --package '<pattern>'.");
+      if (typeof packageGlob !== "string") throw new CliError("--package is required, for example --package '@acme/ui-*'.");
+      const { runExportUsage } = await import("./commands/export.js");
+      return await runExportUsage({
+        packageGlob,
+        out: typeof out === "string" ? out : "scout-usage.json",
+        includeRepos: Boolean(includeRepos),
+        host: typeof host === "string" ? host : undefined,
+        log,
+      });
+    }
   }
   return 2; // isKnownCommand makes the switch exhaustive; satisfies the type checker.
 }
