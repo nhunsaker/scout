@@ -150,12 +150,12 @@ describe("TopTabs", () => {
     expect(screen.getByRole("link", { name: "governance" })).toHaveAttribute("href", "/governance");
   });
 
-  it("shows the tokens tab, marked preview and current on /tokens, only while the tokens preview flag is on", () => {
+  it("shows the tokens tab, current on /tokens, only while the tokens preview flag is on", () => {
     nav.pathname = "/tokens";
     window.localStorage.setItem("scout:flags", "tokens");
     try {
       const { container, unmount } = render(<TopTabs showGovernance />);
-      expect(currentLinks(container)).toEqual(["tokenspreview"]);
+      expect(currentLinks(container)).toEqual(["tokens"]);
       unmount();
       window.localStorage.removeItem("scout:flags");
       const off = render(<TopTabs showGovernance />);
