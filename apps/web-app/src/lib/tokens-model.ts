@@ -182,6 +182,8 @@ export type Problem = {
   places: Place[];
   /** Short action for lists, e.g. "used directly 4× → use --dt-font-caption-size". */
   action: string;
+  /** For hard-coded values: where they were found (style file, component style, tailwind). */
+  sources?: string[];
 };
 
 /**
@@ -206,12 +208,12 @@ export function problemsOf(set: MergedSet): Problem[] {
   for (const r of set.raw.values()) {
     if (!r.match.token || r.match.kind === "none") {
       // No token has this value: nothing to swap in yet, so it's the last thing to review (add a token, or use the nearest).
-      out.push({ severity: 6, kind: "no-token", token: "", use: "", value: r.value, count: r.count, places: r.places, action: `${r.count} hard-coded ${r.value}: no token has this value; add one or use the nearest` });
+      out.push({ severity: 6, kind: "no-token", token: "", use: "", value: r.value, count: r.count, places: r.places, sources: [...r.sources], action: `${r.count} hard-coded ${r.value}: no token has this value; add one or use the nearest` });
       continue;
     }
     const close = r.match.kind === "close";
     out.push({
-      severity: close ? 5 : 3, kind: close ? "close" : "hard-coded", token: r.match.token, use: r.match.token, value: r.value, count: r.count, places: r.places,
+      severity: close ? 5 : 3, kind: close ? "close" : "hard-coded", token: r.match.token, use: r.match.token, value: r.value, count: r.count, places: r.places, sources: [...r.sources],
       action: close ? `${r.count} hard-coded ${r.value} is close to it (${r.match.distance}); check before swapping` : `${r.count} hard-coded ${r.value} could use it`,
     });
   }

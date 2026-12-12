@@ -16,7 +16,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { ariaSort, SortButton, sortRows, useSort } from "@/components/ui/sortable";
 import type { QueryParams } from "@/lib/query-string";
 import {
-  GLOBAL_STYLES, type MatchKind, type MergedRaw, type MergedSet, mergeTokens, type Owner, ownerHref, ownersOfUse, type Problem, problemsOf, TIER_ORDER, tokenType, worstProblemByToken,
+  GLOBAL_STYLES, type MergedSet, mergeTokens, type Owner, ownerHref, ownersOfUse, type Problem, problemsOf, TIER_ORDER, tokenType, worstProblemByToken,
 } from "@/lib/tokens-model";
 import { CopyFixPrompt, SeverityLabel } from "./fix-prompt";
 import { TokenPreview } from "./token-preview";
@@ -24,12 +24,12 @@ import { useQueryParamsState } from "@/lib/use-query-synced-state";
 import { cn } from "@/lib/utils";
 
 type View = "tokens" | "raw";
-type Filters = { set: string; view: View; q: string; tier: string; type: string; component: string; flag: string; match: string; found: string; show: string; cols: string };
+type Filters = { set: string; view: View; q: string; tier: string; type: string; component: string; flag: string; match: string; found: string; show: string; cols: string; issue: string };
 
-const PARAMS = ["set", "view", "q", "tier", "type", "component", "flag", "match", "found", "show", "cols"] as const;
+const PARAMS = ["set", "view", "q", "tier", "type", "component", "flag", "match", "found", "show", "cols", "issue"] as const;
 const parseFilters = (p: URLSearchParams): Filters => ({
   set: p.get("set") ?? "", view: p.get("view") === "raw" ? "raw" : "tokens", q: p.get("q") ?? "", tier: p.get("tier") ?? "", type: p.get("type") ?? "",
-  component: p.get("component") ?? "", flag: p.get("flag") ?? "", match: p.get("match") ?? "", found: p.get("found") ?? "", show: p.get("show") ?? "", cols: p.get("cols") ?? "",
+  component: p.get("component") ?? "", flag: p.get("flag") ?? "", match: p.get("match") ?? "", found: p.get("found") ?? "", show: p.get("show") ?? "", cols: p.get("cols") ?? "", issue: p.get("issue") ?? "",
 });
 const serializeFilters = (f: Filters): QueryParams =>
   PARAMS.flatMap((k) => (f[k] && !(k === "view" && f[k] === "tokens") ? [[k, f[k]] as const] : []));
@@ -38,6 +38,8 @@ export function TokensExplorer({ repos }: { repos: RepoTokens[] }) {
   const sets = useMemo(() => mergeTokens(repos), [repos]);
   const [filters, setFilters] = useQueryParamsState(PARAMS, parseFilters, serializeFilters);
   const set = sets.find((s) => s.id === filters.set) ?? sets[0];
+  // Older links to the hard-coded list (?view=raw) open Problems on hard-coded values.
+  const view = filters.view === "raw" ? { ...filters, view: "tokens" as const, show: "problems", issue: filters.issue || "hard-coded-any" } : filters;
   const update = (patch: Partial<Filters>) => setFilters({ ...filters, ...patch });
   const without = repos.filter((r) => !r.tokens).length;
   const commits = useMemo(() => new Map(repos.map((r) => [r.repoId, r.commit])), [repos]);
@@ -94,30 +96,8 @@ export function TokensExplorer({ repos }: { repos: RepoTokens[] }) {
 
       <Summary set={set} onOpen={update} />
 
-      <nav aria-label="Token lists" className="flex gap-1 border-b border-border/70 text-sm">
-        {(
-          [
-            ["tokens", `Tokens in use ${[...set.uses.keys()].filter((t) => set.defs.has(t)).length}`],
-            ["raw", `Hard-coded values ${set.raw.size}`],
-          ] as const
-        ).map(([key, label]) => (
-          <button
-            key={key}
-            type="button"
-            aria-current={filters.view === key ? "page" : undefined}
-            onClick={() => update({ view: key, q: "", component: "" })}
-            className={cn("-mb-px border-b-2 px-3 py-2", filters.view === key ? "border-foreground font-medium" : "border-transparent text-muted-foreground hover:text-foreground")}
-          >
-            {label}
-          </button>
-        ))}
-      </nav>
 
-      {filters.view === "tokens" ? (
-        <TokenList set={set} filters={filters} update={update} commits={commits} />
-      ) : (
-        <RawList set={set} filters={filters} update={update} commits={commits} />
-      )}
+      <TokenList set={set} filters={view} update={update} commits={commits} />
     </div>
   );
 }
@@ -194,7 +174,7 @@ function Summary({ set, onOpen }: { set: MergedSet; onOpen: (p: Partial<Filters>
           label="Hard-coded values"
           value={set.raw.size.toLocaleString()}
           note={`in ${total.toLocaleString()} ${total === 1 ? "place" : "places"} · ${[...set.raw.values()].filter((r) => r.match.kind !== "none").length} match a token`}
-          onClick={() => onOpen({ view: "raw", match: "" })}
+          onClick={() => onOpen({ show: "problems", issue: "hard-coded-any" })}
         />
         <Tile label="Values from tokens" value={`${share}%`} note="token uses against hard-coded values" />
         {tiers.length && !set.isDesignSystem ? (
@@ -202,12 +182,12 @@ function Summary({ set, onOpen }: { set: MergedSet; onOpen: (p: Partial<Filters>
             label={hasSystemTiers ? "Global tokens used directly" : "Primitives used directly"}
             value={flagCount("global-direct", "primitive-direct").toLocaleString()}
             note={`uses of ${[...set.flags.values()].filter((f) => f.kind.endsWith("-direct")).length} tokens that have a semantic alias`}
-            onClick={() => onOpen({ view: "tokens", show: "problems" })}
+            onClick={() => onOpen({ show: "problems", issue: "direct" })}
           />
         ) : (
           <Tile label="Local variables used" value={set.localUses.toLocaleString()} note="variables the repo defines itself" />
         )}
-        <Tile label="Deprecated tokens in use" value={flagCount("deprecated").toLocaleString()} note="each with its replacement" onClick={() => onOpen({ view: "tokens", show: "problems" })} />
+        <Tile label="Deprecated tokens in use" value={flagCount("deprecated").toLocaleString()} note="each with its replacement" onClick={() => onOpen({ show: "problems", issue: "deprecated" })} />
       </div>
     </div>
   );
@@ -522,12 +502,20 @@ function ProblemsList({
   const keyOf = (p: Problem) => `${p.kind}|${p.token}|${p.value ?? ""}`;
   const ownersOf = (p: Problem) => [...new Set(p.places.flatMap((pl) => (pl.owners.length ? pl.owners.map((o) => o.name) : [GLOBAL_STYLES])))];
   const componentNames = [...new Set(problems.flatMap(ownersOf))].sort();
+  const sources = [...new Set(problems.flatMap((p) => p.sources ?? []))].sort();
+  const [open, setOpen] = useState<string | null>(null);
   const q = filters.q.trim().toLowerCase();
+  const issueMatches = (p: Problem) =>
+    !filters.issue ||
+    (filters.issue === "hard-coded-any" ? p.kind === "hard-coded" || p.kind === "close" || p.kind === "no-token" : p.kind === filters.issue);
   const rows = problems.filter(
     (p) =>
-      (!q || p.token.toLowerCase().includes(q) || (p.value ?? "").toLowerCase().includes(q) || ownersOf(p).some((n) => n.toLowerCase().includes(q))) &&
+      issueMatches(p) &&
+      (!filters.found || (p.sources ?? []).includes(filters.found)) &&
+      (!q || p.token.toLowerCase().includes(q) || (p.value ?? "").toLowerCase().includes(q) || ownersOf(p).some((n) => n.toLowerCase().includes(q)) || p.places.some((pl) => pl.file.toLowerCase().includes(q))) &&
       (!filters.component || ownersOf(p).includes(filters.component)),
   );
+  const kindCount = (k: string) => problems.filter((p) => (k === "hard-coded-any" ? p.kind === "hard-coded" || p.kind === "close" || p.kind === "no-token" : p.kind === k)).length;
   const chosen = selected.size ? rows.filter((p) => selected.has(keyOf(p))) : rows;
   return (
     <section className="panel overflow-visible">
@@ -538,6 +526,8 @@ function ProblemsList({
         <Chip on onClick={() => update({ show: "" })}>
           Problems {problems.length}
         </Chip>
+        <IssueSelect value={filters.issue} count={kindCount} onChange={(v) => update({ issue: v })} />
+        {sources.length ? <FilterSelect label="Found in" value={filters.found} options={sources} onChange={(v) => update({ found: v })} /> : null}
         <FilterSelect label="Component" value={filters.component} options={componentNames} onChange={(v) => update({ component: v })} />
         <CopyFixPrompt set={set} problems={chosen} commits={commits} primary label={selected.size ? `Copy fix prompt for ${selected.size} selected` : "Copy fix prompt for all"} />
       </Toolbar>
@@ -564,8 +554,10 @@ function ProblemsList({
             {rows.map((p) => {
               const key = keyOf(p);
               const owners = ownersOf(p);
+              const isOpen = open === key;
               return (
-                <tr key={key} className="border-t align-top transition-colors hover:bg-secondary dark:hover:bg-accent">
+                <Fragment key={key}>
+                <tr className="border-t align-top transition-colors hover:bg-secondary dark:hover:bg-accent">
                   <td className="px-3 py-2">
                     {p.kind !== "no-token" ? (
                       <input
@@ -607,11 +599,30 @@ function ProblemsList({
                     {owners.slice(0, 3).join(", ")}
                     {owners.length > 3 ? <span className="text-muted-foreground"> +{owners.length - 3}</span> : null}
                   </td>
-                  <td className="px-3 py-2 text-xs">{p.action}</td>
+                  <td className="px-3 py-2 text-xs">
+                    {p.action}
+                    <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : key)} className="ml-2 text-primary hover:underline">
+                      {isOpen ? "Hide places" : `${p.places.length} ${p.places.length === 1 ? "place" : "places"}`}
+                    </button>
+                  </td>
                   <td className="px-3 py-2 text-right">
                     <CopyFixPrompt set={set} problems={[p]} commits={commits} label="Copy prompt" preview={false} />
                   </td>
                 </tr>
+                {isOpen ? (
+                  <tr className="bg-muted/40">
+                    <td colSpan={6} className="px-3 py-2">
+                      <ul className="space-y-0.5 pl-8 font-mono text-xs text-muted-foreground">
+                        {p.places.map((pl) => (
+                          <li key={`${pl.repo}:${pl.file}`}>
+                            {pl.owners.length ? pl.owners.map((o) => o.name).join(", ") : GLOBAL_STYLES} · {pl.repo} · {pl.file}:{pl.lines.join(", ")}
+                          </li>
+                        ))}
+                      </ul>
+                    </td>
+                  </tr>
+                ) : null}
+                </Fragment>
               );
             })}
           </tbody>
@@ -621,129 +632,30 @@ function ProblemsList({
   );
 }
 
-type RawKey = "value" | "type" | "count" | "repos" | "match";
-const RAW_NUMERIC = new Set<RawKey>(["count", "repos"]);
+const ISSUES: [string, string][] = [
+  ["direct", "Used directly"],
+  ["deprecated", "Deprecated"],
+  ["hard-coded-any", "Hard-coded: any"],
+  ["hard-coded", "Hard-coded: exact token"],
+  ["close", "Hard-coded: close token"],
+  ["no-token", "Hard-coded: no token"],
+];
 
-const ownerNamesOf = (r: MergedRaw) => {
-  const names = new Set<string>();
-  for (const p of r.places) {
-    if (!p.owners.length) names.add(GLOBAL_STYLES);
-    for (const o of p.owners) names.add(o.name);
-  }
-  return [...names];
-};
-
-/** T2 · hard-coded values. */
-function RawList({ set, filters, update, commits }: { set: MergedSet; filters: Filters; update: (p: Partial<Filters>) => void; commits: Map<string, string | undefined> }) {
-  const problems = useMemo(() => problemsOf(set), [set]);
-  const { sortKey, sortDir, toggleSort } = useSort<RawKey>("count", "desc", RAW_NUMERIC, set.id);
-  const [open, setOpen] = useState<string | null>(null);
-  const all = [...set.raw.values()];
-  const componentNames = [...new Set(all.flatMap(ownerNamesOf))].sort();
-  const types = [...new Set(all.map((r) => r.type))].sort();
-  const sources = [...new Set(all.flatMap((r) => [...r.sources]))].sort();
-  const q = filters.q.trim().toLowerCase();
-  const rows = sortRows(
-    all.filter(
-      (r) =>
-        (!q || r.value.toLowerCase().includes(q) || r.places.some((p) => p.file.toLowerCase().includes(q)) || ownerNamesOf(r).some((n) => n.toLowerCase().includes(q))) &&
-        (!filters.match || r.match.kind === filters.match) &&
-        (!filters.type || r.type === filters.type) &&
-        (!filters.found || r.sources.has(filters.found)) &&
-        (!filters.component || ownerNamesOf(r).includes(filters.component)),
-    ),
-    sortKey,
-    sortDir,
-    (r, k) => (k === "value" ? r.value : k === "type" ? r.type : k === "count" ? r.count : k === "repos" ? r.repos.size : r.match.kind),
-  );
-  const count = (k: MatchKind) => all.filter((r) => r.match.kind === k).length;
-  const head = (label: string, key: RawKey, align?: "right") => (
-    <th className={cn("px-3 py-2 font-medium", align && "text-right")} aria-sort={ariaSort(key, sortKey, sortDir)}>
-      <SortButton label={label} sortKey={key} current={sortKey} dir={sortDir} onClick={toggleSort} {...(align ? { align } : {})} />
-    </th>
-  );
+/** "Issue: all": the kinds of problem, each with its count, in the style of the other filters. */
+function IssueSelect({ value, count, onChange }: { value: string; count: (k: string) => number; onChange: (v: string) => void }) {
   return (
-    <section className="panel overflow-visible">
-      <Toolbar q={filters.q} placeholder="Search values, files, components" onSearch={(v) => update({ q: v })} count={`${rows.length} of ${all.length} values`}>
-        {(["exact", "close", "none"] as const).map((k) => (
-          <Chip key={k} on={filters.match === k} onClick={() => update({ match: filters.match === k ? "" : k })}>
-            {k === "none" ? "No match" : `${k[0]?.toUpperCase()}${k.slice(1)} match`} {count(k)}
-          </Chip>
-        ))}
-        <FilterSelect label="Type" value={filters.type} options={types} onChange={(v) => update({ type: v })} />
-        <FilterSelect label="Found in" value={filters.found} options={sources} onChange={(v) => update({ found: v })} />
-        <FilterSelect label="Component" value={filters.component} options={componentNames} onChange={(v) => update({ component: v })} />
-      </Toolbar>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead className="bg-muted text-left text-label text-muted-foreground">
-            <tr>
-              {head("Value", "value")}
-              {head("Type", "type")}
-              {head("Places", "count", "right")}
-              <th className="px-3 py-2 font-medium">Components</th>
-              {head("Repos", "repos", "right")}
-              {head("Match", "match")}
-              <th className="px-3 py-2 font-medium">Suggested token</th>
-              <th className="px-3 py-2">
-                <span className="sr-only">Flag</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.slice(0, 300).map((r) => {
-              const owners = ownerNamesOf(r);
-              const isOpen = open === r.key;
-              return (
-                <Fragment key={r.key}>
-                  <tr className="border-t align-top transition-colors hover:bg-secondary dark:hover:bg-accent">
-                    <td className="px-3 py-2 text-xs">
-                      <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : r.key)} className="text-left hover:underline">
-                        <Value value={r.value} />
-                      </button>
-                    </td>
-                    <td className="px-3 py-2 text-xs text-muted-foreground">{r.type}</td>
-                    <td className="px-3 py-2 text-right text-xs tabular-nums">{r.count}</td>
-                    <td className="px-3 py-2 text-xs">
-                      {owners.slice(0, 3).join(", ")}
-                      {owners.length > 3 ? <span className="text-muted-foreground"> +{owners.length - 3}</span> : null}
-                    </td>
-                    <td className="px-3 py-2 text-right text-xs tabular-nums">{r.repos.size}</td>
-                    <td className="px-3 py-2 text-xs text-muted-foreground">{r.match.kind === "close" ? `close (${r.match.distance})` : r.match.kind}</td>
-                    <td className="px-3 py-2 text-xs">
-                      {r.match.token ? (
-                        <Link href={tokenHref(set.id, r.match.token)} className="font-mono text-primary hover:underline">
-                          {r.match.token}
-                        </Link>
-                      ) : (
-                        <span className="text-muted-foreground">–</span>
-                      )}
-                    </td>
-                    <td className="px-3 py-2 text-right text-xs">
-                      {r.match.token && r.match.kind !== "none" ? (
-                        <CopyFixPrompt set={set} problems={problems.filter((p) => p.value === r.value && p.use === r.match.token)} commits={commits} label="Copy prompt" preview={false} />
-                      ) : null}
-                    </td>
-                  </tr>
-                  {isOpen ? (
-                    <tr className="bg-muted/30">
-                      <td colSpan={8} className="px-3 py-2">
-                        <ul className="space-y-0.5 font-mono text-xs text-muted-foreground">
-                          {r.places.map((p) => (
-                            <li key={`${p.repo}:${p.file}`}>
-                              {p.owners.length ? p.owners.map((o) => o.name).join(", ") : GLOBAL_STYLES} · {p.repo} · {p.file}:{p.lines.join(", ")}
-                            </li>
-                          ))}
-                        </ul>
-                      </td>
-                    </tr>
-                  ) : null}
-                </Fragment>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <select
+      aria-label="Issue"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className={cn("h-8 rounded-full border px-3 text-xs", value ? "border-foreground bg-foreground text-background" : "border-border bg-card text-muted-foreground")}
+    >
+      <option value="">Issue: all</option>
+      {ISSUES.filter(([k]) => count(k) > 0).map(([k, label]) => (
+        <option key={k} value={k}>
+          {label} ({count(k)})
+        </option>
+      ))}
+    </select>
   );
 }
