@@ -127,6 +127,7 @@ const PLACES = [
   { route: "/repos/[repoId]/settings", tab: "repos" },
   { route: "/settings", tab: null },
   { route: "/tokens", tab: null },
+  { route: "/tokens/[token]", tab: null },
 ];
 
 const menuButton = () => screen.getByRole("button", { name: "Menu" });

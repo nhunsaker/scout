@@ -41,11 +41,13 @@ export default async function ComponentDetailPage({
     const occurrences = await snapshot.getComponentUsage(repoId, componentId);
     const repo = await snapshot.getRepoHead(repoId);
     const graph = await snapshot.getCompositionGraph(repoId);
-    return { detail: { ...head, occurrences }, repo, graph: graph && compositionNeighbourhood(graph, componentId) };
+    // Design tokens (preview): the repo's latest token section, for the component's Tokens tab.
+    const tokens = (await snapshot.listTokens()).find((r) => r.repoId === repoId) ?? null;
+    return { detail: { ...head, occurrences }, repo, graph: graph && compositionNeighbourhood(graph, componentId), tokens };
   });
   if (page.state !== "ready") return <ReadModelState {...page} />;
   if (!page.value) notFound();
-  const { detail, repo, graph } = page.value;
+  const { detail, repo, graph, tokens } = page.value;
   if (!detail) notFound();
 
   // Repo remote + commit let occurrences deep-link to the exact source line.
@@ -58,7 +60,7 @@ export default async function ComponentDetailPage({
     <div className="space-y-6">
       <ComponentDetailHeader detail={detail} />
       <SkippedScansNotice fallbacks={page.fallbacks} ownPage />
-      <DetailTabs detail={detail} graph={graph ?? { nodes: [], edges: [] }} source={source} />
+      <DetailTabs detail={detail} graph={graph ?? { nodes: [], edges: [] }} source={source} tokens={tokens} />
     </div>
   );
 }

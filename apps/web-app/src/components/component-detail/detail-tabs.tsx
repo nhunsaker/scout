@@ -1,29 +1,35 @@
 "use client";
-import type { ComponentDetail, CompositionGraph } from "@scoutui/web-shared";
+import type { ComponentDetail, CompositionGraph, RepoTokens } from "@scoutui/web-shared";
+import { ComponentTokensTab } from "@/components/tokens/component-tokens-tab";
+import { useFlag } from "@/lib/flags";
 import type { SourceRef } from "@/lib/source-link";
 import { cn } from "@/lib/utils";
 import { useQuerySyncedState } from "@/lib/use-query-synced-state";
 import { UsageTab } from "./usage/usage-tab";
 import { CompositionTab } from "./composition/composition-tab";
 
-type DetailTab = "usage" | "composition";
+type DetailTab = "usage" | "composition" | "tokens";
 
-const TAB_ORDER: DetailTab[] = ["usage", "composition"];
-
-/** `?tab=composition` opens Composition; anything else, `events` and `props` included, opens Usage. */
-const parseTab = (q: string): DetailTab => (q === "composition" ? "composition" : "usage");
+/** `?tab=composition` opens Composition, `?tab=tokens` Tokens (preview); anything else, `events` and `props` included, opens Usage. */
+const parseTab = (q: string): DetailTab => (q === "composition" || q === "tokens" ? q : "usage");
 const serializeTab = (tab: DetailTab) => (tab === "usage" ? "" : tab);
 
 export function DetailTabs({
   detail,
   graph,
   source,
+  tokens,
 }: {
   detail: ComponentDetail;
   graph: CompositionGraph;
   source: SourceRef | null;
+  /** Design tokens (preview): the repo's latest token section; the Tokens tab shows when the flag is on and it exists. */
+  tokens?: RepoTokens | null;
 }) {
-  const [tab, setTab] = useQuerySyncedState(parseTab, serializeTab, "tab");
+  const showTokens = useFlag("tokens") === true && Boolean(tokens?.tokens);
+  const TAB_ORDER: DetailTab[] = showTokens ? ["usage", "composition", "tokens"] : ["usage", "composition"];
+  const [rawTab, setTab] = useQuerySyncedState(parseTab, serializeTab, "tab");
+  const tab: DetailTab = rawTab === "tokens" && !showTokens ? "usage" : rawTab;
 
   function selectTab(next: DetailTab) {
     if (next === tab) return;
@@ -50,6 +56,7 @@ export function DetailTabs({
     { value: "usage", label: "Usage", count: detail.occurrences.length.toLocaleString() },
     // `graph` holds the component and every component connected to it, in either direction.
     { value: "composition", label: "Composition", count: graph.nodes.length > 0 ? (graph.nodes.length - 1).toLocaleString() : null },
+    ...(showTokens ? [{ value: "tokens" as const, label: "Tokens", count: null }] : []),
   ];
 
   return (
@@ -90,7 +97,13 @@ export function DetailTabs({
         })}
       </div>
       <div role="tabpanel" id="usage-panel" aria-labelledby={`tab-${tab}`}>
-        {tab === "usage" ? <UsageTab detail={detail} source={source} /> : <CompositionTab detail={detail} graph={graph} />}
+        {tab === "usage" ? (
+          <UsageTab detail={detail} source={source} />
+        ) : tab === "tokens" && tokens ? (
+          <ComponentTokensTab repoTokens={tokens} componentId={detail.componentId} />
+        ) : (
+          <CompositionTab detail={detail} graph={graph} />
+        )}
       </div>
     </div>
   );
