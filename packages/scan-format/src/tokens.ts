@@ -40,6 +40,23 @@ export const tokenSetSchema = z.object({
   tokens: z.array(tokenDefinitionSchema),
 });
 
+/** A component a token use or hard-coded value belongs to, referred to by `key` elsewhere in the section. */
+export const tokenComponentSchema = z.object({
+  key: name,
+  name,
+  /** The file that declares it, relative to the repo root. */
+  file: name,
+  /** Scout's component id, when the scan found the component there. */
+  componentId: name.optional(),
+});
+
+const place = z.object({
+  file: name,
+  lines: z.array(z.number().int().positive()),
+  /** Keys into `components`; absent for global styles that no component imports. */
+  components: z.array(name).optional(),
+});
+
 export const tokenUseSchema = z.object({
   token: name,
   /** var, scss-var, tailwind (an open list). */
@@ -48,6 +65,8 @@ export const tokenUseSchema = z.object({
   set: name.optional(),
   count,
   files: count,
+  /** How many uses each component accounts for; the rest are global styles. */
+  components: z.array(z.object({ key: name, count })).optional(),
 });
 
 export const rawValueSchema = z.object({
@@ -56,7 +75,7 @@ export const rawValueSchema = z.object({
   value: z.string(),
   count,
   /** Up to 20 files, each with up to 5 lines. */
-  places: z.array(z.object({ file: name, lines: z.array(z.number().int().positive()) })),
+  places: z.array(place),
   /** Where it was found: style file, component style, tailwind. */
   sources: z.array(name),
   match: z.object({
@@ -74,10 +93,14 @@ export const tokenFlagSchema = z.object({
   files: count,
   /** What to use instead: aliases for a global, the replacement for a deprecated token. */
   suggest: z.array(name),
+  /** Where, so each can be fixed: up to 20 files, each with up to 5 lines. */
+  places: z.array(place).optional(),
 });
 
 export const tokensSectionSchema = z.object({
   sets: z.array(tokenSetSchema),
+  /** The components that uses, flags and hard-coded values refer to by key. */
+  components: z.array(tokenComponentSchema).optional(),
   uses: z.array(tokenUseSchema),
   raw: z.array(rawValueSchema),
   flags: z.array(tokenFlagSchema),

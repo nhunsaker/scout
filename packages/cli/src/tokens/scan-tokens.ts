@@ -18,6 +18,7 @@ import { loadDtcg } from "./dtcg.js";
 import { emptyFacts, extractStylesheet, type StyleFacts, vueStyleBlocks } from "./extract-styles.js";
 import { makeMatcher } from "./match.js";
 import { extractTailwind, type TailwindHit } from "./tailwind.js";
+import { OwnerIndex, type ScannedComponent } from "./owners.js";
 import { loadPie, setFromDefinitions, type Tier, type TokenSet } from "./token-set.js";
 
 export const DEFAULT_TOKEN_INCLUDE = ["**/*.{css,scss,vue,tsx,jsx}"];
@@ -34,6 +35,8 @@ export interface ScanTokensOptions {
   exclude: string[];
   gitignore: boolean;
   tokens: TokensConfig;
+  /** The scan's components (repository declarations), to attribute uses to. */
+  components?: ScannedComponent[];
 }
 
 const posix = (p: string) => p.split(sep).join("/");
@@ -102,6 +105,13 @@ export async function scanTokens(opts: ScanTokensOptions): Promise<TokensSection
     .filter((f) => !ignoredFiles.some((re) => re.test(f)));
   const sourceOf = new Map<object, string>();
   const facts = await readFacts(scanned, opts.outputRoot, remBase, sourceOf);
+  const owners = new OwnerIndex(opts.outputRoot, scanned, opts.components ?? []);
+  const usedOwners = new Set<string>();
+  const ownerKeys = (file: string) => {
+    const keys = owners.ownersOf(file).map((o) => o.key);
+    for (const k of keys) usedOwners.add(k);
+    return keys;
+  };
 
   // Definitions from the whole repository.
   const defFiles = (await walkFiles({ root: opts.outputRoot, include: DEFINITION_INCLUDE, exclude: [], gitignore: opts.gitignore })).map(posix);
@@ -138,21 +148,30 @@ export async function scanTokens(opts: ScanTokensOptions): Promise<TokensSection
   const tw: TailwindHit[] = [];
   for (const rel of scanned) if (/\.(tsx|jsx|vue)$/.test(rel)) tw.push(...extractTailwind(readFileSync(resolve(opts.outputRoot, rel), "utf8"), rel, themeNames, remBase));
 
-  // Uses, grouped per token.
-  const uses = new Map<string, { token: string; kind: string; set?: string; count: number; files: Set<string> }>();
-  const flags = new Map<string, { kind: string; token: string; count: number; files: Set<string>; suggest: string[] }>();
-  const addUse = (token: string, kind: string, file: string) => {
+  // Uses, grouped per token, with the components they belong to. Flags keep
+  // their places (file and lines) so each can be fixed.
+  type Places = Map<string, number[]>;
+  const addPlace = (places: Places, file: string, line: number) => {
+    const lines = places.get(file) ?? [];
+    if (lines.length < MAX_LINES && !lines.includes(line)) lines.push(line);
+    places.set(file, lines);
+  };
+  const uses = new Map<string, { token: string; kind: string; set?: string; count: number; files: Set<string>; byOwner: Map<string, number> }>();
+  const flags = new Map<string, { kind: string; token: string; count: number; files: Set<string>; suggest: string[]; places: Places }>();
+  const addUse = (token: string, kind: string, file: string, line: number) => {
     const inSet = set.tokens.has(token);
-    const u = uses.get(`${kind}|${token}`) ?? { token, kind, ...(inSet ? { set: set.name } : {}), count: 0, files: new Set<string>() };
+    const u = uses.get(`${kind}|${token}`) ?? { token, kind, ...(inSet ? { set: set.name } : {}), count: 0, files: new Set<string>(), byOwner: new Map() };
     u.count++;
     u.files.add(file);
+    for (const k of ownerKeys(file)) u.byOwner.set(k, (u.byOwner.get(k) ?? 0) + 1);
     uses.set(`${kind}|${token}`, u);
     const tok = set.tokens.get(token);
     if (!tok) return;
     const flag = (kind: string, suggest: string[]) => {
-      const f = flags.get(`${kind}|${token}`) ?? { kind, token, count: 0, files: new Set<string>(), suggest };
+      const f = flags.get(`${kind}|${token}`) ?? { kind, token, count: 0, files: new Set<string>(), suggest, places: new Map() };
       f.count++;
       f.files.add(file);
+      addPlace(f.places, file, line);
       flags.set(`${kind}|${token}`, f);
     };
     // A primitive used directly, when a semantic token points at it: the rule PIE
@@ -164,8 +183,15 @@ export async function scanTokens(opts: ScanTokensOptions): Promise<TokensSection
     }
     if (tok.deprecated) flag("deprecated", tok.deprecated.replacement ? [tok.deprecated.replacement] : []);
   };
-  for (const r of facts.references) addUse(r.name, r.kind, r.file);
-  for (const h of tw) if (h.bucket === "theme") addUse(h.name, "tailwind", h.file);
+  for (const r of facts.references) addUse(r.name, r.kind, r.file, r.line);
+  for (const h of tw) if (h.bucket === "theme") addUse(h.name, "tailwind", h.file, h.line);
+  // A repo's own variable that points at a token in the set uses that token
+  // (`--delivery-border: var(--dt-color-border-default)`). The set's own
+  // definitions don't count: they're how the set is built.
+  for (const d of facts.definitions) {
+    if (d.syntax !== "css-var" || set.tokens.has(d.name)) continue;
+    for (const m of d.value.matchAll(/var\(\s*(--[\w-]+)/g)) if (m[1] && set.tokens.has(m[1])) addUse(m[1], "var", d.file, d.line);
+  }
 
   // Raw values, grouped per type and value.
   const matcher = makeMatcher(set);
@@ -203,9 +229,14 @@ export async function scanTokens(opts: ScanTokensOptions): Promise<TokensSection
     g.count++;
     g.sourceSet.add(r.source);
     const lines = g.placeMap.get(r.file) ?? [];
-    if (lines.length < MAX_LINES) lines.push(r.line);
+    if (lines.length < MAX_LINES && !lines.includes(r.line)) lines.push(r.line);
     g.placeMap.set(r.file, lines);
   }
+
+  const withOwners = (file: string, lines: number[]) => {
+    const keys = ownerKeys(file);
+    return { file, lines, ...(keys.length ? { components: keys } : {}) };
+  };
 
   // Keep only the definitions this repository touches, and what they point at.
   const keep = new Set<string>();
@@ -241,15 +272,18 @@ export async function scanTokens(opts: ScanTokensOptions): Promise<TokensSection
         })),
       },
     ],
-    uses: [...uses.values()].map(({ files, ...u }) => ({ ...u, files: files.size })).sort((a, b) => b.count - a.count || a.token.localeCompare(b.token)),
+    uses: [...uses.values()]
+      .map(({ files, byOwner, ...u }) => ({ ...u, files: files.size, ...(byOwner.size ? { components: [...byOwner].map(([key, count]) => ({ key, count })) } : {}) }))
+      .sort((a, b) => b.count - a.count || a.token.localeCompare(b.token)),
     raw: [...raw.values()]
       .map(({ placeMap, sourceSet, ...g }) => ({
         ...g,
-        places: [...placeMap].slice(0, MAX_PLACES).map(([file, lines]) => ({ file, lines })),
+        places: [...placeMap].slice(0, MAX_PLACES).map(([file, lines]) => withOwners(file, lines)),
         sources: [...sourceSet].sort(),
       }))
       .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value)),
-    flags: [...flags.values()].map(({ files, ...f }) => ({ ...f, files: files.size })),
+    flags: [...flags.values()].map(({ files, places, ...f }) => ({ ...f, files: files.size, places: [...places].slice(0, MAX_PLACES).map(([file, lines]) => withOwners(file, lines)) })),
+    ...(usedOwners.size ? { components: owners.used(usedOwners).map((o) => ({ key: o.key, name: o.name, file: o.file, ...(o.componentId ? { componentId: o.componentId } : {}) })) } : {}),
     filesRead: scanned.length,
     ...(opts.tokens.isDesignSystem ? { isDesignSystem: true } : {}),
   };

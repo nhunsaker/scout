@@ -136,6 +136,9 @@
             "file": "src/Card.vue",
             "lines": [
               2
+            ],
+            "components": [
+              "c1"
             ]
           }
         ],
@@ -185,6 +188,9 @@
             "file": "src/Card.vue",
             "lines": [
               2
+            ],
+            "components": [
+              "c1"
             ]
           }
         ],
@@ -204,6 +210,9 @@
             "file": "src/Card.vue",
             "lines": [
               8
+            ],
+            "components": [
+              "c1"
             ]
           }
         ],
@@ -303,6 +312,9 @@
             "file": "src/Card.vue",
             "lines": [
               7
+            ],
+            "components": [
+              "c1"
             ]
           }
         ],
@@ -343,11 +355,36 @@
             "file": "src/Button.tsx",
             "lines": [
               2
+            ],
+            "components": [
+              "c0"
             ]
           }
         ],
         "sources": [
           "tailwind"
+        ],
+        "match": {
+          "kind": "none"
+        }
+      },
+      {
+        "type": "dimension",
+        "value": "20px",
+        "count": 1,
+        "places": [
+          {
+            "file": "src/tag.module.css",
+            "lines": [
+              2
+            ],
+            "components": [
+              "c2"
+            ]
+          }
+        ],
+        "sources": [
+          "style file"
         ],
         "match": {
           "kind": "none"
@@ -402,6 +439,9 @@
             "file": "src/Button.tsx",
             "lines": [
               2
+            ],
+            "components": [
+              "c0"
             ]
           }
         ],
@@ -421,9 +461,34 @@
         "suggest": [
           "--color-text-brand"
         ],
-        "files": 1
+        "files": 1,
+        "places": [
+          {
+            "file": "src/styles.css",
+            "lines": [
+              35
+            ]
+          }
+        ]
       }
     ],
-    "filesRead": 4
+    "components": [
+      {
+        "key": "c0",
+        "name": "Button",
+        "file": "src/Button.tsx"
+      },
+      {
+        "key": "c1",
+        "name": "Card",
+        "file": "src/Card.vue"
+      },
+      {
+        "key": "c2",
+        "name": "Tag",
+        "file": "src/Tag.tsx"
+      }
+    ],
+    "filesRead": 6
   }
 }

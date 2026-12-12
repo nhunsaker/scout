@@ -29,7 +29,18 @@ describe("integration: token-raw-values fixture, design tokens preview", () => {
     }
     expect(tokens?.uses.find((u) => u.token === "--color-text-brand")).toEqual({ token: "--color-text-brand", kind: "var", set: "Example", count: 1, files: 1 });
     // A primitive used directly is flagged with the semantic token that points at it; the semantic use isn't.
-    expect(tokens?.flags).toEqual([{ kind: "primitive-direct", token: "--color-orange", count: 1, files: 1, suggest: ["--color-text-brand"] }]);
+    expect(tokens?.flags).toEqual([
+      { kind: "primitive-direct", token: "--color-orange", count: 1, files: 1, suggest: ["--color-text-brand"], places: [{ file: "src/styles.css", lines: [35] }] },
+    ]);
+
+    // Each place names the component it belongs to: a Vue style block, Tailwind classes in a
+    // component file, a CSS module the component imports. A stylesheet nothing imports has none.
+    const owner = (key: string) => tokens?.components?.find((c) => c.key === key)?.name;
+    const ownersOf = (type: string, value: string) => tokens?.raw.find((r) => r.type === type && r.value === value)?.places.flatMap((p) => (p.components ?? []).map(owner));
+    expect(ownersOf("dimension", "10px")).toEqual(["Card"]);
+    expect(ownersOf("dimension", "7px")).toEqual(["Button"]);
+    expect(ownersOf("dimension", "20px")).toEqual(["Tag"]);
+    expect(ownersOf("color", "#ff8000")).toEqual([]);
   }, 30_000);
 
   it("leaves the tokens section out of a scan that didn't ask for it", async () => {

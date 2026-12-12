@@ -86,7 +86,7 @@ import { isInstalledPackage } from "../walker/installed-package.js";
 import { loadGlobalComponents, detectAutoImportFramework } from "../scan/global-components.js";
 import { type DiagnosticCollector, createDiagnosticCollector } from "../diagnostic.js";
 import { buildScanStats, type ScanStats } from "../artifact/scan-stats.js";
-import { validateArtifact, type AttributionTarget, type DeclaredPropApi, type ScanArtifact } from "@scoutui/scan-format";
+import { displayNameOf, validateArtifact, type AttributionTarget, type DeclaredPropApi, type ScanArtifact } from "@scoutui/scan-format";
 import type { ResolvedConfig } from "../types.js";
 
 export type ScanOptions = {
@@ -953,7 +953,10 @@ export async function scanRepository(input: {
 
   // Design tokens (preview): only when asked for, so a default scan is unchanged.
   if (input.tokens === true || (cfg.tokens !== undefined && cfg.tokens.enabled !== false)) {
-    artifact.tokens = await scanTokens({ configDir: cfg.configDir, outputRoot, exclude: cfg.exclude, gitignore: cfg.gitignore, tokens: cfg.tokens ?? {} });
+    const components = artifact.components.flatMap((c) =>
+      c.identity.kind === "repository-declaration" ? [{ id: c.id, name: displayNameOf(c), filePath: c.identity.filePath }] : [],
+    );
+    artifact.tokens = await scanTokens({ configDir: cfg.configDir, outputRoot, exclude: cfg.exclude, gitignore: cfg.gitignore, tokens: cfg.tokens ?? {}, components });
   }
 
   const validation = validateArtifact(artifact);
