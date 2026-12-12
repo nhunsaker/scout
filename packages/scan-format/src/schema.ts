@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { componentKey } from "./component-key.js";
 import { SCHEMA_VERSION } from "./schema-version.js";
+import { tokensSectionSchema } from "./tokens.js";
 
 /** A non-null, non-array object. */
 export function isPlainObject(value: unknown): value is object {
@@ -358,6 +359,8 @@ export const artifactSchema = z
     components: z.array(componentSchema),
     occurrences: z.array(occurrenceSchema),
     diagnostics: z.array(plainObject<ScanDiagnostic>()),
+    /** Design tokens (preview): present only when the scan read tokens. */
+    tokens: tokensSectionSchema.optional(),
   })
   .superRefine((artifact, ctx) => {
     const componentIds = new Set<string>();

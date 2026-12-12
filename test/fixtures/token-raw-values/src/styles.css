@@ -1,0 +1,36 @@
+:root {
+  --brand: #00ff00;
+}
+
+.flagged {
+  color: #ff8000;
+  padding: 13px;
+  border-radius: 6px;
+  background: rgb(240, 240, 240);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition-duration: 250ms;
+  margin: 1.5rem;
+}
+
+.controls {
+  width: 320px;
+  height: 48px;
+  color: var(--x, #123456);
+  font-size: calc(var(--dt-font-size-12) * 1px);
+  border: 1px solid var(--c);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .controls {
+    max-width: 960px;
+  }
+}
+
+.uses-token {
+  color: var(--color-text-brand);
+}
+
+.uses-primitive {
+  background-color: var(--color-orange);
+}

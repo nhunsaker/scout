@@ -49,7 +49,10 @@
   },
   "dependencies": {
     "oxc-parser": "0.130.0",
-    "oxc-resolver": "11.24.2"
+    "oxc-resolver": "11.24.2",
+    "postcss": "8.5.28",
+    "postcss-scss": "4.0.9",
+    "postcss-value-parser": "4.2.0"
   },
   "devDependencies": {
     "@angular/compiler-19": "npm:@angular/compiler@19.2.25",

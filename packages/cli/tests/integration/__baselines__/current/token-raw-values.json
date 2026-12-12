@@ -1,0 +1,429 @@
+{
+  "meta": {
+    "schemaVersion": 2,
+    "scannerName": "@scoutui/cli",
+    "scannerVersion": "0.0.0",
+    "scanId": "baseline",
+    "scannedAt": "1970-01-01T00:00:00.000Z",
+    "repo": {
+      "id": "token-raw-values",
+      "gitRemote": null,
+      "commit": "baseline",
+      "committedAt": "1970-01-01T00:00:00.000Z",
+      "initialCommit": "baseline",
+      "branch": "baseline"
+    },
+    "scope": {
+      "folder": "",
+      "include": [
+        "src/**/*.{ts,tsx,vue}"
+      ],
+      "exclude": [],
+      "packages": [
+        {
+          "name": "token-raw-values",
+          "folder": ""
+        }
+      ]
+    }
+  },
+  "components": [],
+  "occurrences": [],
+  "diagnostics": [],
+  "tokens": {
+    "sets": [
+      {
+        "name": "Example",
+        "adapter": "dtcg",
+        "tiers": "known",
+        "tokenCount": 7,
+        "tokens": [
+          {
+            "name": "--color-orange",
+            "value": "#ff8000",
+            "tier": "primitive"
+          },
+          {
+            "name": "--color-grey-10",
+            "value": "#f0f0f0",
+            "tier": "primitive"
+          },
+          {
+            "name": "--spacing-12",
+            "value": "12px",
+            "tier": "primitive"
+          },
+          {
+            "name": "--spacing-24",
+            "value": "24px",
+            "tier": "primitive"
+          },
+          {
+            "name": "--radius-6",
+            "value": "6px",
+            "tier": "primitive"
+          },
+          {
+            "name": "--color-text-brand",
+            "value": "var(--color-orange)",
+            "aliasOf": "--color-orange",
+            "tier": "semantic",
+            "resolved": "#ff8000"
+          },
+          {
+            "name": "--color-bg-subtle",
+            "value": "var(--color-grey-10)",
+            "aliasOf": "--color-grey-10",
+            "tier": "semantic",
+            "resolved": "#f0f0f0"
+          }
+        ]
+      }
+    ],
+    "uses": [
+      {
+        "token": "--c",
+        "kind": "var",
+        "count": 1,
+        "files": 1
+      },
+      {
+        "token": "--color-orange",
+        "kind": "var",
+        "set": "Example",
+        "count": 1,
+        "files": 1
+      },
+      {
+        "token": "--color-text-brand",
+        "kind": "var",
+        "set": "Example",
+        "count": 1,
+        "files": 1
+      },
+      {
+        "token": "--dt-font-size-12",
+        "kind": "var",
+        "count": 1,
+        "files": 1
+      },
+      {
+        "token": "--x",
+        "kind": "var",
+        "count": 1,
+        "files": 1
+      },
+      {
+        "token": "$brand",
+        "kind": "scss-var",
+        "count": 1,
+        "files": 1
+      }
+    ],
+    "raw": [
+      {
+        "type": "dimension",
+        "value": "13px",
+        "count": 2,
+        "places": [
+          {
+            "file": "src/styles.css",
+            "lines": [
+              7
+            ]
+          },
+          {
+            "file": "src/Card.vue",
+            "lines": [
+              2
+            ]
+          }
+        ],
+        "sources": [
+          "style file",
+          "tailwind"
+        ],
+        "match": {
+          "kind": "close",
+          "token": "--spacing-12",
+          "distance": 1
+        }
+      },
+      {
+        "type": "dimension",
+        "value": "24px",
+        "count": 2,
+        "places": [
+          {
+            "file": "src/styles.css",
+            "lines": [
+              12
+            ]
+          },
+          {
+            "file": "src/theme.scss",
+            "lines": [
+              5
+            ]
+          }
+        ],
+        "sources": [
+          "style file"
+        ],
+        "match": {
+          "kind": "exact",
+          "token": "--spacing-24",
+          "distance": 0
+        }
+      },
+      {
+        "type": "color",
+        "value": "#00aaff",
+        "count": 1,
+        "places": [
+          {
+            "file": "src/Card.vue",
+            "lines": [
+              2
+            ]
+          }
+        ],
+        "sources": [
+          "tailwind"
+        ],
+        "match": {
+          "kind": "none"
+        }
+      },
+      {
+        "type": "color",
+        "value": "#336699",
+        "count": 1,
+        "places": [
+          {
+            "file": "src/Card.vue",
+            "lines": [
+              8
+            ]
+          }
+        ],
+        "sources": [
+          "component style"
+        ],
+        "match": {
+          "kind": "none"
+        }
+      },
+      {
+        "type": "color",
+        "value": "#abcdef",
+        "count": 1,
+        "places": [
+          {
+            "file": "src/theme.scss",
+            "lines": [
+              6
+            ]
+          }
+        ],
+        "sources": [
+          "style file"
+        ],
+        "match": {
+          "kind": "none"
+        }
+      },
+      {
+        "type": "color",
+        "value": "#f0f0f0",
+        "count": 1,
+        "places": [
+          {
+            "file": "src/styles.css",
+            "lines": [
+              9
+            ]
+          }
+        ],
+        "sources": [
+          "style file"
+        ],
+        "match": {
+          "kind": "exact",
+          "token": "--color-bg-subtle",
+          "distance": 0
+        }
+      },
+      {
+        "type": "color",
+        "value": "#ff8000",
+        "count": 1,
+        "places": [
+          {
+            "file": "src/styles.css",
+            "lines": [
+              6
+            ]
+          }
+        ],
+        "sources": [
+          "style file"
+        ],
+        "match": {
+          "kind": "exact",
+          "token": "--color-text-brand",
+          "distance": 0
+        }
+      },
+      {
+        "type": "shadow",
+        "value": "0 2px 4px rgba(0, 0, 0, 0.2)",
+        "count": 1,
+        "places": [
+          {
+            "file": "src/styles.css",
+            "lines": [
+              10
+            ]
+          }
+        ],
+        "sources": [
+          "style file"
+        ],
+        "match": {
+          "kind": "none"
+        }
+      },
+      {
+        "type": "dimension",
+        "value": "10px",
+        "count": 1,
+        "places": [
+          {
+            "file": "src/Card.vue",
+            "lines": [
+              7
+            ]
+          }
+        ],
+        "sources": [
+          "component style"
+        ],
+        "match": {
+          "kind": "none"
+        }
+      },
+      {
+        "type": "dimension",
+        "value": "12px",
+        "count": 1,
+        "places": [
+          {
+            "file": "src/theme.scss",
+            "lines": [
+              5
+            ]
+          }
+        ],
+        "sources": [
+          "style file"
+        ],
+        "match": {
+          "kind": "exact",
+          "token": "--spacing-12",
+          "distance": 0
+        }
+      },
+      {
+        "type": "dimension",
+        "value": "14px",
+        "count": 1,
+        "places": [
+          {
+            "file": "src/Button.tsx",
+            "lines": [
+              2
+            ]
+          }
+        ],
+        "sources": [
+          "tailwind"
+        ],
+        "match": {
+          "kind": "none"
+        }
+      },
+      {
+        "type": "duration",
+        "value": "250ms",
+        "count": 1,
+        "places": [
+          {
+            "file": "src/styles.css",
+            "lines": [
+              11
+            ]
+          }
+        ],
+        "sources": [
+          "style file"
+        ],
+        "match": {
+          "kind": "none"
+        }
+      },
+      {
+        "type": "dimension",
+        "value": "6px",
+        "count": 1,
+        "places": [
+          {
+            "file": "src/styles.css",
+            "lines": [
+              8
+            ]
+          }
+        ],
+        "sources": [
+          "style file"
+        ],
+        "match": {
+          "kind": "exact",
+          "token": "--radius-6",
+          "distance": 0
+        }
+      },
+      {
+        "type": "dimension",
+        "value": "7px",
+        "count": 1,
+        "places": [
+          {
+            "file": "src/Button.tsx",
+            "lines": [
+              2
+            ]
+          }
+        ],
+        "sources": [
+          "tailwind"
+        ],
+        "match": {
+          "kind": "none"
+        }
+      }
+    ],
+    "flags": [
+      {
+        "kind": "primitive-direct",
+        "token": "--color-orange",
+        "count": 1,
+        "suggest": [
+          "--color-text-brand"
+        ],
+        "files": 1
+      }
+    ],
+    "filesRead": 4
+  }
+}

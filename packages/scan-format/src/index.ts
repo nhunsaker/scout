@@ -34,4 +34,5 @@ export { parseCompoundExport } from "./compound-export.js";
 export { resolvedOccurrences } from "./resolved-occurrences.js";
 export { SCHEMA_VERSION, schemaVersionOf } from "./schema-version.js";
 export { validateArtifact } from "./validate.js";
+export { tokensSectionSchema, type TokensSection } from "./tokens.js";
 export { canonicalValueSet } from "./value-set.js";

@@ -1,4 +1,5 @@
 import { performance } from "node:perf_hooks";
+import { scanTokens } from "../tokens/scan-tokens.js";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { lstat, readFile, realpath } from "node:fs/promises";
 import { statSync } from "node:fs";
@@ -89,6 +90,8 @@ import { validateArtifact, type AttributionTarget, type DeclaredPropApi, type Sc
 import type { ResolvedConfig } from "../types.js";
 
 export type ScanOptions = {
+  /** Read design tokens even when the config has no `tokens` block (preview). */
+  tokens?: boolean;
   /**
    * Path to the config file. Defaults to `<cwd>/scout.config.json`
    * when `cwd` is provided and `configPath` is omitted.
@@ -257,7 +260,7 @@ export async function runScan(opts: ScanOptions): Promise<ScanResult> {
     return { output: null, upload: "failed" };
   }
 
-  const { artifact, stats } = await scanRepository({ cfg, outputRoot, workspaceRoot, workspaceGraph, files, meta, log, startedAt: t0 });
+  const { artifact, stats } = await scanRepository({ cfg, outputRoot, workspaceRoot, workspaceGraph, files, meta, log, startedAt: t0, ...(opts.tokens ? { tokens: true } : {}) });
 
   // A dry run writes the scan file; an upload doesn't.
   if (uploader === undefined) await writeJson(artifact, outputPath);
@@ -390,6 +393,8 @@ export async function scanRepository(input: {
   log: Logger;
   /** performance.now() when the scan started. */
   startedAt: number;
+  /** Read design tokens even without a `tokens` block in the config (preview). */
+  tokens?: boolean;
 }): Promise<{ artifact: ScanArtifact; stats: ScanStats }> {
   const { cfg, outputRoot, workspaceRoot, workspaceGraph, files, meta, log, startedAt } = input;
   const { quiet } = log;
@@ -944,6 +949,11 @@ export async function scanRepository(input: {
 
   if (!quiet) {
     for (const d of artifact.diagnostics) if (d.code === "dependency-not-installed" || d.code === "typings-not-read") log.warn(formatWarning(d));
+  }
+
+  // Design tokens (preview): only when asked for, so a default scan is unchanged.
+  if (input.tokens === true || (cfg.tokens !== undefined && cfg.tokens.enabled !== false)) {
+    artifact.tokens = await scanTokens({ configDir: cfg.configDir, outputRoot, exclude: cfg.exclude, gitignore: cfg.gitignore, tokens: cfg.tokens ?? {} });
   }
 
   const validation = validateArtifact(artifact);

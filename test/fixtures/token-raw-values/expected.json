@@ -1,0 +1,34 @@
+{
+  "flagged": [
+    { "file": "src/styles.css", "value": "#ff8000" },
+    { "file": "src/styles.css", "value": "13px" },
+    { "file": "src/styles.css", "value": "6px" },
+    { "file": "src/styles.css", "value": "rgb(240, 240, 240)" },
+    { "file": "src/styles.css", "value": "0 2px 4px rgba(0, 0, 0, 0.2)" },
+    { "file": "src/styles.css", "value": "250ms" },
+    { "file": "src/styles.css", "value": "1.5rem" },
+    { "file": "src/theme.scss", "value": "12px" },
+    { "file": "src/theme.scss", "value": "24px" },
+    { "file": "src/theme.scss", "value": "#ABCDEF" },
+    { "file": "src/Card.vue", "value": "10px" },
+    { "file": "src/Card.vue", "value": "hsl(210 50% 40%)" },
+    { "file": "src/Card.vue", "value": "p-[13px]" },
+    { "file": "src/Card.vue", "value": "bg-[#0af]" },
+    { "file": "src/Button.tsx", "value": "rounded-[7px]" },
+    { "file": "src/Button.tsx", "value": "text-[14px]" }
+  ],
+  "notFlagged": [
+    { "file": "src/styles.css", "value": "#00ff00" },
+    { "file": "src/styles.css", "value": "320px" },
+    { "file": "src/styles.css", "value": "48px" },
+    { "file": "src/styles.css", "value": "#123456" },
+    { "file": "src/styles.css", "value": "1px" },
+    { "file": "src/styles.css", "value": "960px" },
+    { "file": "src/styles.css", "value": "768px" },
+    { "file": "src/theme.scss", "value": "#e11d48" },
+    { "file": "src/theme.scss", "value": "10%" },
+    { "file": "src/Card.vue", "value": "p-4" },
+    { "file": "src/Card.vue", "value": "bg-red-500" },
+    { "file": "src/Button.tsx", "value": "text-sm" }
+  ]
+}

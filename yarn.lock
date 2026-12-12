@@ -6291,6 +6291,9 @@ __metadata:
     oxc-resolver: "npm:11.24.2"
     oxc-walker: "npm:1.0.0"
     picomatch: "npm:4.0.4"
+    postcss: "npm:8.5.28"
+    postcss-scss: "npm:4.0.9"
+    postcss-value-parser: "npm:4.2.0"
     typescript: "npm:5.9.3"
     ulid: "npm:3.0.2"
     vitest: "npm:4.1.11"
@@ -17381,6 +17384,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"postcss-scss@npm:4.0.9":
+  version: 4.0.9
+  resolution: "postcss-scss@npm:4.0.9"
+  peerDependencies:
+    postcss: ^8.4.29
+  checksum: 10c0/f917ecfd4b9113a6648e966a41f027ff7e14238393914978d44596e227a50f084667dc8818742348dc7d8b20130b30d4259aca1d4db86754a9c141202ae03714
+  languageName: node
+  linkType: hard
+
 "postcss-selector-not@npm:^8.0.1":
   version: 8.0.1
   resolution: "postcss-selector-not@npm:8.0.1"
@@ -17436,7 +17448,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss-value-parser@npm:^4.1.0, postcss-value-parser@npm:^4.2.0":
+"postcss-value-parser@npm:4.2.0, postcss-value-parser@npm:^4.1.0, postcss-value-parser@npm:^4.2.0":
   version: 4.2.0
   resolution: "postcss-value-parser@npm:4.2.0"
   checksum: 10c0/f4142a4f56565f77c1831168e04e3effd9ffcc5aebaf0f538eee4b2d465adfd4b85a44257bb48418202a63806a7da7fe9f56c330aebb3cac898e46b4cbf49161

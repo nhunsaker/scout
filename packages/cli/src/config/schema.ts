@@ -20,6 +20,20 @@ export interface ConfigFile {
   tsconfigPath?: string;
   aliases?: Record<string, string[]>;
   install?: string;
+  tokens?: TokensConfig;
+}
+
+/** The `tokens` block (design tokens preview). */
+export interface TokensConfig {
+  enabled?: boolean;
+  include?: string[];
+  sets?: { name?: string; source: string; adapter?: "pie" | "dtcg" | "css-vars" }[];
+  tiers?: { primitive?: string[]; semantic?: string[]; component?: string[] };
+  ignore?: { values?: string[]; files?: string[] };
+  skipFolders?: string[];
+  remBase?: number;
+  /** This repo is the design system itself: its own styles using primitive tokens aren't flagged. */
+  isDesignSystem?: boolean;
 }
 
 const ajv = new Ajv({ allErrors: true, strict: false });

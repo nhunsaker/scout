@@ -1,0 +1,21 @@
+{
+  "primitive": {
+    "color": {
+      "orange": { "$type": "color", "$value": "#ff8000" },
+      "grey-10": { "$type": "color", "$value": "#f0f0f0" }
+    },
+    "spacing": {
+      "12": { "$type": "dimension", "$value": "12px" },
+      "24": { "$type": "dimension", "$value": "24px" }
+    },
+    "radius": {
+      "6": { "$type": "dimension", "$value": "6px" }
+    }
+  },
+  "semantic": {
+    "color": {
+      "text-brand": { "$type": "color", "$value": "{color.orange}" },
+      "bg-subtle": { "$type": "color", "$value": "{color.grey-10}" }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/@scoutui/cli/schema/config.schema.json",
+  "repoId": "token-raw-values",
+  "include": ["src/**/*.{ts,tsx,vue}"],
+  "tokens": {
+    "sets": [{ "name": "Example", "source": "tokens/example.tokens.json" }]
+  }
+}

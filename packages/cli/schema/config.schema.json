@@ -31,6 +31,59 @@
       "type": "string",
       "minLength": 1,
       "description": "The command scout backfill runs at each commit to install dependencies, from the repository root. Leave it out and backfill works it out from the lockfile."
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Design tokens (preview). Scout reads token uses and hard-coded style values only when this is present and enabled isn't false, or when scout scan runs with --tokens.",
+      "properties": {
+        "enabled": { "type": "boolean", "description": "Read tokens on every scan. Default: true when this object is present." },
+        "include": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1,
+          "description": "Files to read for token uses and raw values. Default: CSS, SCSS and Vue files, plus TSX and JSX for Tailwind classes."
+        },
+        "sets": {
+          "type": "array",
+          "description": "Token sets to compare against. Leave it out and Scout uses a known installed package, else the repo's own CSS variables.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "source": { "type": "string", "minLength": 1, "description": "A token file or package folder, relative to this config file." },
+              "adapter": { "enum": ["pie", "dtcg", "css-vars"] }
+            }
+          }
+        },
+        "tiers": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Name patterns for each tier, such as \"--ramp-*\". These win over tier detection.",
+          "properties": {
+            "primitive": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "semantic": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "component": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "ignore": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "values": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+            "files": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "skipFolders": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Folder name patterns left out of raw-value counts. Default: debug, demo, example, examples, playground, sandbox."
+        },
+        "isDesignSystem": { "type": "boolean", "description": "This repo is the design system itself, so its own styles using primitive tokens aren't flagged. Default: false." },
+        "remBase": { "type": "number", "exclusiveMinimum": 0, "description": "Pixels in 1rem when comparing sizes. Default: 16." }
+      }
     }
   }
 }

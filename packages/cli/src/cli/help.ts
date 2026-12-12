@@ -33,6 +33,7 @@ ${CONFIG}
   --repo-id <name>   Repository name on the dashboard (default: repoId in the config, else from the git remote, else the folder name)
   --repo-root <dir>  Folder that paths in the scan file are relative to (default: the top of the git repository)
   --dry-run          Scan without uploading, and write scout-scan.json next to the config
+  --tokens           Also read design tokens and hard-coded style values (preview)
   --rescan           Upload even if the dashboard already has this commit, replacing its scan
 ${HOST}
   --debug            Show the details behind an error
