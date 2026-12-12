@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { RepoTokens } from "@scoutui/web-shared";
-import { componentTokens, GLOBAL_STYLES, mergeTokens, ownerHref, ownersOfUse, suggestionOrder } from "@/lib/tokens-model";
+import { componentTokens, fixPrompts, GLOBAL_STYLES, mergeTokens, ownerHref, ownersOfUse, problemsOf, suggestionOrder } from "@/lib/tokens-model";
 
 type Section = NonNullable<RepoTokens["tokens"]>;
 
@@ -61,5 +61,25 @@ describe("tokens model", () => {
     const names = ["--dt-font-caption-strong-size", "--dt-font-caption-link-size", "--dt-font-caption-size"];
     expect(suggestionOrder(names, () => 0)[0]).toBe("--dt-font-caption-size");
     expect(suggestionOrder(names, (n) => (n === "--dt-font-caption-strong-size" ? 6 : 0))[0]).toBe("--dt-font-caption-strong-size");
+  });
+});
+
+describe("fix prompts", () => {
+  it("includes a close hard-coded match last, and tells the agent to check it rather than swap blindly", () => {
+    const section = pieSection({
+      flags: [],
+      raw: [
+        { type: "dimension", value: "12px", count: 1, places: [{ file: "src/Card.css", lines: [7], components: ["c0"] }], sources: ["style file"], match: { kind: "close", token: "--dt-radius-rounded-b", distance: 2 } },
+        { type: "dimension", value: "16px", count: 2, places: [{ file: "src/main.scss", lines: [21, 30] }], sources: ["style file"], match: { kind: "exact", token: "--dt-spacing-d", distance: 0 } },
+      ],
+    });
+    const [set] = mergeTokens([{ ...repo("a", section), commit: "4dd53b3abc" }]);
+    if (!set) throw new Error("no set");
+    const problems = problemsOf(set);
+    expect(problems.map((p) => [p.kind, p.severity, p.value])).toEqual([["hard-coded", 3, "16px"], ["close", 5, "12px"]]);
+    const [prompt] = fixPrompts(problems, { setName: set.name, version: "7.16.0", commits: new Map([["a", "4dd53b3abc"]]) });
+    expect(prompt?.text).toContain("Replace the hard-coded 16px with var(--dt-spacing-d):");
+    expect(prompt?.text).toContain("Replace the hard-coded 12px with var(--dt-radius-rounded-b) (close, not equal; check the result looks right before keeping it):");
+    expect(prompt?.text).toContain("from the scan of commit 4dd53b3");
   });
 });
