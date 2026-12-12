@@ -1,11 +1,12 @@
 "use client";
 /** T3 · one token's page (FigJam draft 4): the rule it breaks, how it resolves, the components that use it, and matching values. */
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { TriangleAlert } from "lucide-react";
 import type { RepoTokens } from "@scoutui/web-shared";
 import { BackLink } from "@/components/ui/back-link";
 import { Badge } from "@/components/ui/badge";
-import { chainOf, GLOBAL_STYLES, mergeTokens, ownersOfUse, tokenType } from "@/lib/tokens-model";
+import { chainOf, GLOBAL_STYLES, type MergedFlag, mergeTokens, ownerHref, ownersOfUse, tokenType } from "@/lib/tokens-model";
 import { OwnerLink, tokenHref, Value } from "./tokens-explorer";
 
 export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token: string; setId: string }) {
@@ -52,24 +53,7 @@ export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token:
       </header>
 
       {flags.map((f) => (
-        <div key={f.kind} className="max-w-3xl rounded-lg border border-status-warn-text bg-status-warn-tint p-4 text-sm text-status-warn-text">
-          <p className="font-medium">
-            {f.kind === "deprecated" ? `Deprecated, still used ${f.count} ${f.count === 1 ? "time" : "times"}` : `Used directly ${f.count} ${f.count === 1 ? "time" : "times"}, against ${set.name}'s rule`}
-          </p>
-          {f.suggest.length ? (
-            <p className="mt-1 text-xs">
-              {f.kind === "deprecated" ? "Replace with " : "Use an alias that points here instead: "}
-              {f.suggest.map((s, i) => (
-                <span key={s}>
-                  {i ? ", " : ""}
-                  <Link href={tokenHref(set.id, s)} className="font-mono underline">
-                    {s}
-                  </Link>
-                </span>
-              ))}
-            </p>
-          ) : null}
-        </div>
+        <FlagCallout key={f.kind} flag={f} setId={set.id} setName={set.name} usesOf={(n) => set.uses.get(n)?.count ?? 0} />
       ))}
 
       <section className="space-y-2">
@@ -159,6 +143,81 @@ export function TokenPage({ repos, token, setId }: { repos: RepoTokens[]; token:
             )}
           </div>
         </section>
+    </div>
+  );
+}
+
+/**
+ * The "used directly" or "deprecated" callout (option B on the board): one
+ * suggested token, the other aliases on demand, and the places to fix in the
+ * same box. An alias the repos already use is suggested first, so the team's
+ * habit wins; otherwise the plainest name (no link, strong or italic).
+ */
+function FlagCallout({ flag, setId, setName, usesOf }: { flag: MergedFlag; setId: string; setName: string; usesOf: (name: string) => number }) {
+  const plainness = (n: string) => (n.match(/-(link|strong|italic|hover|active|pressed|disabled)\b/g) ?? []).length;
+  const options = [...flag.suggest].sort((a, b) => usesOf(b) - usesOf(a) || plainness(a) - plainness(b) || a.length - b.length);
+  const [best, ...rest] = options;
+  const why = (n: string) => (usesOf(n) ? `used ${usesOf(n)}× here` : n === best ? "plainest name" : "not used here");
+  const deprecated = flag.kind === "deprecated";
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="max-w-4xl space-y-3 rounded-lg border border-status-warn-text/60 bg-background p-4 text-sm">
+      <p className="flex items-center gap-2 font-medium text-status-warn-text">
+        <TriangleAlert aria-hidden className="size-4 shrink-0" />
+        {deprecated ? `Deprecated, still used ${flag.count} ${flag.count === 1 ? "time" : "times"}.` : `Used directly ${flag.count} ${flag.count === 1 ? "time" : "times"}.`}{" "}
+        <span className="font-normal">{deprecated ? `${setName} names a replacement.` : `${setName}'s rule: use an alias.`}</span>
+      </p>
+      {best ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="w-7 text-xs text-muted-foreground">{deprecated ? "With" : "Use"}</span>
+          <Link href={tokenHref(setId, best)} className="inline-flex items-center gap-2 rounded-full bg-foreground px-3 py-1 font-mono text-xs text-background hover:opacity-90">
+            {best}
+            <span className="font-sans text-[11px] opacity-70">{why(best)}</span>
+          </Link>
+          {rest.length ? (
+            <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="text-xs font-medium text-primary hover:underline">
+              {open ? "Hide" : `+${rest.length}`} other {rest.length === 1 ? "alias" : "aliases"} {open ? "▴" : "▾"}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+      {open && rest.length ? (
+        <ul className="ml-10 space-y-1 rounded-md bg-muted/50 p-2">
+          {rest.map((n) => (
+            <li key={n} className="flex flex-wrap items-center gap-3 text-xs">
+              <Link href={tokenHref(setId, n)} className="font-mono hover:underline">
+                {n}
+              </Link>
+              <span className="text-muted-foreground">{why(n)}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {flag.places.length ? (
+        <div className="grid grid-cols-[auto_1fr] items-baseline gap-x-3 text-xs">
+          <span className="text-muted-foreground">Fix in</span>
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+          {flag.places.slice(0, 6).map((p) => {
+            const owner = p.owners[0];
+            const href = owner && ownerHref(owner);
+            const where = `${p.file.split("/").pop()}:${p.lines.join(", ")}`;
+            return (
+              <span key={`${p.repo}:${p.file}`}>
+                {href ? (
+                  <Link href={href} className="font-medium hover:underline">
+                    {owner.name}
+                  </Link>
+                ) : (
+                  <span className="text-muted-foreground">{owner?.name ?? GLOBAL_STYLES}</span>
+                )}{" "}
+                <span className="font-mono text-muted-foreground">· {where}</span>
+              </span>
+            );
+          })}
+          {flag.places.length > 6 ? <span className="text-muted-foreground">+{flag.places.length - 6}</span> : null}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
