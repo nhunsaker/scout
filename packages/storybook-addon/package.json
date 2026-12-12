@@ -1,0 +1,62 @@
+{
+  "name": "@scoutui/storybook-addon",
+  "version": "0.1.0",
+  "description": "A Scout panel in Storybook: how products use the open story's component, which prop values no story shows, and stories from real usage.",
+  "homepage": "https://scoutui.dev",
+  "private": true,
+  "keywords": [
+    "storybook-addon",
+    "design-system",
+    "usage"
+  ],
+  "license": "MIT",
+  "bugs": "https://github.com/scoutui/scout/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scoutui/scout.git",
+    "directory": "packages/storybook-addon"
+  },
+  "type": "module",
+  "exports": {
+    "./preset": {
+      "types": "./dist/preset.d.ts",
+      "import": "./dist/preset.js"
+    },
+    "./manager": "./dist/manager.js",
+    "./preview": "./dist/preview.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "biome lint src tests scripts test-storybook",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
+    "storybook": "storybook dev -c test-storybook/.storybook -p 6106",
+    "build-storybook": "storybook build -c test-storybook/.storybook -o test-storybook/dist --quiet",
+    "test:browser": "yarn build && yarn build-storybook && node scripts/check-panel.mjs",
+    "clean": "rm -rf dist .turbo test-storybook/dist"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "storybook": "^10.0.0"
+  },
+  "devDependencies": {
+    "@storybook/web-components-vite": "10.6.10",
+    "@types/node": "24.12.2",
+    "@types/react": "19.2.7",
+    "lit": "3.3.1",
+    "playwright": "1.60.0",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "storybook": "10.6.10",
+    "typescript": "5.9.3",
+    "vite": "8.3.5",
+    "vitest": "4.1.11"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

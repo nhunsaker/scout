@@ -1,0 +1,6430 @@
+{
+ "format": "scout-usage/1",
+ "builtAt": "2026-12-12T22:40:00.000Z",
+ "source": "https://demo.scoutui.dev",
+ "packages": "@justeattakeaway/pie-*",
+ "repoNames": false,
+ "components": [
+  {
+   "package": "@justeattakeaway/pie-list",
+   "tag": "pie-list-item",
+   "names": [
+    "PieListItem",
+    "pie-list-item"
+   ],
+   "uses": 324,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.1.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.1.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "primaryText",
+     "set": 324,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 324
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "secondaryText",
+     "set": 261,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 261
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "hasDivider",
+     "set": 237,
+     "defaulted": 58,
+     "default": "false",
+     "values": [
+      {
+       "value": "true",
+       "count": 237
+      },
+      {
+       "value": "false",
+       "count": 58,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "interactionType",
+     "set": 237,
+     "defaulted": 58,
+     "default": "none",
+     "values": [
+      {
+       "value": "checkbox",
+       "count": 60
+      },
+      {
+       "value": "radio",
+       "count": 60
+      },
+      {
+       "value": "none",
+       "count": 58,
+       "isDefault": true
+      },
+      {
+       "value": "button",
+       "count": 57
+      },
+      {
+       "value": "switch",
+       "count": 36
+      },
+      {
+       "value": "link",
+       "count": 24
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "hasMedia",
+     "set": 128,
+     "defaulted": 118,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 156,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 90
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "disabled",
+     "set": 81,
+     "defaulted": 162,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 162,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 81
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "metaText",
+     "set": 63,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 63
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isCompact",
+     "set": 54,
+     "defaulted": 166,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 208,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 12
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isBold",
+     "set": 43,
+     "defaulted": 174,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 214,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "aria"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "hasDivider": "true",
+      "hasMedia": "false",
+      "isBold": "false",
+      "isCompact": "false"
+     },
+     "count": 24
+    },
+    {
+     "props": {
+      "disabled": "true",
+      "hasDivider": "true",
+      "interactionType": "button"
+     },
+     "count": 18
+    },
+    {
+     "props": {
+      "hasDivider": "true",
+      "interactionType": "checkbox"
+     },
+     "count": 18
+    },
+    {
+     "props": {
+      "hasDivider": "true",
+      "interactionType": "link"
+     },
+     "count": 18
+    },
+    {
+     "props": {
+      "hasDivider": "true",
+      "interactionType": "radio"
+     },
+     "count": 18
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 324
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-link",
+   "tag": "pie-link",
+   "names": [
+    "PieLink",
+    "pie-link"
+   ],
+   "uses": 152,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.5.14",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.5.14",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "tag",
+     "set": 100,
+     "defaulted": 52,
+     "default": "a",
+     "values": [
+      {
+       "value": "button",
+       "count": 100
+      },
+      {
+       "value": "a",
+       "count": 52,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "href",
+     "set": 52,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 52
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "target",
+     "set": 2,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 2
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "hasVisited",
+     "set": 0,
+     "defaulted": 152,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 152,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "iconPlacement",
+     "set": 0,
+     "defaulted": 152,
+     "default": "leading",
+     "values": [
+      {
+       "value": "leading",
+       "count": 152,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isBold",
+     "set": 0,
+     "defaulted": 152,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 152,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isStandalone",
+     "set": 0,
+     "defaulted": 152,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 152,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "size",
+     "set": 0,
+     "defaulted": 152,
+     "default": "medium",
+     "values": [
+      {
+       "value": "medium",
+       "count": 152,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "type",
+     "set": 0,
+     "defaulted": 152,
+     "default": "submit",
+     "values": [
+      {
+       "value": "submit",
+       "count": 152,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "underline",
+     "set": 0,
+     "defaulted": 152,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 152,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "variant",
+     "set": 0,
+     "defaulted": 152,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 152,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "aria",
+    "download",
+    "hasVisited",
+    "iconPlacement",
+    "isBold",
+    "isStandalone",
+    "rel",
+    "size",
+    "type",
+    "underline",
+    "variant"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "tag": "button"
+     },
+     "count": 100
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 152
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-button",
+   "tag": "pie-button",
+   "names": [
+    "PieButton",
+    "pie-button"
+   ],
+   "uses": 133,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.16.3",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.16.3",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "size",
+     "set": 33,
+     "defaulted": 100,
+     "default": "medium",
+     "values": [
+      {
+       "value": "medium",
+       "count": 100,
+       "isDefault": true
+      },
+      {
+       "value": "xsmall",
+       "count": 27
+      },
+      {
+       "value": "small-productive",
+       "count": 6
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "variant",
+     "set": 23,
+     "defaulted": 110,
+     "default": "primary",
+     "values": [
+      {
+       "value": "primary",
+       "count": 113,
+       "isDefault": true
+      },
+      {
+       "value": "secondary",
+       "count": 17
+      },
+      {
+       "value": "ghost",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "aria",
+     "set": 15,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 15
+    },
+    {
+     "name": "type",
+     "set": 10,
+     "defaulted": 123,
+     "default": "submit",
+     "values": [
+      {
+       "value": "submit",
+       "count": 128,
+       "isDefault": true
+      },
+      {
+       "value": "reset",
+       "count": 5
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isFullWidth",
+     "set": 3,
+     "defaulted": 130,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 130,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "disabled",
+     "set": 0,
+     "defaulted": 133,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 133,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "iconPlacement",
+     "set": 0,
+     "defaulted": 133,
+     "default": "leading",
+     "values": [
+      {
+       "value": "leading",
+       "count": 133,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isLoading",
+     "set": 0,
+     "defaulted": 133,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 133,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isResponsive",
+     "set": 0,
+     "defaulted": 133,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 133,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "tag",
+     "set": 0,
+     "defaulted": 133,
+     "default": "button",
+     "values": [
+      {
+       "value": "button",
+       "count": 133,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "disabled",
+    "download",
+    "formaction",
+    "formenctype",
+    "formmethod",
+    "formnovalidate",
+    "formtarget",
+    "href",
+    "iconPlacement",
+    "isLoading",
+    "isResponsive",
+    "name",
+    "rel",
+    "responsiveSize",
+    "tag",
+    "target",
+    "value"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "size": "xsmall"
+     },
+     "count": 18
+    },
+    {
+     "props": {
+      "size": "xsmall",
+      "variant": "secondary"
+     },
+     "count": 9
+    },
+    {
+     "props": {
+      "type": "reset",
+      "variant": "secondary"
+     },
+     "count": 5
+    },
+    {
+     "props": {
+      "type": "submit"
+     },
+     "count": 5
+    },
+    {
+     "props": {
+      "isFullWidth": "true"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 133
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-checkbox",
+   "tag": "pie-checkbox",
+   "names": [
+    "PieCheckbox",
+    "pie-checkbox"
+   ],
+   "uses": 105,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.4.15",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.4.15",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "name",
+     "set": 75,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 75
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "checked",
+     "set": 66,
+     "defaulted": 39,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 39,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 3
+      }
+     ],
+     "dynamic": 63
+    },
+    {
+     "name": "value",
+     "set": 60,
+     "defaulted": 45,
+     "values": [
+      {
+       "value": "other",
+       "count": 60
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "disabled",
+     "set": 18,
+     "defaulted": 87,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 87,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 18
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "labelFit",
+     "set": 12,
+     "defaulted": 93,
+     "default": "hug",
+     "values": [
+      {
+       "value": "hug",
+       "count": 93,
+       "isDefault": true
+      },
+      {
+       "value": "fill",
+       "count": 12
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "labelPosition",
+     "set": 12,
+     "defaulted": 93,
+     "default": "trailing",
+     "values": [
+      {
+       "value": "trailing",
+       "count": 93,
+       "isDefault": true
+      },
+      {
+       "value": "leading",
+       "count": 12
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "defaultChecked",
+     "set": 0,
+     "defaulted": 105,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 105,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "indeterminate",
+     "set": 0,
+     "defaulted": 105,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 105,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "required",
+     "set": 0,
+     "defaulted": 105,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 105,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "status",
+     "set": 0,
+     "defaulted": 105,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 105,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "assistiveText",
+    "defaultChecked",
+    "indeterminate",
+    "required",
+    "status"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "disabled": "true"
+     },
+     "count": 18
+    },
+    {
+     "props": {
+      "labelFit": "fill",
+      "labelPosition": "leading"
+     },
+     "count": 6
+    },
+    {
+     "props": {
+      "labelFit": "fill"
+     },
+     "count": 6
+    },
+    {
+     "props": {
+      "labelPosition": "leading"
+     },
+     "count": 6
+    },
+    {
+     "props": {
+      "checked": "true"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 105
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-form-label",
+   "tag": "pie-form-label",
+   "names": [
+    "PieFormLabel",
+    "pie-form-label"
+   ],
+   "uses": 102,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.0.3",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.0.3",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "for",
+     "set": 47,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 47
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "trailing",
+     "set": 3,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 3
+    }
+   ],
+   "unusedProps": [
+    "optional"
+   ],
+   "combinations": [],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 102
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-thumbnail",
+   "tag": "pie-thumbnail",
+   "names": [
+    "PieThumbnail",
+    "pie-thumbnail"
+   ],
+   "uses": 102,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.0.3",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.0.3",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "size",
+     "set": 90,
+     "defaulted": 0,
+     "default": "48",
+     "values": [
+      {
+       "value": "40",
+       "count": 90
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "variant",
+     "set": 87,
+     "defaulted": 6,
+     "default": "default",
+     "values": [
+      {
+       "value": "outline",
+       "count": 87
+      },
+      {
+       "value": "default",
+       "count": 6,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "backgroundColor",
+     "set": 84,
+     "defaulted": 6,
+     "default": "default",
+     "values": [
+      {
+       "value": "strong",
+       "count": 84
+      },
+      {
+       "value": "default",
+       "count": 6,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "disabled",
+     "set": 27,
+     "defaulted": 63,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 63,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 27
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "alt",
+     "set": 0,
+     "defaulted": 90,
+     "values": [],
+     "dynamic": 0
+    },
+    {
+     "name": "aspectRatio",
+     "set": 0,
+     "defaulted": 90,
+     "default": "1by1",
+     "values": [
+      {
+       "value": "1by1",
+       "count": 90,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "hasPadding",
+     "set": 0,
+     "defaulted": 90,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 90,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "hideDefaultPlaceholder",
+     "set": 0,
+     "defaulted": 90,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 90,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "placeholder",
+     "set": 0,
+     "defaulted": 90,
+     "values": [],
+     "dynamic": 0
+    },
+    {
+     "name": "src",
+     "set": 0,
+     "defaulted": 90,
+     "values": [],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "alt",
+    "aspectRatio",
+    "hasPadding",
+    "hideDefaultPlaceholder",
+    "placeholder",
+    "src"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "backgroundColor": "strong",
+      "size": "40",
+      "variant": "outline"
+     },
+     "count": 57
+    },
+    {
+     "props": {
+      "backgroundColor": "strong",
+      "disabled": "true",
+      "size": "40",
+      "variant": "outline"
+     },
+     "count": 27
+    },
+    {
+     "props": {
+      "size": "40"
+     },
+     "count": 6
+    },
+    {
+     "props": {
+      "variant": "outline"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 102
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-divider",
+   "tag": "pie-divider",
+   "names": [
+    "PieDivider",
+    "pie-divider"
+   ],
+   "uses": 93,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.5.40",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.5.40",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "label",
+     "set": 3,
+     "defaulted": 90,
+     "values": [
+      {
+       "value": "other",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "orientation",
+     "set": 3,
+     "defaulted": 90,
+     "default": "horizontal",
+     "values": [
+      {
+       "value": "horizontal",
+       "count": 90,
+       "isDefault": true
+      },
+      {
+       "value": "vertical",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "variant",
+     "set": 0,
+     "defaulted": 93,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 93,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "variant"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "orientation": "vertical"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 93
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-tag",
+   "tag": "pie-tag",
+   "names": [
+    "PieTag",
+    "pie-tag"
+   ],
+   "uses": 93,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.1.8",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.1.8",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "isDimmed",
+     "set": 42,
+     "defaulted": 51,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 51,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 42
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "variant",
+     "set": 21,
+     "defaulted": 72,
+     "default": "neutral",
+     "values": [
+      {
+       "value": "neutral",
+       "count": 72,
+       "isDefault": true
+      },
+      {
+       "value": "information",
+       "count": 3
+      }
+     ],
+     "dynamic": 18
+    },
+    {
+     "name": "isStrong",
+     "set": 7,
+     "defaulted": 86,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 86,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 7
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "hasLeadingIcon",
+     "set": 6,
+     "defaulted": 87,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 87,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 6
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isIconOnly",
+     "set": 6,
+     "defaulted": 87,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 87,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 6
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "size",
+     "set": 0,
+     "defaulted": 93,
+     "default": "large",
+     "values": [
+      {
+       "value": "large",
+       "count": 93,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "size"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "isDimmed": "true"
+     },
+     "count": 42
+    },
+    {
+     "props": {
+      "isIconOnly": "true"
+     },
+     "count": 5
+    },
+    {
+     "props": {
+      "hasLeadingIcon": "true",
+      "isStrong": "true"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "hasLeadingIcon": "true"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "isStrong": "true"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 93
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-radio",
+   "tag": "pie-radio",
+   "names": [
+    "PieRadio",
+    "pie-radio"
+   ],
+   "uses": 91,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.2.11",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.2.11",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "value",
+     "set": 91,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 91
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "disabled",
+     "set": 18,
+     "defaulted": 73,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 73,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 18
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "checked",
+     "set": 3,
+     "defaulted": 88,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 88,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 3
+    },
+    {
+     "name": "defaultChecked",
+     "set": 0,
+     "defaulted": 91,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 91,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "required",
+     "set": 0,
+     "defaulted": 91,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 91,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "status",
+     "set": 0,
+     "defaulted": 91,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 91,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "defaultChecked",
+    "name",
+    "onChange",
+    "required",
+    "status"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "disabled": "true"
+     },
+     "count": 18
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 91
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icon-with-background",
+   "tag": "pie-icon-with-background",
+   "names": [
+    "PieIconWithBackground",
+    "pie-icon-with-background"
+   ],
+   "uses": 84,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "0.4.8",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "0.4.8",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "variant",
+     "set": 60,
+     "defaulted": 24,
+     "default": "neutral",
+     "values": [
+      {
+       "value": "neutral",
+       "count": 33,
+       "isDefault": true
+      },
+      {
+       "value": "error",
+       "count": 9
+      },
+      {
+       "value": "success",
+       "count": 9
+      },
+      {
+       "value": "information",
+       "count": 6
+      },
+      {
+       "value": "neutral-alternative",
+       "count": 6
+      },
+      {
+       "value": "brand-02",
+       "count": 3
+      },
+      {
+       "value": "brand-03",
+       "count": 3
+      },
+      {
+       "value": "brand-04",
+       "count": 3
+      },
+      {
+       "value": "brand-05",
+       "count": 3
+      },
+      {
+       "value": "brand-06",
+       "count": 3
+      },
+      {
+       "value": "brand-08",
+       "count": 3
+      },
+      {
+       "value": "warning",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isDimmed",
+     "set": 12,
+     "defaulted": 72,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 72,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 12
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isStrong",
+     "set": 12,
+     "defaulted": 72,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 72,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 12
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "size",
+     "set": 12,
+     "defaulted": 72,
+     "default": "medium",
+     "values": [
+      {
+       "value": "medium",
+       "count": 75,
+       "isDefault": true
+      },
+      {
+       "value": "large",
+       "count": 3
+      },
+      {
+       "value": "small",
+       "count": 3
+      },
+      {
+       "value": "xlarge",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "shape",
+     "set": 6,
+     "defaulted": 78,
+     "default": "circle",
+     "values": [
+      {
+       "value": "circle",
+       "count": 81,
+       "isDefault": true
+      },
+      {
+       "value": "square",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [],
+   "combinations": [
+    {
+     "props": {
+      "isDimmed": "true",
+      "variant": "error"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "isDimmed": "true",
+      "variant": "information"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "isDimmed": "true",
+      "variant": "neutral"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "isDimmed": "true",
+      "variant": "success"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "isStrong": "true",
+      "variant": "error"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 84
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-close",
+   "names": [
+    "IconClose",
+    "icon-close"
+   ],
+   "uses": 84,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 84
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-list",
+   "tag": "pie-list",
+   "names": [
+    "PieList",
+    "pie-list"
+   ],
+   "uses": 57,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.1.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.1.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "children",
+     "set": 38,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 38
+    },
+    {
+     "name": "dir",
+     "set": 3,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "rtl",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [],
+   "combinations": [
+    {
+     "props": {
+      "dir": "rtl"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 57
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-switch",
+   "tag": "pie-switch",
+   "names": [
+    "PieSwitch",
+    "pie-switch"
+   ],
+   "uses": 49,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "2.7.13",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "2.7.13",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "name",
+     "set": 46,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 46
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "checked",
+     "set": 45,
+     "defaulted": 4,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 4,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 45
+    },
+    {
+     "name": "disabled",
+     "set": 9,
+     "defaulted": 40,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 40,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 9
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "label",
+     "set": 6,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 3
+      }
+     ],
+     "dynamic": 3
+    },
+    {
+     "name": "defaultChecked",
+     "set": 0,
+     "defaulted": 49,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 49,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "labelPlacement",
+     "set": 0,
+     "defaulted": 49,
+     "default": "leading",
+     "values": [
+      {
+       "value": "leading",
+       "count": 49,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "required",
+     "set": 0,
+     "defaulted": 49,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 49,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "value",
+     "set": 0,
+     "defaulted": 49,
+     "values": [],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "aria",
+    "defaultChecked",
+    "labelPlacement",
+    "onInvalid",
+    "required",
+    "value"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "disabled": "true"
+     },
+     "count": 9
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 49
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-tooltip",
+   "tag": "pie-tooltip",
+   "names": [
+    "PieTooltip",
+    "pie-tooltip"
+   ],
+   "uses": 36,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "0.8.4",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "0.8.4",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "isOpen",
+     "set": 36,
+     "defaulted": 0,
+     "default": "false",
+     "values": [
+      {
+       "value": "true",
+       "count": 6
+      }
+     ],
+     "dynamic": 30
+    },
+    {
+     "name": "trigger",
+     "set": 36,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "dialog-icon-trigger",
+       "count": 3
+      },
+      {
+       "value": "dialog-pie-trigger",
+       "count": 3
+      },
+      {
+       "value": "dismissible-icon-trigger",
+       "count": 3
+      },
+      {
+       "value": "dismissible-pie-trigger",
+       "count": 3
+      },
+      {
+       "value": "heading-icon-trigger",
+       "count": 3
+      },
+      {
+       "value": "heading-pie-trigger",
+       "count": 3
+      },
+      {
+       "value": "hover-icon-trigger",
+       "count": 3
+      },
+      {
+       "value": "hover-pie-trigger",
+       "count": 3
+      },
+      {
+       "value": "open-dialog-trigger",
+       "count": 3
+      },
+      {
+       "value": "open-tooltip-trigger",
+       "count": 3
+      },
+      {
+       "value": "tour-icon-trigger",
+       "count": 3
+      },
+      {
+       "value": "tour-pie-trigger",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "heading",
+     "set": 27,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 27
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "triggers",
+     "set": 24,
+     "defaulted": 12,
+     "values": [],
+     "dynamic": 24
+    },
+    {
+     "name": "isDismissible",
+     "set": 21,
+     "defaulted": 15,
+     "default": "false",
+     "values": [
+      {
+       "value": "true",
+       "count": 21
+      },
+      {
+       "value": "false",
+       "count": 15,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "aria",
+     "set": 21,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 21
+    },
+    {
+     "name": "position",
+     "set": 6,
+     "defaulted": 30,
+     "default": "top-centre",
+     "values": [
+      {
+       "value": "top-centre",
+       "count": 30,
+       "isDefault": true
+      },
+      {
+       "value": "bottom-start",
+       "count": 6
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "type",
+     "set": 6,
+     "defaulted": 30,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 30,
+       "isDefault": true
+      },
+      {
+       "value": "icon",
+       "count": 6
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "headingLevel",
+     "set": 0,
+     "defaulted": 36,
+     "default": "h2",
+     "values": [
+      {
+       "value": "h2",
+       "count": 36,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "size",
+     "set": 0,
+     "defaulted": 36,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 36,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "variant",
+     "set": 0,
+     "defaulted": 36,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 36,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "headingLevel",
+    "size",
+    "variant"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "isDismissible": "true",
+      "isOpen": "true",
+      "position": "bottom-start",
+      "trigger": "open-dialog-trigger"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "isDismissible": "true",
+      "trigger": "dialog-icon-trigger"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "isDismissible": "true",
+      "trigger": "dialog-pie-trigger"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "isDismissible": "true",
+      "trigger": "dismissible-icon-trigger"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "isDismissible": "true",
+      "trigger": "dismissible-pie-trigger"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 36
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-text-input",
+   "tag": "pie-text-input",
+   "names": [
+    "PieTextInput",
+    "pie-text-input"
+   ],
+   "uses": 33,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "0.31.4",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "0.31.4",
+   "reposBehind": 0,
+   "deprecation": {
+    "kind": "retired",
+    "reason": "Use native input element"
+   },
+   "props": [
+    {
+     "name": "name",
+     "set": 30,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 30
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "type",
+     "set": 28,
+     "defaulted": 5,
+     "default": "text",
+     "values": [
+      {
+       "value": "text",
+       "count": 8,
+       "isDefault": true
+      },
+      {
+       "value": "email",
+       "count": 5
+      },
+      {
+       "value": "number",
+       "count": 5
+      },
+      {
+       "value": "password",
+       "count": 5
+      },
+      {
+       "value": "tel",
+       "count": 5
+      },
+      {
+       "value": "url",
+       "count": 5
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "value",
+     "set": 21,
+     "defaulted": 12,
+     "values": [
+      {
+       "value": "other",
+       "count": 3
+      }
+     ],
+     "dynamic": 18
+    },
+    {
+     "name": "max",
+     "set": 5,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "200",
+       "count": 5
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "min",
+     "set": 5,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "-5",
+       "count": 3
+      }
+     ],
+     "dynamic": 2
+    },
+    {
+     "name": "status",
+     "set": 3,
+     "defaulted": 30,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 30,
+       "isDefault": true
+      },
+      {
+       "value": "other",
+       "count": 2
+      }
+     ],
+     "dynamic": 1
+    },
+    {
+     "name": "assistiveText",
+     "set": 3,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 3
+    },
+    {
+     "name": "disabled",
+     "set": 0,
+     "defaulted": 33,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 33,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "readonly",
+     "set": 0,
+     "defaulted": 33,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 33,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "required",
+     "set": 0,
+     "defaulted": 33,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 33,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "size",
+     "set": 0,
+     "defaulted": 33,
+     "default": "medium",
+     "values": [
+      {
+       "value": "medium",
+       "count": 33,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "autoFocus",
+    "autocapitalize",
+    "autocomplete",
+    "autocorrect",
+    "defaultValue",
+    "disabled",
+    "enterkeyhint",
+    "inputmode",
+    "maxlength",
+    "minlength",
+    "onChange",
+    "pattern",
+    "placeholder",
+    "readonly",
+    "required",
+    "size",
+    "spellcheck",
+    "step"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "type": "email"
+     },
+     "count": 5
+    },
+    {
+     "props": {
+      "type": "password"
+     },
+     "count": 5
+    },
+    {
+     "props": {
+      "type": "tel"
+     },
+     "count": 5
+    },
+    {
+     "props": {
+      "type": "url"
+     },
+     "count": 5
+    },
+    {
+     "props": {
+      "max": "200",
+      "min": "-5",
+      "type": "number"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 33
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-radio-group",
+   "tag": "pie-radio-group",
+   "names": [
+    "PieRadioGroup",
+    "pie-radio-group"
+   ],
+   "uses": 26,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.2.18",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.2.18",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "name",
+     "set": 26,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 26
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "value",
+     "set": 9,
+     "defaulted": 17,
+     "values": [],
+     "dynamic": 9
+    },
+    {
+     "name": "disabled",
+     "set": 6,
+     "defaulted": 20,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 20,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 6
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isInline",
+     "set": 3,
+     "defaulted": 23,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 23,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "status",
+     "set": 0,
+     "defaulted": 26,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 26,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "assistiveText",
+    "status"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "disabled": "true"
+     },
+     "count": 6
+    },
+    {
+     "props": {
+      "isInline": "true"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 26
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-placeholder",
+   "names": [
+    "IconPlaceholder",
+    "icon-placeholder"
+   ],
+   "uses": 24,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "slot",
+     "set": 8,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "leading",
+       "count": 8
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "slot": "leading"
+     },
+     "count": 24
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 24
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-checkbox-group",
+   "tag": "pie-checkbox-group",
+   "names": [
+    "PieCheckboxGroup",
+    "pie-checkbox-group"
+   ],
+   "uses": 23,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.2.17",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.2.17",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "disabled",
+     "set": 6,
+     "defaulted": 17,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 17,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 6
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isInline",
+     "set": 0,
+     "defaulted": 23,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 23,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "status",
+     "set": 0,
+     "defaulted": 23,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 23,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "assistiveText",
+    "isInline",
+    "name",
+    "onPieCheckboxGroupDisabled",
+    "onPieCheckboxGroupError",
+    "status"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "disabled": "true"
+     },
+     "count": 6
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 23
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-chip",
+   "tag": "pie-chip",
+   "names": [
+    "PieChip",
+    "pie-chip"
+   ],
+   "uses": 21,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.0.22",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.0.22",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "isSelected",
+     "set": 9,
+     "defaulted": 12,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 12,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 3
+      }
+     ],
+     "dynamic": 6
+    },
+    {
+     "name": "disabled",
+     "set": 6,
+     "defaulted": 15,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 15,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 6
+    },
+    {
+     "name": "type",
+     "set": 6,
+     "defaulted": 15,
+     "default": "button",
+     "values": [
+      {
+       "value": "button",
+       "count": 18,
+       "isDefault": true
+      },
+      {
+       "value": "checkbox",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "variant",
+     "set": 6,
+     "defaulted": 15,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 15,
+       "isDefault": true
+      },
+      {
+       "value": "ghost",
+       "count": 3
+      },
+      {
+       "value": "outline",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isDismissible",
+     "set": 3,
+     "defaulted": 18,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 18,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isLoading",
+     "set": 3,
+     "defaulted": 18,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 18,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "aria"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "isDismissible": "true",
+      "isSelected": "true"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "isLoading": "true"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "type": "button"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "type": "checkbox"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "variant": "ghost"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 21
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icon-button",
+   "tag": "pie-icon-button",
+   "names": [
+    "PieIconButton",
+    "pie-icon-button"
+   ],
+   "uses": 21,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "2.8.6",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "2.8.6",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "variant",
+     "set": 18,
+     "defaulted": 3,
+     "default": "primary",
+     "values": [
+      {
+       "value": "outline",
+       "count": 18
+      },
+      {
+       "value": "primary",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "aria",
+     "set": 18,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 18
+    },
+    {
+     "name": "disabled",
+     "set": 0,
+     "defaulted": 21,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 21,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isLoading",
+     "set": 0,
+     "defaulted": 21,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 21,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "size",
+     "set": 0,
+     "defaulted": 21,
+     "default": "medium",
+     "values": [
+      {
+       "value": "medium",
+       "count": 21,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "disabled",
+    "isLoading",
+    "size"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "variant": "outline"
+     },
+     "count": 18
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 21
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-chevron-right",
+   "names": [
+    "IconChevronRight",
+    "icon-chevron-right"
+   ],
+   "uses": 21,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "slot",
+     "set": 7,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "trailing",
+       "count": 7
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "slot": "trailing"
+     },
+     "count": 21
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 21
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-info-circle",
+   "names": [
+    "IconInfoCircle",
+    "icon-info-circle"
+   ],
+   "uses": 18,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 18
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-avatar",
+   "tag": "pie-avatar",
+   "names": [
+    "PieAvatar",
+    "pie-avatar"
+   ],
+   "uses": 15,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "0.10.0",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "0.10.0",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "tag",
+     "set": 15,
+     "defaulted": 0,
+     "default": "div",
+     "values": [
+      {
+       "value": "button",
+       "count": 9
+      },
+      {
+       "value": "div",
+       "count": 6
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "label",
+     "set": 12,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 12
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "src",
+     "set": 6,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 6
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isIcon",
+     "set": 0,
+     "defaulted": 15,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 15,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "size",
+     "set": 0,
+     "defaulted": 15,
+     "default": "xsmall",
+     "values": [
+      {
+       "value": "xsmall",
+       "count": 15,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "aria",
+    "isIcon",
+    "size"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "tag": "button"
+     },
+     "count": 9
+    },
+    {
+     "props": {
+      "tag": "div"
+     },
+     "count": 6
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 15
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-dropdown",
+   "tag": "pie-dropdown",
+   "names": [
+    "PieDropdown",
+    "pie-dropdown"
+   ],
+   "uses": 15,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "0.1.4",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "0.1.4",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "label",
+     "set": 15,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 15
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "name",
+     "set": 15,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 15
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "options",
+     "set": 15,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 15
+    },
+    {
+     "name": "aria",
+     "set": 12,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 12
+    },
+    {
+     "name": "placeholder",
+     "set": 12,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 12
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "value",
+     "set": 9,
+     "defaulted": 6,
+     "values": [
+      {
+       "value": "other",
+       "count": 2
+      }
+     ],
+     "dynamic": 7
+    },
+    {
+     "name": "isMultiselect",
+     "set": 6,
+     "defaulted": 9,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 9,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 6
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isSearchable",
+     "set": 6,
+     "defaulted": 9,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 9,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 6
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "optionsAvailableText",
+     "set": 6,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 6
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "selectedCountText",
+     "set": 6,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 6
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "assistiveText",
+     "set": 3,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "noResultsText",
+     "set": 3,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "disabled",
+     "set": 0,
+     "defaulted": 15,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 15,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isLoading",
+     "set": 0,
+     "defaulted": 15,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 15,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "required",
+     "set": 0,
+     "defaulted": 15,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 15,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "size",
+     "set": 0,
+     "defaulted": 15,
+     "default": "medium",
+     "values": [
+      {
+       "value": "medium",
+       "count": 15,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "status",
+     "set": 0,
+     "defaulted": 15,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 15,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "disabled",
+    "isLoading",
+    "loadingText",
+    "noSelectionText",
+    "onPieDropdownClose",
+    "onPieDropdownOpen",
+    "onPieDropdownSearch",
+    "required",
+    "size",
+    "status"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "isMultiselect": "true",
+      "isSearchable": "true"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "isMultiselect": "true"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "isSearchable": "true"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 15
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-textarea",
+   "tag": "pie-textarea",
+   "names": [
+    "PieTextarea",
+    "pie-textarea"
+   ],
+   "uses": 14,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "0.23.16",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "0.23.16",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "value",
+     "set": 12,
+     "defaulted": 2,
+     "values": [
+      {
+       "value": "other",
+       "count": 6
+      }
+     ],
+     "dynamic": 6
+    },
+    {
+     "name": "name",
+     "set": 5,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 5
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "placeholder",
+     "set": 5,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 5
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "resize",
+     "set": 3,
+     "defaulted": 11,
+     "default": "auto",
+     "values": [
+      {
+       "value": "auto",
+       "count": 11,
+       "isDefault": true
+      },
+      {
+       "value": "manual",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "maxlength",
+     "set": 3,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 3
+    },
+    {
+     "name": "autoFocus",
+     "set": 0,
+     "defaulted": 14,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 14,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "disabled",
+     "set": 0,
+     "defaulted": 14,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 14,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "readonly",
+     "set": 0,
+     "defaulted": 14,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 14,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "required",
+     "set": 0,
+     "defaulted": 14,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 14,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "size",
+     "set": 0,
+     "defaulted": 14,
+     "default": "medium",
+     "values": [
+      {
+       "value": "medium",
+       "count": 14,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "status",
+     "set": 0,
+     "defaulted": 14,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 14,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "aria",
+    "assistiveText",
+    "autoFocus",
+    "autocomplete",
+    "defaultValue",
+    "disabled",
+    "onChange",
+    "readonly",
+    "required",
+    "rows",
+    "size",
+    "status"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "resize": "manual"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 14
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-fingerprint",
+   "names": [
+    "IconFingerprint",
+    "icon-fingerprint"
+   ],
+   "uses": 12,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "slot",
+     "set": 4,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "icon",
+       "count": 4
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "slot": "icon"
+     },
+     "count": 12
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 12
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-phone",
+   "names": [
+    "IconPhone",
+    "icon-phone"
+   ],
+   "uses": 11,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "slot",
+     "set": 2,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "leadingIcon",
+       "count": 2
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "slot": "leadingIcon"
+     },
+     "count": 8
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 11
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-assistive-text",
+   "tag": "pie-assistive-text",
+   "names": [
+    "PieAssistiveText",
+    "pie-assistive-text"
+   ],
+   "uses": 9,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.0.21",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.0.21",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "message",
+     "set": 9,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 9
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "variant",
+     "set": 7,
+     "defaulted": 2,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 3,
+       "isDefault": true
+      },
+      {
+       "value": "error",
+       "count": 3
+      },
+      {
+       "value": "success",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isVisuallyHidden",
+     "set": 0,
+     "defaulted": 9,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 9,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "isVisuallyHidden"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "variant": "error"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "variant": "success"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "variant": "default"
+     },
+     "count": 1
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 9
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-plus-circle",
+   "names": [
+    "IconPlusCircle",
+    "icon-plus-circle"
+   ],
+   "uses": 9,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "slot",
+     "set": 1,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "icon",
+       "count": 1
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "slot": "icon"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 9
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-notification",
+   "tag": "pie-notification",
+   "names": [
+    "PieNotification",
+    "pie-notification"
+   ],
+   "uses": 9,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.0.7",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.0.7",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "heading",
+     "set": 9,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "Title",
+       "count": 3
+      },
+      {
+       "value": "other",
+       "count": 6
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "variant",
+     "set": 9,
+     "defaulted": 0,
+     "default": "neutral",
+     "values": [
+      {
+       "value": "info",
+       "count": 6
+      },
+      {
+       "value": "success",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isOpen",
+     "set": 6,
+     "defaulted": 3,
+     "default": "true",
+     "values": [
+      {
+       "value": "true",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 6
+    },
+    {
+     "name": "leadingAction",
+     "set": 6,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 6
+    },
+    {
+     "name": "supportingAction",
+     "set": 6,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 6
+    },
+    {
+     "name": "hasStackedActions",
+     "set": 0,
+     "defaulted": 9,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 9,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "headingLevel",
+     "set": 0,
+     "defaulted": 9,
+     "default": "h2",
+     "values": [
+      {
+       "value": "h2",
+       "count": 9,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "hideIcon",
+     "set": 0,
+     "defaulted": 9,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 9,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isCompact",
+     "set": 0,
+     "defaulted": 9,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 9,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isDismissible",
+     "set": 0,
+     "defaulted": 9,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 9,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "position",
+     "set": 0,
+     "defaulted": 9,
+     "default": "inline-content",
+     "values": [
+      {
+       "value": "inline-content",
+       "count": 9,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "size",
+     "set": 0,
+     "defaulted": 9,
+     "default": "large",
+     "values": [
+      {
+       "value": "large",
+       "count": 9,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "aria",
+    "hasStackedActions",
+    "headingLevel",
+    "hideIcon",
+    "isCompact",
+    "isDismissible",
+    "position",
+    "size"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "heading": "Title",
+      "variant": "info"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "variant": "info"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "variant": "success"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 9
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-skeleton",
+   "tag": "pie-skeleton",
+   "names": [
+    "PieSkeleton",
+    "pie-skeleton"
+   ],
+   "uses": 9,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "0.5.0",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "0.5.0",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "shape",
+     "set": 9,
+     "defaulted": 0,
+     "default": "box",
+     "values": [
+      {
+       "value": "circle",
+       "count": 3
+      },
+      {
+       "value": "star",
+       "count": 3
+      },
+      {
+       "value": "text",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "height",
+     "set": 6,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "40px",
+       "count": 3
+      },
+      {
+       "value": "font-body-l",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "lines",
+     "set": 3,
+     "defaulted": 6,
+     "default": "1",
+     "values": [
+      {
+       "value": "1",
+       "count": 6,
+       "isDefault": true
+      },
+      {
+       "value": "3",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "stars",
+     "set": 3,
+     "defaulted": 6,
+     "default": "1",
+     "values": [
+      {
+       "value": "1",
+       "count": 6,
+       "isDefault": true
+      },
+      {
+       "value": "5",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "aspectRatio",
+     "set": 0,
+     "defaulted": 9,
+     "default": "1by1",
+     "values": [
+      {
+       "value": "1by1",
+       "count": 9,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "borderRadius",
+     "set": 0,
+     "defaulted": 9,
+     "default": "radius-rounded-b",
+     "values": [
+      {
+       "value": "radius-rounded-b",
+       "count": 9,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isResponsive",
+     "set": 0,
+     "defaulted": 9,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 9,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "variant",
+     "set": 0,
+     "defaulted": 9,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 9,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "aspectRatio",
+    "borderRadius",
+    "isResponsive",
+    "variant"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "height": "40px",
+      "shape": "circle"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "height": "font-body-l",
+      "lines": "3",
+      "shape": "text"
+     },
+     "count": 3
+    },
+    {
+     "props": {
+      "shape": "star",
+      "stars": "5"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 9
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-select",
+   "tag": "pie-select",
+   "names": [
+    "PieSelect",
+    "pie-select"
+   ],
+   "uses": 8,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "0.10.4",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "0.10.4",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "options",
+     "set": 8,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 8
+    },
+    {
+     "name": "name",
+     "set": 5,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 5
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "value",
+     "set": 3,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 3
+    },
+    {
+     "name": "disabled",
+     "set": 0,
+     "defaulted": 8,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 8,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "size",
+     "set": 0,
+     "defaulted": 8,
+     "default": "medium",
+     "values": [
+      {
+       "value": "medium",
+       "count": 8,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "status",
+     "set": 0,
+     "defaulted": 8,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 8,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "aria",
+    "assistiveText",
+    "disabled",
+    "size",
+    "status"
+   ],
+   "combinations": [],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 8
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-accordion",
+   "tag": "pie-accordion",
+   "names": [
+    "PieAccordion",
+    "pie-accordion"
+   ],
+   "uses": 6,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.0.6",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.0.6",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "headingLabel",
+     "set": 6,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 6
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isOpen",
+     "set": 6,
+     "defaulted": 0,
+     "default": "false",
+     "values": [],
+     "dynamic": 6
+    },
+    {
+     "name": "isDividerHidden",
+     "set": 3,
+     "defaulted": 3,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 3,
+       "isDefault": true
+      },
+      {
+       "value": "true",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "secondaryLabel",
+     "set": 3,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "headingLevel",
+     "set": 0,
+     "defaulted": 6,
+     "default": "h2",
+     "values": [
+      {
+       "value": "h2",
+       "count": 6,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isEmphasisReduced",
+     "set": 0,
+     "defaulted": 6,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 6,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "size",
+     "set": 0,
+     "defaulted": 6,
+     "default": "auto",
+     "values": [
+      {
+       "value": "auto",
+       "count": 6,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "headingLevel",
+    "isEmphasisReduced",
+    "size"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "isDividerHidden": "true"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 6
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-breadcrumb",
+   "tag": "pie-breadcrumb-item",
+   "names": [
+    "PieBreadcrumbItem",
+    "pie-breadcrumb-item"
+   ],
+   "uses": 6,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.0.23",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.0.23",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "href",
+     "set": 6,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 4
+      }
+     ],
+     "dynamic": 2
+    }
+   ],
+   "unusedProps": [
+    "aria",
+    "target"
+   ],
+   "combinations": [],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 6
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-data-table",
+   "tag": "pie-data-table",
+   "names": [
+    "PieDataTable",
+    "pie-data-table"
+   ],
+   "uses": 6,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "0.4.3",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "0.4.3",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "columns",
+     "set": 6,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 6
+    },
+    {
+     "name": "data",
+     "set": 6,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 6
+    },
+    {
+     "name": "additionalRows",
+     "set": 0,
+     "defaulted": 6,
+     "values": [],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "additionalRows"
+   ],
+   "combinations": [],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 6
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-heart-filled",
+   "names": [
+    "IconHeartFilled",
+    "icon-heart-filled"
+   ],
+   "uses": 6,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "slot",
+     "set": 2,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "icon",
+       "count": 2
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "slot": "icon"
+     },
+     "count": 6
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 6
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-pagination",
+   "tag": "pie-pagination",
+   "names": [
+    "PiePagination",
+    "pie-pagination"
+   ],
+   "uses": 6,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "0.3.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "0.3.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "aria",
+     "set": 6,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 6
+    },
+    {
+     "name": "currentPage",
+     "set": 6,
+     "defaulted": 0,
+     "default": "1",
+     "values": [],
+     "dynamic": 6
+    },
+    {
+     "name": "totalPages",
+     "set": 6,
+     "defaulted": 0,
+     "default": "1",
+     "values": [],
+     "dynamic": 6
+    },
+    {
+     "name": "disabled",
+     "set": 3,
+     "defaulted": 3,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 3
+    }
+   ],
+   "unusedProps": [
+    "onPiePaginationNext",
+    "onPiePaginationPrev"
+   ],
+   "combinations": [],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 6
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-email",
+   "names": [
+    "IconEmail",
+    "icon-email"
+   ],
+   "uses": 5,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "slot",
+     "set": 1,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "leadingIcon",
+       "count": 1
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "slot": "leadingIcon"
+     },
+     "count": 5
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 5
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-key",
+   "names": [
+    "IconKey",
+    "icon-key"
+   ],
+   "uses": 5,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "slot",
+     "set": 1,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "leadingIcon",
+       "count": 1
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "slot": "leadingIcon"
+     },
+     "count": 5
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 5
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-laptop",
+   "names": [
+    "IconLaptop",
+    "icon-laptop"
+   ],
+   "uses": 5,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "slot",
+     "set": 1,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "leadingIcon",
+       "count": 1
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "slot": "leadingIcon"
+     },
+     "count": 5
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 5
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-number-symbol",
+   "names": [
+    "IconNumberSymbol",
+    "icon-number-symbol"
+   ],
+   "uses": 5,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "slot",
+     "set": 1,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "leadingIcon",
+       "count": 1
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "slot": "leadingIcon"
+     },
+     "count": 5
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 5
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-user",
+   "names": [
+    "IconUser",
+    "icon-user"
+   ],
+   "uses": 5,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "slot",
+     "set": 1,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "leadingIcon",
+       "count": 1
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "slot": "leadingIcon"
+     },
+     "count": 5
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 5
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-breadcrumb",
+   "tag": "pie-breadcrumb",
+   "names": [
+    "PieBreadcrumb",
+    "pie-breadcrumb"
+   ],
+   "uses": 3,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.0.23",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.0.23",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "hideCurrentPage",
+     "set": 0,
+     "defaulted": 3,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isCompact",
+     "set": 0,
+     "defaulted": 3,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "variant",
+     "set": 0,
+     "defaulted": 3,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "aria",
+    "hideCurrentPage",
+    "isCompact",
+    "variant"
+   ],
+   "combinations": [],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 3
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-card",
+   "tag": "pie-card",
+   "names": [
+    "PieCard",
+    "pie-card"
+   ],
+   "uses": 3,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "2.0.2",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "2.0.2",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "padding",
+     "set": 2,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "a",
+       "count": 2
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "disabled",
+     "set": 0,
+     "defaulted": 3,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isDraggable",
+     "set": 0,
+     "defaulted": 3,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "tag",
+     "set": 0,
+     "defaulted": 3,
+     "default": "button",
+     "values": [
+      {
+       "value": "button",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "variant",
+     "set": 0,
+     "defaulted": 3,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "aria",
+    "disabled",
+    "href",
+    "isDraggable",
+    "rel",
+    "tag",
+    "target",
+    "variant"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "padding": "a"
+     },
+     "count": 2
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 3
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-cookie-banner",
+   "tag": "pie-cookie-banner",
+   "names": [
+    "PieCookieBanner",
+    "pie-cookie-banner"
+   ],
+   "uses": 3,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.12.6",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.12.6",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "cookieStatementLink",
+     "set": 3,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "cookieTechnologiesLink",
+     "set": 3,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "country",
+     "set": 3,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "dk",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "hasPrimaryActionsOnly",
+     "set": 3,
+     "defaulted": 0,
+     "default": "false",
+     "values": [
+      {
+       "value": "true",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "language",
+     "set": 3,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "da",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "defaultPreferences",
+     "set": 2,
+     "defaulted": 1,
+     "values": [],
+     "dynamic": 2
+    },
+    {
+     "name": "openLinksInSameTab",
+     "set": 0,
+     "defaulted": 3,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "personalizedDescription",
+     "set": 0,
+     "defaulted": 3,
+     "values": [],
+     "dynamic": 0
+    },
+    {
+     "name": "personalizedLabel",
+     "set": 0,
+     "defaulted": 3,
+     "values": [],
+     "dynamic": 0
+    },
+    {
+     "name": "shouldFocusOnOpen",
+     "set": 0,
+     "defaulted": 3,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "onPieCookieBannerAcceptAll",
+    "onPieCookieBannerManagePrefs",
+    "onPieCookieBannerNecessaryOnly",
+    "onPieCookieBannerPrefsSaved",
+    "openLinksInSameTab",
+    "personalizedDescription",
+    "personalizedLabel",
+    "shouldFocusOnOpen"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "country": "dk",
+      "hasPrimaryActionsOnly": "true",
+      "language": "da"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 3
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-data-table",
+   "tag": "pie-data-table-header",
+   "names": [
+    "PieDataTableHeader",
+    "pie-data-table-header"
+   ],
+   "uses": 3,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "0.4.3",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "0.4.3",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "heading",
+     "set": 3,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "subHeading",
+     "set": 3,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "variant"
+   ],
+   "combinations": [],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 3
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-location-pin",
+   "names": [
+    "IconLocationPin",
+    "icon-location-pin"
+   ],
+   "uses": 3,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "slot",
+     "set": 1,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "leadingIcon",
+       "count": 1
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "slot": "leadingIcon"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 3
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-offer-filled",
+   "names": [
+    "IconOfferFilled",
+    "icon-offer-filled"
+   ],
+   "uses": 3,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "slot",
+     "set": 1,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "icon",
+       "count": 1
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "slot": "icon"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 3
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-phone-large",
+   "names": [
+    "IconPhoneLarge",
+    "icon-phone-large"
+   ],
+   "uses": 3,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 3
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-pie",
+   "names": [
+    "IconPie",
+    "icon-pie"
+   ],
+   "uses": 3,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "size",
+     "set": 3,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "m",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "slot",
+     "set": 1,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "icon",
+       "count": 1
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "size": "m",
+      "slot": "icon"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 3
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-rocket-ship",
+   "names": [
+    "IconRocketShip",
+    "icon-rocket-ship"
+   ],
+   "uses": 3,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "size",
+     "set": 3,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "m",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "slot",
+     "set": 1,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "icon",
+       "count": 1
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "size": "m",
+      "slot": "icon"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 3
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-icons-webc",
+   "tag": "icon-search",
+   "names": [
+    "IconSearch",
+    "icon-search"
+   ],
+   "uses": 3,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.31.1",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.31.1",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "slot",
+     "set": 1,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "icon",
+       "count": 1
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "attributeChangedCallback",
+    "class",
+    "fill",
+    "firstUpdated",
+    "render",
+    "size",
+    "updateIconSize",
+    "willUpdate"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "slot": "icon"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 3
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-lottie-player",
+   "tag": "pie-lottie-player",
+   "names": [
+    "PieLottiePlayer",
+    "pie-lottie-player"
+   ],
+   "uses": 3,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.0.3",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.0.3",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "animationSrc",
+     "set": 3,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 3
+    },
+    {
+     "name": "autoPlayDisabled",
+     "set": 3,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 3
+    }
+   ],
+   "unusedProps": [
+    "animationData",
+    "direction",
+    "loopDisabled",
+    "speed"
+   ],
+   "combinations": [],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 3
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-modal",
+   "tag": "pie-modal",
+   "names": [
+    "PieModal",
+    "pie-modal"
+   ],
+   "uses": 3,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.27.21",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.27.21",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "hasBackButton",
+     "set": 3,
+     "defaulted": 0,
+     "default": "false",
+     "values": [
+      {
+       "value": "true",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "heading",
+     "set": 3,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isDismissible",
+     "set": 3,
+     "defaulted": 0,
+     "default": "false",
+     "values": [
+      {
+       "value": "true",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isOpen",
+     "set": 3,
+     "defaulted": 0,
+     "default": "false",
+     "values": [],
+     "dynamic": 3
+    },
+    {
+     "name": "leadingAction",
+     "set": 3,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 3
+    },
+    {
+     "name": "supportingAction",
+     "set": 3,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 3
+    },
+    {
+     "name": "backgroundColor",
+     "set": 0,
+     "defaulted": 3,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "hasStackedActions",
+     "set": 0,
+     "defaulted": 3,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "headingLevel",
+     "set": 0,
+     "defaulted": 3,
+     "default": "h2",
+     "values": [
+      {
+       "value": "h2",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "imageSlotAspectRatio",
+     "set": 0,
+     "defaulted": 3,
+     "default": "medium",
+     "values": [
+      {
+       "value": "medium",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isFooterPinned",
+     "set": 0,
+     "defaulted": 3,
+     "default": "true",
+     "values": [
+      {
+       "value": "true",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isFullWidthBelowMid",
+     "set": 0,
+     "defaulted": 3,
+     "values": [],
+     "dynamic": 0
+    },
+    {
+     "name": "isHeadingEmphasised",
+     "set": 0,
+     "defaulted": 3,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isLoading",
+     "set": 0,
+     "defaulted": 3,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "position",
+     "set": 0,
+     "defaulted": 3,
+     "default": "center",
+     "values": [
+      {
+       "value": "center",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "size",
+     "set": 0,
+     "defaulted": 3,
+     "default": "medium",
+     "values": [
+      {
+       "value": "medium",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "aria",
+    "backgroundColor",
+    "hasStackedActions",
+    "headingLevel",
+    "imageSlotAspectRatio",
+    "imageSlotMode",
+    "isFooterPinned",
+    "isFullWidthBelowMid",
+    "isHeadingEmphasised",
+    "isLoading",
+    "onPieModalLeadingActionClick",
+    "onPieModalOpen",
+    "onPieModalSupportingActionClick",
+    "position",
+    "returnFocusAfterCloseSelector",
+    "size"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "hasBackButton": "true",
+      "isDismissible": "true"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 3
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-spinner",
+   "tag": "pie-spinner",
+   "names": [
+    "PieSpinner",
+    "pie-spinner"
+   ],
+   "uses": 3,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.5.13",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.5.13",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "isCentered",
+     "set": 0,
+     "defaulted": 3,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "size",
+     "set": 0,
+     "defaulted": 3,
+     "default": "medium",
+     "values": [
+      {
+       "value": "medium",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "variant",
+     "set": 0,
+     "defaulted": 3,
+     "default": "brand",
+     "values": [
+      {
+       "value": "brand",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "aria",
+    "isCentered",
+    "size",
+    "variant"
+   ],
+   "combinations": [],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 3
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-toast",
+   "tag": "pie-toast",
+   "names": [
+    "PieToast",
+    "pie-toast"
+   ],
+   "uses": 3,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.2.12",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.2.12",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "isDismissible",
+     "set": 3,
+     "defaulted": 0,
+     "default": "false",
+     "values": [
+      {
+       "value": "true",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "message",
+     "set": 3,
+     "defaulted": 0,
+     "values": [
+      {
+       "value": "other",
+       "count": 3
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "duration",
+     "set": 0,
+     "defaulted": 3,
+     "default": "5000",
+     "values": [
+      {
+       "value": "5000",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isMultiline",
+     "set": 0,
+     "defaulted": 3,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isOpen",
+     "set": 0,
+     "defaulted": 3,
+     "default": "true",
+     "values": [
+      {
+       "value": "true",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "isStrong",
+     "set": 0,
+     "defaulted": 3,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "variant",
+     "set": 0,
+     "defaulted": 3,
+     "default": "neutral",
+     "values": [
+      {
+       "value": "neutral",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "aria",
+    "duration",
+    "isMultiline",
+    "isOpen",
+    "isStrong",
+    "leadingAction",
+    "onPieToastClose",
+    "onPieToastLeadingActionClick",
+    "onPieToastOpen",
+    "variant"
+   ],
+   "combinations": [
+    {
+     "props": {
+      "isDismissible": "true"
+     },
+     "count": 3
+    }
+   ],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 3
+    }
+   ]
+  },
+  {
+   "package": "@justeattakeaway/pie-toast-provider",
+   "tag": "pie-toast-provider",
+   "names": [
+    "PieToastProvider",
+    "pie-toast-provider"
+   ],
+   "uses": 3,
+   "repos": 3,
+   "versions": [
+    {
+     "version": "1.3.9",
+     "repos": 3
+    }
+   ],
+   "newestVersion": "1.3.9",
+   "reposBehind": 0,
+   "deprecation": null,
+   "props": [
+    {
+     "name": "options",
+     "set": 3,
+     "defaulted": 0,
+     "values": [],
+     "dynamic": 3
+    },
+    {
+     "name": "isStacked",
+     "set": 0,
+     "defaulted": 3,
+     "default": "false",
+     "values": [
+      {
+       "value": "false",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    },
+    {
+     "name": "position",
+     "set": 0,
+     "defaulted": 3,
+     "default": "default",
+     "values": [
+      {
+       "value": "default",
+       "count": 3,
+       "isDefault": true
+      }
+     ],
+     "dynamic": 0
+    }
+   ],
+   "unusedProps": [
+    "isStacked",
+    "position"
+   ],
+   "combinations": [],
+   "trend": [
+    {
+     "month": "2026-12",
+     "uses": 3
+    }
+   ]
+  }
+ ]
+}
