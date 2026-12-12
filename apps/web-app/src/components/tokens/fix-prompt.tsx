@@ -21,7 +21,7 @@ export function CopyFixPrompt({ set, problems, commits, label = "Copy fix prompt
     const t = window.setTimeout(() => setToast(null), 3500);
     return () => window.clearTimeout(t);
   }, [toast]);
-  if (!problems.length) return null;
+  if (!problems.some((p) => p.kind !== "no-token")) return null;
   const prompts = fixPrompts(problems, { setName: set.name, ...(set.versions[0] ? { version: set.versions[0] } : {}), commits });
   const first = prompts[0];
   if (!first) return null;
@@ -86,12 +86,12 @@ export function CopyFixPrompt({ set, problems, commits, label = "Copy fix prompt
 
 /** A severity label: a word and a colour, so it reads without colour too. */
 export function SeverityLabel({ severity }: { severity: Problem["severity"] }) {
-  const label = severity === 1 ? "Will break" : severity === 5 ? "Review" : "Fix";
+  const label = severity === 1 ? "Will break" : severity >= 5 ? "Review" : "Fix";
   return (
     <span
       className={cn(
         "inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold",
-        severity === 1 ? "bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300" : severity === 5 ? "bg-muted text-muted-foreground" : "bg-status-warn-tint text-status-warn-text",
+        severity === 1 ? "bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300" : severity >= 5 ? "bg-muted text-muted-foreground" : "bg-status-warn-tint text-status-warn-text",
       )}
     >
       {label}

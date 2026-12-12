@@ -83,3 +83,19 @@ describe("fix prompts", () => {
     expect(prompt?.text).toContain("from the scan of commit 4dd53b3");
   });
 });
+
+describe("problems list every issue", () => {
+  it("includes a hard-coded value no token has, last, and keeps it out of fix prompts", () => {
+    const section = pieSection({
+      raw: [{ type: "dimension", value: "100px", count: 2, places: [{ file: "src/divider.scss", lines: [3] }], sources: ["style file"], match: { kind: "none" } }],
+    });
+    const [set] = mergeTokens([repo("a", section)]);
+    if (!set) throw new Error("no set");
+    const problems = problemsOf(set);
+    expect(problems.map((p) => [p.kind, p.severity])).toEqual([["direct", 4], ["no-token", 6]]);
+    expect(problems.at(-1)?.action).toBe("2 hard-coded 100px: no token has this value; add one or use the nearest");
+    const [prompt] = fixPrompts(problems, { setName: "PIE", commits: new Map() });
+    expect(prompt?.text).not.toContain("100px");
+    expect(fixPrompts(problems.filter((p) => p.kind === "no-token"), { setName: "PIE", commits: new Map() })).toEqual([]);
+  });
+});

@@ -28,7 +28,7 @@ export function ComponentTokensTab({ repoTokens, componentId, componentName }: {
     return <p className="py-6 text-sm text-muted-foreground">This component's styles use no tokens and no hard-coded values Scout counts, or its styles are global and not tied to it.</p>;
   }
   const { set, uses } = data;
-  const problemTokens = new Set(problems.map((p) => p.token));
+  const problemTokens = new Set(problems.map((p) => p.token).filter(Boolean));
   const fine = uses.filter((u) => !problemTokens.has(u.token)).sort((a, b) => b.count - a.count);
 
   return (
@@ -58,12 +58,16 @@ export function ComponentTokensTab({ repoTokens, componentId, componentName }: {
                       <SeverityLabel severity={p.severity} />
                     </td>
                     <td className="px-3 py-2">
-                      <Link href={tokenHref(set.id, p.token)} className="break-all font-mono text-xs font-medium hover:underline">
-                        {p.token}
-                      </Link>
+                      {p.token ? (
+                        <Link href={tokenHref(set.id, p.token)} className="break-all font-mono text-xs font-medium hover:underline">
+                          {p.token}
+                        </Link>
+                      ) : (
+                        <span className="font-mono text-xs">{p.value}</span>
+                      )}
                     </td>
                     <td className="px-3 py-2 font-mono text-xs text-muted-foreground">{p.places.map((pl) => `${pl.file.split("/").pop()}:${pl.lines.join(", ")}`).join(" · ")}</td>
-                    <td className="px-3 py-2 text-xs">{p.kind === "hard-coded" || p.kind === "close" ? `Replace ${p.value} with ${p.use}` : `Use ${p.use}`}</td>
+                    <td className="px-3 py-2 text-xs">{p.kind === "no-token" ? `${p.value}: no token has this value; add one or use the nearest` : p.kind === "hard-coded" || p.kind === "close" ? `Replace ${p.value} with ${p.use}` : `Use ${p.use}`}</td>
                   </tr>
                 ))}
               </tbody>

@@ -16,7 +16,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { ariaSort, SortButton, sortRows, useSort } from "@/components/ui/sortable";
 import type { QueryParams } from "@/lib/query-string";
 import {
-  GLOBAL_STYLES, type MatchKind, type MergedRaw, type MergedSet, mergeTokens, type Owner, ownerHref, ownersOfUse, problemsOf, TIER_ORDER, tokenType, worstProblemByToken,
+  GLOBAL_STYLES, type MatchKind, type MergedRaw, type MergedSet, mergeTokens, type Owner, ownerHref, ownersOfUse, type Problem, problemsOf, TIER_ORDER, tokenType, worstProblemByToken,
 } from "@/lib/tokens-model";
 import { CopyFixPrompt, SeverityLabel } from "./fix-prompt";
 import { TokenPreview } from "./token-preview";
@@ -62,7 +62,7 @@ export function TokensExplorer({ repos }: { repos: RepoTokens[] }) {
           <span>Token set</span>
           <select
             aria-label="Token set"
-            className="rounded-md border border-border bg-background px-2 py-0.5 text-xs text-foreground"
+            className="rounded-md border border-border bg-card px-2 py-0.5 text-xs text-foreground"
             value={set.id}
             onChange={(e) => update({ set: e.target.value, tier: "", component: "", flag: "" })}
           >
@@ -126,7 +126,7 @@ function Header({ children }: { children?: React.ReactNode }) {
   return (
     <header className="space-y-2">
       <h1 className="flex items-center gap-2 text-3xl font-semibold tracking-display">
-        Tokens <Badge variant="secondary">preview</Badge>
+        Tokens <Badge variant="secondary">beta</Badge>
       </h1>
       {children ? <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">{children}</div> : null}
     </header>
@@ -189,7 +189,13 @@ function Summary({ set, onOpen }: { set: MergedSet; onOpen: (p: Partial<Filters>
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Tile lead label="Hard-coded values" value={total.toLocaleString()} note={`${matched.toLocaleString()} match a token`} onClick={() => onOpen({ view: "raw", match: "" })} />
+        <Tile
+          lead
+          label="Hard-coded values"
+          value={set.raw.size.toLocaleString()}
+          note={`in ${total.toLocaleString()} ${total === 1 ? "place" : "places"} · ${[...set.raw.values()].filter((r) => r.match.kind !== "none").length} match a token`}
+          onClick={() => onOpen({ view: "raw", match: "" })}
+        />
         <Tile label="Values from tokens" value={`${share}%`} note="token uses against hard-coded values" />
         {tiers.length && !set.isDesignSystem ? (
           <Tile
@@ -219,7 +225,7 @@ function Toolbar({ q, placeholder, onSearch, count, children }: { q: string; pla
           value={q}
           placeholder={placeholder}
           onChange={(e) => onSearch(e.target.value)}
-          className="h-8 w-72 rounded-md border border-border bg-background pl-8 pr-2 text-sm"
+          className="h-8 w-72 rounded-md border border-border bg-card pl-8 pr-2 text-sm"
         />
       </label>
       {children}
@@ -234,7 +240,7 @@ function FilterSelect({ label, value, options, onChange }: { label: string; valu
       aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={cn("h-8 rounded-full border px-3 text-xs", value ? "border-foreground bg-foreground text-background" : "border-border bg-background text-muted-foreground")}
+      className={cn("h-8 rounded-full border px-3 text-xs", value ? "border-foreground bg-foreground text-background" : "border-border bg-card text-muted-foreground")}
     >
       <option value="">{label}: all</option>
       {options.map((o) => (
@@ -252,7 +258,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={cn("h-8 rounded-full border px-3 text-xs", on ? "border-foreground bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground")}
+      className={cn("h-8 rounded-full border px-3 text-xs", on ? "border-foreground bg-foreground text-background" : "border-border bg-card text-muted-foreground hover:text-foreground")}
     >
       {children}
     </button>
@@ -334,8 +340,9 @@ function TokenList({ set, filters, update, commits }: { set: MergedSet; filters:
     : sortRows(filtered, sortKey, sortDir, (r, k) =>
         k === "token" ? r.d.name : k === "tier" ? (r.d.systemTier ?? r.d.tier ?? "") : k === "type" ? r.type : k === "uses" ? (r.use?.count ?? 0) : k === "repos" ? (r.use?.repos.size ?? 0) : k === "components" ? r.owners.length : (r.problem?.severity ?? 9),
       );
-  const problemCount = all.filter((r) => r.problem).length;
+  const problemCount = problems.length;
   const chosen = problems.filter((p) => (selected.size ? selected.has(p.token) : rows.some((r) => r.d.name === p.token)));
+  if (showProblems) return <ProblemsList set={set} problems={problems} filters={filters} update={update} commits={commits} inventoryCount={all.length} />;
   const head = (label: string, key: TokenKey, align?: "right") => (
     <th className={cn("px-3 py-2 font-medium", align && "text-right")} aria-sort={ariaSort(key, sortKey, sortDir)}>
       <SortButton label={label} sortKey={key} current={sortKey} dir={sortDir} onClick={toggleSort} {...(align ? { align } : {})} />
@@ -497,6 +504,113 @@ function TokenList({ set, filters, update, commits }: { set: MergedSet; filters:
                       ) : null}
                     </td>
                   ) : null}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+/** V2 · every issue in the set, one row each, most serious first: the one place that lists them all. */
+function ProblemsList({
+  set, problems, filters, update, commits, inventoryCount,
+}: { set: MergedSet; problems: Problem[]; filters: Filters; update: (p: Partial<Filters>) => void; commits: Map<string, string | undefined>; inventoryCount: number }) {
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const keyOf = (p: Problem) => `${p.kind}|${p.token}|${p.value ?? ""}`;
+  const ownersOf = (p: Problem) => [...new Set(p.places.flatMap((pl) => (pl.owners.length ? pl.owners.map((o) => o.name) : [GLOBAL_STYLES])))];
+  const componentNames = [...new Set(problems.flatMap(ownersOf))].sort();
+  const q = filters.q.trim().toLowerCase();
+  const rows = problems.filter(
+    (p) =>
+      (!q || p.token.toLowerCase().includes(q) || (p.value ?? "").toLowerCase().includes(q) || ownersOf(p).some((n) => n.toLowerCase().includes(q))) &&
+      (!filters.component || ownersOf(p).includes(filters.component)),
+  );
+  const chosen = selected.size ? rows.filter((p) => selected.has(keyOf(p))) : rows;
+  return (
+    <section className="panel overflow-visible">
+      <Toolbar q={filters.q} placeholder="Search tokens, values, components" onSearch={(v) => update({ q: v })} count={`${rows.length} ${rows.length === 1 ? "issue" : "issues"}`}>
+        <Chip on={false} onClick={() => update({ show: "" })}>
+          All {inventoryCount}
+        </Chip>
+        <Chip on onClick={() => update({ show: "" })}>
+          Problems {problems.length}
+        </Chip>
+        <FilterSelect label="Component" value={filters.component} options={componentNames} onChange={(v) => update({ component: v })} />
+        <CopyFixPrompt set={set} problems={chosen} commits={commits} primary label={selected.size ? `Copy fix prompt for ${selected.size} selected` : "Copy fix prompt for all"} />
+      </Toolbar>
+      <p className="border-b px-3 py-2 text-xs text-muted-foreground">
+        Every issue, most serious first: will break, then fix (colours used directly, hard-coded values with an exact token, other globals), then review (close matches, then values no token has). Values with no token aren't in fix prompts: there's nothing to swap in yet.
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead className="bg-muted text-left text-label text-muted-foreground">
+            <tr>
+              <th className="w-8 px-3 py-2">
+                <span className="sr-only">Select</span>
+              </th>
+              <th className="px-3 py-2 font-medium">Severity</th>
+              <th className="px-3 py-2 font-medium">Token or value</th>
+              <th className="px-3 py-2 font-medium">Components</th>
+              <th className="px-3 py-2 font-medium">What to do</th>
+              <th className="px-3 py-2">
+                <span className="sr-only">Copy</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((p) => {
+              const key = keyOf(p);
+              const owners = ownersOf(p);
+              return (
+                <tr key={key} className="border-t align-top transition-colors hover:bg-secondary dark:hover:bg-accent">
+                  <td className="px-3 py-2">
+                    {p.kind !== "no-token" ? (
+                      <input
+                        type="checkbox"
+                        aria-label={`Select ${p.token || p.value}`}
+                        checked={selected.has(key)}
+                        onChange={() => {
+                          const next = new Set(selected);
+                          if (next.has(key)) next.delete(key);
+                          else next.add(key);
+                          setSelected(next);
+                        }}
+                      />
+                    ) : null}
+                  </td>
+                  <td className="px-3 py-2">
+                    <SeverityLabel severity={p.severity} />
+                  </td>
+                  <td className="px-3 py-2 text-xs">
+                    {p.kind === "hard-coded" || p.kind === "close" || p.kind === "no-token" ? (
+                      <span className="inline-flex flex-wrap items-center gap-2">
+                        <Value value={p.value ?? ""} />
+                        {p.token ? (
+                          <>
+                            <span className="text-muted-foreground">→</span>
+                            <Link href={tokenHref(set.id, p.token)} className="font-mono hover:underline">
+                              {p.token}
+                            </Link>
+                          </>
+                        ) : null}
+                      </span>
+                    ) : (
+                      <Link href={tokenHref(set.id, p.token)} className="break-all font-mono font-medium hover:underline">
+                        {p.token}
+                      </Link>
+                    )}
+                  </td>
+                  <td className="px-3 py-2 text-xs">
+                    {owners.slice(0, 3).join(", ")}
+                    {owners.length > 3 ? <span className="text-muted-foreground"> +{owners.length - 3}</span> : null}
+                  </td>
+                  <td className="px-3 py-2 text-xs">{p.action}</td>
+                  <td className="px-3 py-2 text-right">
+                    <CopyFixPrompt set={set} problems={[p]} commits={commits} label="Copy prompt" preview={false} />
+                  </td>
                 </tr>
               );
             })}
