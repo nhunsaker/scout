@@ -135,7 +135,13 @@ function Sep() {
 }
 
 function describeSource(set: MergedSet): string {
-  const tiers = set.tiers === "known" ? "tiers from the set" : set.tiers === "declared" ? "tiers from your config" : set.tiers === "detected" ? "tiers detected by Scout" : "no tiers found";
+  // The tier names this set has, lowest first: the system's own names where it has them (PIE: global → alias).
+  const names = TIER_ORDER.flatMap((t) => {
+    const d = [...set.defs.values()].find((x) => x.tier === t);
+    return d ? [d.systemTier ?? t] : [];
+  }).join(" → ");
+  const source = set.tiers === "known" ? "tiers from the set" : set.tiers === "declared" ? "tiers from your config" : set.tiers === "detected" ? "tiers detected by Scout" : "no tiers found";
+  const tiers = names && set.tiers !== "none" ? `${source}: ${names}` : source;
   const from = set.adapter === "pie" ? "read from the installed PIE token package" : set.adapter === "dtcg" ? "read from a DTCG file" : "the repo's own CSS variables";
   if (set.adapter === "css-vars") return `${from} · ${tiers}`;
   const used = [...set.uses.keys()].filter((t) => set.defs.has(t)).length;
@@ -182,7 +188,7 @@ function Summary({ set, onOpen }: { set: MergedSet; onOpen: (p: Partial<Filters>
           <Tile
             label={hasSystemTiers ? "Global tokens used directly" : "Primitives used directly"}
             value={flagCount("global-direct", "primitive-direct").toLocaleString()}
-            note="where a semantic token points at them"
+            note={`uses of ${[...set.flags.values()].filter((f) => f.kind.endsWith("-direct")).length} tokens that have a semantic alias`}
             onClick={() => onOpen({ view: "tokens", flag: "direct" })}
           />
         ) : (
@@ -190,70 +196,7 @@ function Summary({ set, onOpen }: { set: MergedSet; onOpen: (p: Partial<Filters>
         )}
         <Tile label="Deprecated tokens in use" value={flagCount("deprecated").toLocaleString()} note="each with its replacement" onClick={() => onOpen({ view: "tokens", flag: "deprecated" })} />
       </div>
-      {tiers.length ? (
-        <section className="space-y-2">
-          <h2 className="text-sm font-medium">
-            Tiers <span className="font-normal text-muted-foreground">· only the tiers this set has ({tiers.length})</span>
-          </h2>
-          <div className="flex flex-wrap items-stretch gap-2">
-            {tiers.map((tier, i) => {
-              const defs = [...set.defs.values()].filter((d) => d.tier === tier).sort((a, b) => (set.uses.get(b.name)?.count ?? 0) - (set.uses.get(a.name)?.count ?? 0));
-              const system = defs.find((d) => d.systemTier)?.systemTier;
-              return (
-                <div key={tier} className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onOpen({ view: "tokens", tier })}
-                    className={cn("w-72 rounded-lg border bg-muted/40 p-3 text-left hover:border-foreground/40", set.tiers === "detected" ? "border-primary/60" : "border-border")}
-                  >
-                    <span className="flex items-center justify-between text-sm font-semibold capitalize">
-                      {tier}
-                      <span className="text-xs font-normal text-muted-foreground">{defs.length} in use</span>
-                    </span>
-                    <span className="mt-1 block truncate font-mono text-xs text-primary">{defs[0]?.name}</span>
-                    <span className="mt-2 block text-xs text-muted-foreground">{system ? `${set.name} calls this tier "${system}"` : set.tiers === "detected" ? "detected" : ""}</span>
-                  </button>
-                  {i < tiers.length - 1 ? (
-                    <span aria-hidden className="text-muted-foreground">
-                      →
-                    </span>
-                  ) : null}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      ) : (
-        <Families set={set} />
-      )}
     </div>
-  );
-}
-
-function Families({ set }: { set: MergedSet }) {
-  const families = new Map<string, number>();
-  for (const d of set.defs.values()) {
-    const prefix = d.name.split("-").slice(0, 3).join("-");
-    families.set(prefix, (families.get(prefix) ?? 0) + 1);
-  }
-  return (
-    <section className="space-y-2">
-      <h2 className="text-sm font-medium">
-        No tiers found <span className="font-normal text-muted-foreground">· {set.tiersReason ?? "showing families of variables instead"}</span>
-      </h2>
-      <div className="flex flex-wrap gap-2">
-        {[...families]
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 6)
-          .map(([prefix, n]) => (
-            <div key={prefix} className="w-56 rounded-lg border border-border bg-muted/40 p-3">
-              <p className="font-mono text-sm font-semibold">{prefix}-*</p>
-              <p className="mt-1 text-xs text-muted-foreground">{n} variables in use, grouped by name</p>
-            </div>
-          ))}
-      </div>
-      <p className="text-xs text-muted-foreground">Want tiers? Name them in scout.config.json under tokens.tiers, or ship a DTCG file with tier groups.</p>
-    </section>
   );
 }
 
