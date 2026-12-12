@@ -55,7 +55,7 @@ async function deleteReplacedScans(client: PoolClient, meta: ScanArtifact["meta"
 
 const countTables = {
   repo: "scan_repo_views", component: "scan_component_facts", package: "scan_package_contributions",
-  detail: "scan_component_details", occurrence: "scan_occurrence_views",
+  detail: "scan_component_details", occurrence: "scan_occurrence_views", tokens: "scan_token_views",
 };
 
 async function persistedCounts(client: PoolClient, scanId: string): Promise<Record<string, number>> {

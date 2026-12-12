@@ -126,6 +126,7 @@ const PLACES = [
   { route: "/repos/[repoId]/scans", tab: "repos" },
   { route: "/repos/[repoId]/settings", tab: "repos" },
   { route: "/settings", tab: null },
+  { route: "/tokens", tab: null },
 ];
 
 const menuButton = () => screen.getByRole("button", { name: "Menu" });
@@ -147,6 +148,21 @@ describe("TopTabs", () => {
     expect(screen.queryByRole("link", { name: "governance" })).toBeNull();
     rerender(<TopTabs showGovernance />);
     expect(screen.getByRole("link", { name: "governance" })).toHaveAttribute("href", "/governance");
+  });
+
+  it("shows the tokens tab, marked preview and current on /tokens, only while the tokens preview flag is on", () => {
+    nav.pathname = "/tokens";
+    window.localStorage.setItem("scout:flags", "tokens");
+    try {
+      const { container, unmount } = render(<TopTabs showGovernance />);
+      expect(currentLinks(container)).toEqual(["tokenspreview"]);
+      unmount();
+      window.localStorage.removeItem("scout:flags");
+      const off = render(<TopTabs showGovernance />);
+      expect(within(off.container).queryAllByRole("link").map(link => link.getAttribute("href"))).not.toContain("/tokens");
+    } finally {
+      window.localStorage.removeItem("scout:flags");
+    }
   });
 
   it("has a place for every page that shows the header", () => {

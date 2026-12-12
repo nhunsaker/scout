@@ -1,6 +1,6 @@
 import { pgTable, text, timestamp, json, jsonb, index, unique, primaryKey, integer, boolean, bigint, check, customType, uniqueIndex, type AnyPgColumn } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
-import type { DashboardConfig, Disposition, RepoViewRow, ComponentFactRow, PackageContributionRow, DetailRow, OccurrenceModelRow, GraphRow } from "@scoutui/web-shared";
+import type { DashboardConfig, Disposition, RepoViewRow, ComponentFactRow, PackageContributionRow, DetailRow, OccurrenceModelRow, GraphRow, TokensViewRow } from "@scoutui/web-shared";
 
 export const repos = pgTable("repos", {
   repoId: text("repo_id").primaryKey(),
@@ -60,6 +60,14 @@ export const scanRepoViews = pgTable("scan_repo_views", {
   repoId: text("repo_id").notNull(),
   sourceOrdinal: integer("source_ordinal").notNull(),
   payload: jsonb("payload").$type<RepoViewRow>().notNull(),
+});
+
+/** Design tokens (preview): one scan's `tokens` section, for scans that read tokens. */
+export const scanTokenViews = pgTable("scan_token_views", {
+  scanId: text("scan_id").primaryKey().references(() => scans.scanId, { onDelete: "cascade" }),
+  repoId: text("repo_id").notNull(),
+  sourceOrdinal: integer("source_ordinal").notNull(),
+  payload: jsonb("payload").$type<TokensViewRow>().notNull(),
 });
 
 export const scanComponentFacts = pgTable("scan_component_facts", {

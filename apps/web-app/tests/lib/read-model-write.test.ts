@@ -7,7 +7,7 @@ import { withReadModelDatabase } from "../helpers/read-model-db";
 import { artifact as v2Artifact, component, packageExport, resolvedAt } from "../../../../packages/web-shared/tests/helpers/builders.js";
 
 const tables = ["scan_repo_views", "scan_component_facts", "scan_package_contributions", "scan_component_details", "scan_occurrence_views", "scan_composition_graphs"];
-const emptyCounts = { repo: 0, component: 0, package: 0, detail: 0, occurrence: 0, "graph-node": 0, "graph-edge": 0 };
+const emptyCounts = { repo: 0, component: 0, package: 0, detail: 0, occurrence: 0, "graph-node": 0, "graph-edge": 0, tokens: 0 };
 
 const button = component(packageExport("@sample/core", "Button"), { usage: "direct" });
 
@@ -41,7 +41,7 @@ describe.skipIf(!databaseUrl)("scan read model storage", () => {
       try {
         await client.query("BEGIN");
         const counts = await writeReadModelRows(client, "scan-a", projected());
-        expect(counts).toEqual({ repo: 1, component: 1, package: 1, detail: 1, occurrence: 1, "graph-node": 1, "graph-edge": 1 });
+        expect(counts).toEqual({ repo: 1, component: 1, package: 1, detail: 1, occurrence: 1, "graph-node": 1, "graph-edge": 1, tokens: 0 });
         await client.query("ROLLBACK");
         for (const table of tables) expect((await client.query(`SELECT count(*)::int AS n FROM ${table}`)).rows[0].n).toBe(0);
       } finally { client.release(); }

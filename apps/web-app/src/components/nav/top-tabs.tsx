@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BrandMark } from "@/components/ui/brand-mark";
+import { useFlag } from "@/lib/flags";
 
 const TABS = [
   { href: "/repos", label: "repos" },
   { href: "/packages", label: "packages" },
+  { href: "/tokens", label: "tokens", preview: true },
   { href: "/charts", label: "charts" },
   { href: "/governance", label: "governance" },
 ] as const;
@@ -29,10 +31,11 @@ export const CURRENT_PAGE =
 
 export function TopTabs({ showGovernance, rightSlot }: { showGovernance: boolean; rightSlot?: React.ReactNode }) {
   const pathname = usePathname();
+  const showTokens = useFlag("tokens") === true;
   // Every other route needs sign-in, so on /login the tabs would only lead
   // back to /login.
   if (pathname === "/login") return null;
-  const tabs = TABS.filter((t) => showGovernance || t.href !== "/governance");
+  const tabs = TABS.filter((t) => (showGovernance || t.href !== "/governance") && (showTokens || t.href !== "/tokens"));
   const current = tabOf(pathname);
   return (
     <header className="sticky top-0 z-30 h-(--top-bar-height) border-b border-border/70 bg-background">
@@ -68,6 +71,7 @@ export function TopTabs({ showGovernance, rightSlot }: { showGovernance: boolean
                 )}
               >
                 {t.label}
+                {"preview" in t ? <PreviewBadge /> : null}
               </Link>
             );
           })}
@@ -145,4 +149,9 @@ function PageMenu({ tabs, current }: { tabs: readonly Tab[]; current: Tab | unde
       </nav>
     </div>
   );
+}
+
+/** Marks a tab that a preview flag turned on. */
+function PreviewBadge() {
+  return <span className="ml-1.5 rounded-full bg-muted px-1.5 py-px text-[10px] font-medium text-muted-foreground">preview</span>;
 }

@@ -62,6 +62,9 @@ export type ScanFallback = { repoId: string; skipped: SkippedScan[]; shownScanId
 /** What the reads through one snapshot skipped: repos read at an older scan, and scans left out of a history. */
 export type SkippedScans = { fallbacks: ScanFallback[]; gaps: (SkippedScan & { repoId: string })[] };
 
+/** One repo's latest scan as the Tokens page reads it. */
+export type RepoTokens = { repoId: string; scanId: string; committedAt: string; tokens: NonNullable<import("@scoutui/scan-format").ScanArtifact["tokens"]> | null };
+
 export interface StorageDriver {
   withReadSnapshot<T>(fn: (driver: StorageDriver) => Promise<T>): Promise<T>;
   /** What the reads through this snapshot skipped because it wasn't ready. */
@@ -71,6 +74,9 @@ export interface StorageDriver {
 
   /** Every repo id, including repos that have no scans. */
   listRepoIds(): Promise<string[]>;
+
+  /** Design tokens (preview): each repo's latest scan, with its tokens section or null when it didn't read tokens. */
+  listTokens(): Promise<RepoTokens[]>;
 
   /**
    * Detail page payload for one repo. If scanId is omitted, returns the latest scan.

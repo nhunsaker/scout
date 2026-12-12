@@ -12,6 +12,7 @@ const destinations = {
   occurrence: { table: "scan_occurrence_views", columns: ["scan_id", "component_id", "file_path", "source_ordinal", "payload"] },
   "graph-node": { table: "scan_composition_graphs", columns: ["scan_id", "kind", "source_id", "target_id", "source_ordinal", "payload"] },
   "graph-edge": { table: "scan_composition_graphs", columns: ["scan_id", "kind", "source_id", "target_id", "source_ordinal", "payload"] },
+  tokens: { table: "scan_token_views", columns: ["scan_id", "repo_id", "source_ordinal", "payload"] },
 } satisfies Record<ReadModelRow["kind"], { table: string; columns: string[] }>;
 
 type Value = string | number | null;
@@ -29,12 +30,13 @@ function valuesOf(row: ReadModelRow): Value[] {
     case "occurrence": return [row.scanId, row.componentId, row.occurrence.filePath, row.ordinal, payload];
     case "graph-node": return [row.scanId, row.kind, row.node.id, null, row.ordinal, payload];
     case "graph-edge": return [row.scanId, row.kind, row.edge.source, row.edge.target, row.ordinal, payload];
+    case "tokens": return [row.scanId, row.repoId, row.ordinal, payload];
   }
 }
 
 /** Inserts into the caller's transaction; publication and rollback belong to the caller. */
 export async function writeReadModelRows(client: PoolClient, scanId: string, rows: Iterable<ReadModelRow>): Promise<Record<string, number>> {
-  const counts = { repo: 0, component: 0, package: 0, detail: 0, occurrence: 0, "graph-node": 0, "graph-edge": 0 };
+  const counts = { repo: 0, component: 0, package: 0, detail: 0, occurrence: 0, "graph-node": 0, "graph-edge": 0, tokens: 0 };
   const expected = { ...counts };
   const batches = new Map<ReadModelRow["kind"], { values: Value[]; count: number }>();
   let bytes = 0;

@@ -130,6 +130,10 @@ export class PostgresDriver implements StorageDriver {
     });
   }
 
+  async listTokens() {
+    return this.read(async (reader) => reader.tokenViews(await reader.select(undefined, { latestOnly: true })));
+  }
+
   async listRepoIds() {
     const result = await this.db.execute(sql`SELECT repo_id FROM repos ORDER BY repo_id`);
     return (result.rows as { repo_id: string }[]).map(row => row.repo_id);

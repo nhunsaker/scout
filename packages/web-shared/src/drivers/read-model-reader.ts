@@ -1,6 +1,6 @@
 import type { PoolClient } from "pg";
 import type { DigestScan, ComponentDigest } from "../digest.js";
-import type { ComponentFact, FactScan, RepoViewRow, DetailRow, OccurrenceModelRow, GraphRow, StoredScanMeta } from "../read-models.js";
+import type { ComponentFact, FactScan, RepoViewRow, DetailRow, OccurrenceModelRow, GraphRow, StoredScanMeta, TokensViewRow } from "../read-models.js";
 import { READ_MODEL_FORMAT_VERSION } from "../read-models.js";
 import { ReadModelUnavailableError, type SkippedScan, type SkippedScans } from "../storage.js";
 import { newestScanFirstSql } from "../scan-order.js";
@@ -180,6 +180,15 @@ export class ReadModelReader {
         ...repo, branch: scan.branch, ...(scan.branch_position === null ? {} : { branchPosition: scan.branch_position }),
       } } };
     });
+  }
+
+  /** Design tokens (preview): each scan's tokens section, or null when the scan didn't read tokens. */
+  async tokenViews(scans: ScanSelection[]): Promise<{ scanId: string; repoId: string; committedAt: string; tokens: TokensViewRow["tokens"] | null }[]> {
+    if (!scans.length) return [];
+    const { rows } = await this.client.query<{ payload: TokensViewRow }>(
+      "SELECT payload FROM scan_token_views WHERE scan_id = ANY($1::text[])", [scans.map(scan => scan.scan_id)]);
+    const byId = new Map(rows.map(row => [row.payload.scanId, row.payload.tokens]));
+    return scans.map(scan => ({ scanId: scan.scan_id, repoId: scan.repo_id, committedAt: new Date(scan.committed_at).toISOString(), tokens: byId.get(scan.scan_id) ?? null }));
   }
 
   async facts<K extends keyof ComponentFact>(scans: ScanSelection[], fields: readonly K[], selector?: { componentId: string } | { packageName: string }): Promise<FactScan<Pick<ComponentFact, K>>[]> {
